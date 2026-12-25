@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Bài Cuối Kỳ — Triết học &amp; Kinh tế chính trị Mác - Lênin</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+
+      --primary: #1e293b;
+      --primary-dark: #0f172a;
+      --primary-ring: rgba(29, 78, 216, 0.28);
+
+      --phil: #1d4ed8;
+      --phil-dark: #1e3a8a;
+      --phil-bg: #eff6ff;
+      --phil-border: #bfdbfe;
+
+      --econ: #0f766e;
+      --econ-dark: #115e59;
+      --econ-bg: #f0fdfa;
+      --econ-border: #99f6e4;
+
+      --accent-crimson: #be123c;
+      --accent-crimson-bg: #fff1f2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(29, 78, 216, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 8%, rgba(15, 118, 110, 0.08) 0%, transparent 45%),
+        var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--primary-ring);
+      outline-offset: 2px;
+    }
+
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ================= PORTAL HEADER ================= */
+    .portal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .portal-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .portal-brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--phil), var(--econ));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .subject-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subject-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border-light);
+      transition: all 0.15s ease;
+    }
+
+    .subject-nav-link:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #fff;
+    }
+
+    .subject-nav-link.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ================= HERO ================= */
+    .hero-banner {
+      padding: 32px 30px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--phil), var(--econ));
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--accent-crimson-bg);
+      color: var(--accent-crimson);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ================= SUBJECT CARDS ================= */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .subject-card {
+      padding: 28px 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.12);
+    }
+
+    .subject-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .subject-card.phil::before {
+      background: linear-gradient(90deg, var(--phil), #6366f1);
+    }
+
+    .subject-card.econ::before {
+      background: linear-gradient(90deg, var(--econ), #0ea5e9);
+    }
+
+    .subject-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .subject-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .subject-card.phil .subject-badge {
+      background: var(--phil-bg);
+      color: var(--phil-dark);
+      border: 1px solid var(--phil-border);
+    }
+
+    .subject-card.econ .subject-badge {
+      background: var(--econ-bg);
+      color: var(--econ-dark);
+      border: 1px solid var(--econ-border);
+    }
+
+    .subject-count-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .subject-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .subject-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .quick-chapters-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .quick-chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chapter-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      transition: all 0.14s ease;
+    }
+
+    .subject-card.phil .chapter-chip:hover {
+      background: var(--phil-bg);
+      border-color: var(--phil-border);
+      color: var(--phil-dark);
+    }
+
+    .subject-card.econ .chapter-chip:hover {
+      background: var(--econ-bg);
+      border-color: var(--econ-border);
+      color: var(--econ-dark);
+    }
+
+    .subject-card-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subject-meta-note {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .btn-subject {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .subject-card.phil .btn-subject {
+      background: linear-gradient(135deg, var(--phil), var(--phil-dark));
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.26);
+    }
+
+    .subject-card.econ .btn-subject {
+      background: linear-gradient(135deg, var(--econ), var(--econ-dark));
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.26);
+    }
+
+    .btn-subject:hover {
+      transform: translateY(-1px);
+    }
+
+    /* ================= SHARED FEATURES ================= */
+    .rules-card {
+      padding: 24px 26px;
+    }
+
+    .rules-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .rule-item {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+    }
+
+    .rule-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .rule-item span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .subjects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rules-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .portal-header {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+
+      .subject-nav {
+        width: 100%;
+      }
+
+      .subject-nav-link {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.82rem;
+        padding: 7px 10px;
+      }
+
+      .hero-banner {
+        padding: 24px 18px;
+      }
+
+      .subject-card {
+        padding: 22px 18px;
+      }
+
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-subject {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="portal-header" aria-label="Điều hướng hệ thống ôn thi">
+      <a href="index.html" class="portal-brand">
+        <span class="portal-brand-badge" aria-hidden="true">ÔN</span>
+        <span>Ôn Bài Cuối Kỳ</span>
+      </a>
+      <nav class="subject-nav" aria-label="Chuyển môn ôn tập">
+        <a href="index.html" class="subject-nav-link active" aria-current="page">Trang chủ</a>
+        <a href="triet-hoc.html" class="subject-nav-link">Triết học Mác - Lênin</a>
+        <a href="kinh-te-chinh-tri.html" class="subject-nav-link">Kinh tế chính trị</a>
+      </nav>
+    </header>
+
+    <section class="card hero-banner" aria-label="Giới thiệu hệ thống ôn tập">
+      <div class="hero-kicker">CỔNG ÔN THI LÝ LUẬN CHÍNH TRỊ</div>
+      <h1 class="hero-title">Hệ Thống Trắc Nghiệm Ôn Bài Cuối Kỳ</h1>
+      <p class="hero-desc">
+        Tổng hợp hai học phần trọng tâm trong cùng một cổng luyện thi thống nhất, mỗi môn tách riêng một trang làm bài độc lập với ngân hàng câu hỏi bám sát đề cương, đồng hồ 25 phút và chấm điểm tức thì.
+      </p>
+      <div class="hero-metrics">
+        <span class="metric-pill">2 môn học</span>
+        <span class="metric-pill">162 câu hỏi có giải thích</span>
+        <span class="metric-pill">Đề thi ngẫu nhiên 20 câu • 25 phút</span>
+        <span class="metric-pill">Chấm điểm ngay sau mỗi câu</span>
+      </div>
+    </section>
+
+    <section class="subjects-grid" aria-label="Danh sách môn ôn tập">
+      <article class="card subject-card phil">
+        <div class="subject-card-head">
+          <span class="subject-badge">Học phần 1</span>
+          <span class="subject-count-tag">72 câu hỏi • 3 chương</span>
+        </div>
+        <h2 class="subject-title">Triết học Mác - Lênin</h2>
+        <p class="subject-desc">
+          Bao quát đầy đủ Chương 1 (Khái luận về triết học &amp; Triết học Mác - Lênin), Chương 2 (Chủ nghĩa duy vật biện chứng &amp; Lý luận nhận thức) và Chương 3 (Chủ nghĩa duy vật lịch sử).
+        </p>
+
+        <div class="quick-chapters-label">Vào nhanh theo phạm vi:</div>
+        <div class="quick-chapters">
+          <a href="triet-hoc.html?chapter=all" class="chapter-chip">Trộn cả 3 chương</a>
+          <a href="triet-hoc.html?chapter=1" class="chapter-chip">Chương 1 (24 câu)</a>
+          <a href="triet-hoc.html?chapter=2" class="chapter-chip">Chương 2 (24 câu)</a>
+          <a href="triet-hoc.html?chapter=3" class="chapter-chip">Chương 3 (24 câu)</a>
+        </div>
+
+        <div class="subject-card-footer">
+          <span class="subject-meta-note">20 câu/lượt • 25:00</span>
+          <a href="triet-hoc.html" class="btn-subject">Vào ôn Triết học →</a>
+        </div>
+      </article>
+
+      <article class="card subject-card econ">
+        <div class="subject-card-head">
+          <span class="subject-badge">Học phần 2</span>
+          <span class="subject-count-tag">90 câu hỏi • 6 chương</span>
+        </div>
+        <h2 class="subject-title">Kinh tế chính trị Mác - Lênin</h2>
+        <p class="subject-desc">
+          Bám sát đủ 6 chương: Đối tượng &amp; phương pháp, Hàng hóa &amp; thị trường, Giá trị thặng dư, Cạnh tranh &amp; độc quyền, KTTT định hướng XHCN, CNH-HĐH &amp; hội nhập quốc tế.
+        </p>
+
+        <div class="quick-chapters-label">Vào nhanh theo phạm vi:</div>
+        <div class="quick-chapters">
+          <a href="kinh-te-chinh-tri.html?chapter=all" class="chapter-chip">Trộn cả 6 chương</a>
+          <a href="kinh-te-chinh-tri.html?chapter=1" class="chapter-chip">Chương 1</a>
+          <a href="kinh-te-chinh-tri.html?chapter=2" class="chapter-chip">Chương 2</a>
+          <a href="kinh-te-chinh-tri.html?chapter=3" class="chapter-chip">Chương 3</a>
+          <a href="kinh-te-chinh-tri.html?chapter=4" class="chapter-chip">Chương 4</a>
+          <a href="kinh-te-chinh-tri.html?chapter=5" class="chapter-chip">Chương 5</a>
+          <a href="kinh-te-chinh-tri.html?chapter=6" class="chapter-chip">Chương 6</a>
+        </div>
+
+        <div class="subject-card-footer">
+          <span class="subject-meta-note">20 câu trộn / 15 câu mỗi chương</span>
+          <a href="kinh-te-chinh-tri.html" class="btn-subject">Vào ôn Kinh tế chính trị →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="card rules-card" aria-label="Quy chế làm bài chung">
+      <h2 class="rules-title">Quy chế làm bài &amp; tính năng chung trên cả hai trang</h2>
+      <div class="rules-grid">
+        <div class="rule-item">
+          <strong>1. Xáo trộn đề thi</strong>
+          <span>Tự động bốc ngẫu nhiên câu hỏi và đảo vị trí 4 phương án A, B, C, D sau mỗi lượt làm bài mới.</span>
+        </div>
+        <div class="rule-item">
+          <strong>2. Chấm câu tức thì</strong>
+          <span>Chọn xong là biết ngay đúng/sai, khóa đáp án, tô màu xanh/đỏ và hiện giải thích ngắn gọn bên dưới.</span>
+        </div>
+        <div class="rule-item">
+          <strong>3. Đồng hồ 25 phút</strong>
+          <span>Đếm ngược theo thời gian thực ở thanh trên cùng, hỗ trợ nộp bài sớm hoặc tự động nộp khi hết giờ.</span>
+        </div>
+        <div class="rule-item">
+          <strong>4. Tổng kết &amp; sửa sai</strong>
+          <span>Chấm điểm thang 10, đánh giá mức độ và lọc riêng danh sách các câu làm sai để ôn lại hiệu quả.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,3601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc nghiệm Kinh tế chính trị Mác - Lênin</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --primary-ring: rgba(15, 118, 110, 0.28);
+
+      --accent-indigo: #3730a3;
+      --accent-indigo-bg: #eef2ff;
+
+      --success: #16a34a;
+      --success-dark: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+
+      --danger: #dc2626;
+      --danger-dark: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 16px 36px -6px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(15, 118, 110, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(55, 48, 163, 0.06) 0%, transparent 40%),
+        var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--primary-ring);
+      outline-offset: 2px;
+    }
+
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ================= PORTAL HEADER ================= */
+    .portal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .portal-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .portal-brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .subject-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subject-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border-light);
+      transition: all 0.15s ease;
+    }
+
+    .subject-nav-link:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #fff;
+    }
+
+    .subject-nav-link.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ================= START SCREEN ================= */
+    .start-wrapper {
+      max-width: 860px;
+      margin: 8px auto 0;
+    }
+
+    .hero-card {
+      padding: 34px 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent-indigo));
+    }
+
+    .subject-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-indigo-bg);
+      color: var(--accent-indigo);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.22;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-meta-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--primary-light);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius-md);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      margin-bottom: 22px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .feature-item {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .feature-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .filter-section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bank-count-note {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .chapter-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .chapter-choice {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-light);
+      background: #fff;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .chapter-choice.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .chapter-choice:hover {
+      border-color: #5eead4;
+      background: #fafffe;
+    }
+
+    .chapter-choice.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .chapter-choice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chapter-choice-label {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .chapter-choice-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .chapter-choice.selected .chapter-choice-badge {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .chapter-choice-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .start-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 1.02rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.34);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 1.5px solid var(--border-medium);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-danger-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      border: 1.5px solid #fecaca;
+      color: var(--danger-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .btn-danger-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: background 0.14s ease;
+    }
+
+    .btn-danger-solid:hover {
+      background: var(--danger-dark);
+    }
+
+    .keyboard-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= QUIZ SCREEN ================= */
+    .quiz-topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 12px 18px;
+      margin-bottom: 18px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .mode-pill {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .topbar-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      background: #f1f5f9;
+      border: 1px solid var(--border-medium);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .timer-badge.warning {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: #b45309;
+    }
+
+    .timer-badge.critical {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-dark);
+      animation: pulseAlert 1s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-chip.correct {
+      background: var(--success-bg);
+      color: var(--success-dark);
+      border: 1px solid var(--success-border);
+    }
+
+    .stat-chip.wrong {
+      background: var(--danger-bg);
+      color: var(--danger-dark);
+      border: 1px solid var(--danger-border);
+    }
+
+    .stat-chip.score {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
+    }
+
+    .topbar-progress-track {
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .topbar-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .question-card {
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .chapter-badge.ch1 { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .chapter-badge.ch2 { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+    .chapter-badge.ch3 { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+    .chapter-badge.ch4 { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .chapter-badge.ch5 { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .chapter-badge.ch6 { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+
+    .q-status-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+    }
+
+    .q-status-tag.answered-correct {
+      background: var(--success-bg);
+      color: var(--success-dark);
+      border-color: var(--success-border);
+    }
+
+    .q-status-tag.answered-wrong {
+      background: var(--danger-bg);
+      color: var(--danger-dark);
+      border-color: var(--danger-border);
+    }
+
+    .question-text {
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.58;
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-light);
+      background: #fff;
+      text-align: left;
+      font-size: 0.98rem;
+      line-height: 1.48;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .option-btn:not(:disabled):hover {
+      border-color: #2dd4bf;
+      background: #f0fdfa;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:not(:disabled):hover .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-content {
+      flex: 1;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .option-mark {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .option-btn.is-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.is-correct .option-content {
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.is-correct .option-mark {
+      display: inline-flex;
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .option-btn.is-wrong .option-content {
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong .option-mark {
+      display: inline-flex;
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.65;
+    }
+
+    .explanation-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--primary);
+      background: var(--bg-subtle);
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-box.correct {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+    }
+
+    .explanation-box.wrong {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+    }
+
+    .explanation-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .explanation-box.correct .explanation-title {
+      color: var(--success-dark);
+    }
+
+    .explanation-box.wrong .explanation-title {
+      color: var(--danger-dark);
+    }
+
+    .explanation-body {
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .question-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .btn-finish-ready {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: var(--success);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-finish-ready.visible {
+      display: inline-flex;
+    }
+
+    .btn-finish-ready:hover {
+      background: var(--success-dark);
+    }
+
+    /* ================= QUESTION NAVIGATOR ================= */
+    .navigator-card {
+      padding: 20px;
+      position: sticky;
+      top: 104px;
+    }
+
+    .navigator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .navigator-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .navigator-count {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .navigator-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .q-nav-btn {
+      height: 40px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--border-medium);
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      transition: all 0.14s ease;
+    }
+
+    .q-nav-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .q-nav-btn.correct {
+      background: var(--success);
+      border-color: var(--success-dark);
+      color: #fff;
+    }
+
+    .q-nav-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger-dark);
+      color: #fff;
+    }
+
+    .q-nav-btn.current {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+      transform: scale(1.06);
+      font-weight: 900;
+      z-index: 2;
+    }
+
+    .q-nav-btn.unanswered.current {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .navigator-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.unanswered {
+      background: #f1f5f9;
+      border: 1.5px solid var(--border-medium);
+    }
+
+    .legend-dot.correct {
+      background: var(--success);
+    }
+
+    .legend-dot.wrong {
+      background: var(--danger);
+    }
+
+    .legend-dot.current {
+      background: #fff;
+      border: 2.5px solid var(--primary);
+    }
+
+    /* ================= SUMMARY SCREEN ================= */
+    .summary-wrapper {
+      max-width: 920px;
+      margin: 10px auto 0;
+    }
+
+    .summary-hero {
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+    }
+
+    .summary-subtitle {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .summary-subtitle.timeout {
+      background: var(--warning-bg);
+      color: #b45309;
+    }
+
+    .summary-score-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+
+    .summary-score-main {
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .summary-score-scale {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .summary-rating-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .summary-rating-badge.excellent {
+      background: var(--success-bg);
+      color: var(--success-dark);
+      border: 1px solid var(--success-border);
+    }
+
+    .summary-rating-badge.good {
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+    }
+
+    .summary-rating-badge.average {
+      background: var(--warning-bg);
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .summary-rating-badge.poor {
+      background: var(--danger-bg);
+      color: var(--danger-dark);
+      border: 1px solid var(--danger-border);
+    }
+
+    .summary-rating-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .summary-stat-card {
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+    }
+
+    .summary-stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .summary-stat-val.green { color: var(--success-dark); }
+    .summary-stat-val.red { color: var(--danger-dark); }
+    .summary-stat-val.gray { color: var(--text-muted); }
+    .summary-stat-val.blue { color: var(--primary-dark); }
+
+    .summary-stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .summary-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-card {
+      padding: 24px;
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .review-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .review-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.14s ease;
+    }
+
+    .review-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-item {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+
+    .review-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .review-q-text {
+      font-weight: 700;
+      font-size: 0.99rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .review-answers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .review-ans-row {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+    }
+
+    .review-ans-row.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .review-ans-row.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+
+    .review-ans-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .review-ans-tag.ok {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .review-ans-tag.bad {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .review-explanation {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      background: #fff;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary);
+    }
+
+    .empty-review {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .navigator-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero-card {
+        padding: 24px 18px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .question-card {
+        padding: 20px 16px;
+      }
+
+      .question-text {
+        font-size: 1.06rem;
+      }
+
+      .quiz-topbar {
+        padding: 10px 12px;
+        top: 6px;
+      }
+
+      .topbar-stats {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .btn-secondary, .btn-finish-ready {
+        padding: 11px 14px;
+        font-size: 0.9rem;
+      }
+
+      .portal-header {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+
+      .subject-nav {
+        width: 100%;
+      }
+
+      .subject-nav-link {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.82rem;
+        padding: 7px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="portal-header" aria-label="Điều hướng hệ thống ôn thi">
+      <a href="index.html" class="portal-brand" data-nav-guard>
+        <span class="portal-brand-badge" aria-hidden="true">ÔN</span>
+        <span>Ôn Bài Cuối Kỳ</span>
+      </a>
+      <nav class="subject-nav" aria-label="Chuyển môn ôn tập">
+        <a href="index.html" class="subject-nav-link" data-nav-guard>Trang chủ</a>
+        <a href="triet-hoc.html" class="subject-nav-link" data-nav-guard>Triết học Mác - Lênin</a>
+        <a href="kinh-te-chinh-tri.html" class="subject-nav-link active" aria-current="page">Kinh tế chính trị</a>
+      </nav>
+    </header>
+
+    <!-- ==================== START SCREEN ==================== -->
+    <section id="start-screen" class="screen active" aria-label="Màn hình bắt đầu">
+      <div class="start-wrapper">
+        <div class="card hero-card">
+          <div class="subject-tag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            HỌC PHẦN LÝ LUẬN CHÍNH TRỊ
+          </div>
+          <h1 class="hero-title">Trắc Nghiệm Kinh Tế Chính Trị Mác - Lênin</h1>
+          <div class="hero-meta-strip" id="hero-meta-strip">
+            20 câu hỏi • 25 phút • Chấm điểm tức thì
+          </div>
+          <p class="hero-desc">
+            Ôn luyện toàn diện kiến thức trọng tâm cả 6 chương môn Kinh tế chính trị Mác - Lênin. Hệ thống tự động chọn ngẫu nhiên câu hỏi và xáo trộn vị trí 4 đáp án A, B, C, D sau mỗi lượt thi.
+          </p>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="feature-title">Làm câu nào chấm câu đó</div>
+                <div class="feature-sub">Khóa câu hỏi, hiện đáp án đúng/sai và giải thích ngay lập tức.</div>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="feature-title">Đồng hồ 25 phút</div>
+                <div class="feature-sub">Đếm ngược theo thời gian thực và tự nộp khi hết giờ.</div>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 3 21 3 21 8"></polyline>
+                  <line x1="4" y1="20" x2="21" y2="3"></line>
+                  <polyline points="21 16 21 21 16 21"></polyline>
+                  <line x1="15" y1="15" x2="21" y2="21"></line>
+                  <line x1="4" y1="4" x2="9" y2="9"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="feature-title">Bám sát đủ 6 chương</div>
+                <div class="feature-sub">Ôn trộn tổng hợp 20/90 câu hoặc luyện sâu từng chương riêng.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-section-title">
+            <span>Chọn phạm vi ôn tập:</span>
+            <span class="bank-count-note">Ngân hàng chuẩn: 90 câu hỏi (15 câu/chương)</span>
+          </div>
+
+          <div class="chapter-options-grid" role="radiogroup" aria-label="Phạm vi ôn tập">
+            <button type="button" class="chapter-choice full-span selected" data-filter="all" role="radio" aria-checked="true">
+              <div class="chapter-choice-top">
+                <span class="chapter-choice-label">Trộn cả 6 chương (Đề chuẩn 20 câu)</span>
+                <span class="chapter-choice-badge">20 / 90 câu</span>
+              </div>
+              <span class="chapter-choice-sub">Lấy ngẫu nhiên 20 câu trải đều kiến thức toàn học phần Kinh tế chính trị Mác - Lênin.</span>
+            </button>
+
+            <button type="button" class="chapter-choice" data-filter="1" role="radio" aria-checked="false">
+              <div class="chapter-choice-top">
+                <span class="chapter-choice-label">Chương 1</span>
+                <span class="chapter-choice-badge">15 câu</span>
+              </div>
+              <span class="chapter-choice-sub">Đối tượng, phương pháp nghiên cứu và chức năng của KTCT Mác - Lênin.</span>
+            </button>
+
+            <button type="button" class="chapter-choice" data-filter="2" role="radio" aria-checked="false">
+              <div class="chapter-choice-top">
+                <span class="chapter-choice-label">Chương 2</span>
+                <span class="chapter-choice-badge">15 câu</span>
+              </div>
+              <span class="chapter-choice-sub">Hàng hóa, thị trường, tiền tệ, quy luật thị trường &amp; các chủ thể.</span>
+            </button>
+
+            <button type="button" class="chapter-choice" data-filter="3" role="radio" aria-checked="false">
+              <div class="chapter-choice-top">
+                <span class="chapter-choice-label">Chương 3</span>
+                <span class="chapter-choice-badge">15 câu</span>
+              </div>
+              <span class="chapter-choice-sub">Giá trị thặng dư, tiền công, chu chuyển, tích lũy &amp; lợi nhuận - địa tô.</span>
+            </button>
+
+            <button type="button" class="chapter-choice" data-filter="4" role="radio" aria-checked="false">
+              <div class="chapter-choice-top">
+                <span class="chapter-choice-label">Chương 4</span>
+                <span class="chapter-choice-badge">15 câu</span>
+              </div>
+              <span class="chapter-choice-sub">Cạnh tranh, 5 đặc điểm độc quyền &amp; độc quyền nhà nước trong CNTB.</span>
+            </button>
+
+            <button type="button" class="chapter-choice" data-filter="5" role="radio" aria-checked="false">
+              <div class="chapter-choice-top">
+                <span class="chapter-choice-label">Chương 5</span>
+                <span class="chapter-choice-badge">15 câu</span>
+              </div>
+              <span class="chapter-choice-sub">KTTT định hướng XHCN, hoàn thiện thể chế &amp; quan hệ lợi ích kinh tế.</span>
+            </button>
+
+            <button type="button" class="chapter-choice" data-filter="6" role="radio" aria-checked="false">
+              <div class="chapter-choice-top">
+                <span class="chapter-choice-label">Chương 6</span>
+                <span class="chapter-choice-badge">15 câu</span>
+              </div>
+              <span class="chapter-choice-sub">Công nghiệp hóa, hiện đại hóa (CMCN 4.0) &amp; hội nhập kinh tế quốc tế.</span>
+            </button>
+          </div>
+
+          <div class="start-actions">
+            <button type="button" id="start-btn" class="btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Bắt đầu làm bài
+            </button>
+            <span class="keyboard-hint">Mẹo: Trên máy tính bấm phím 1-4 (hoặc A-D) để chọn đáp án, ←/→ để chuyển câu.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="screen" aria-label="Màn hình làm bài">
+      <header class="quiz-topbar">
+        <div class="topbar-row">
+          <div class="topbar-left">
+            <span class="progress-pill" id="quiz-progress-text">Câu 1/20</span>
+            <span class="mode-pill" id="quiz-mode-label">Phạm vi: Cả 6 chương</span>
+          </div>
+
+          <div class="topbar-stats">
+            <div class="timer-badge" id="timer-badge" aria-live="off">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="timer-display">25:00</span>
+            </div>
+            <span class="stat-chip correct">Đúng: <strong id="live-correct">0</strong></span>
+            <span class="stat-chip wrong">Sai: <strong id="live-wrong">0</strong></span>
+            <span class="stat-chip score">Điểm: <strong id="live-score">0.0</strong>/10</span>
+            <button type="button" id="early-submit-btn" class="btn-danger-outline">Nộp bài sớm</button>
+          </div>
+        </div>
+        <div class="topbar-progress-track" aria-hidden="true">
+          <div class="topbar-progress-fill" id="topbar-progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="quiz-layout">
+        <main class="card question-card">
+          <div class="question-header">
+            <span class="chapter-badge ch1" id="question-chapter-badge">Chương 1</span>
+            <span class="q-status-tag" id="question-status-tag">Chưa trả lời</span>
+          </div>
+
+          <h2 class="question-text" id="question-text">Nội dung câu hỏi</h2>
+
+          <div class="options-list" id="options-list"></div>
+
+          <div class="explanation-box" id="explanation-box" aria-live="polite">
+            <div class="explanation-title" id="explanation-title"></div>
+            <div class="explanation-body" id="explanation-body"></div>
+          </div>
+
+          <div class="question-footer">
+            <div class="nav-btn-group">
+              <button type="button" id="prev-btn" class="btn-secondary">← Câu trước</button>
+              <button type="button" id="finish-ready-btn" class="btn-finish-ready">Hoàn thành &amp; Xem kết quả</button>
+              <button type="button" id="next-btn" class="btn-secondary">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </main>
+
+        <aside class="card navigator-card" aria-label="Bảng điều hướng câu hỏi">
+          <div class="navigator-header">
+            <span class="navigator-title">Bảng điều hướng</span>
+            <span class="navigator-count" id="navigator-answered-count">Đã làm: 0/20</span>
+          </div>
+          <div class="navigator-grid" id="navigator-grid"></div>
+          <div class="navigator-legend">
+            <div class="legend-item"><span class="legend-dot unanswered"></span>Chưa làm</div>
+            <div class="legend-item"><span class="legend-dot current"></span>Đang xem</div>
+            <div class="legend-item"><span class="legend-dot correct"></span>Đã làm đúng</div>
+            <div class="legend-item"><span class="legend-dot wrong"></span>Đã làm sai</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== SUMMARY SCREEN ==================== -->
+    <section id="summary-screen" class="screen" aria-label="Màn hình tổng kết">
+      <div class="summary-wrapper">
+        <div class="card summary-hero">
+          <span class="summary-subtitle" id="summary-subtitle">Đã hoàn thành bài thi</span>
+          <div class="summary-score-box">
+            <span class="summary-score-main" id="summary-score-ten">0.0</span>
+            <span class="summary-score-scale">/ 10 điểm</span>
+          </div>
+          <div class="summary-rating-badge" id="summary-rating-badge">Đánh giá</div>
+          <p class="summary-rating-desc" id="summary-rating-desc"></p>
+
+          <div class="summary-stats-grid">
+            <div class="summary-stat-card">
+              <div class="summary-stat-val green" id="sum-correct">0 / 20</div>
+              <div class="summary-stat-lbl">Số câu đúng</div>
+            </div>
+            <div class="summary-stat-card">
+              <div class="summary-stat-val red" id="sum-wrong">0</div>
+              <div class="summary-stat-lbl">Số câu sai</div>
+            </div>
+            <div class="summary-stat-card">
+              <div class="summary-stat-val gray" id="sum-unanswered">0</div>
+              <div class="summary-stat-lbl">Chưa trả lời</div>
+            </div>
+            <div class="summary-stat-card">
+              <div class="summary-stat-val blue" id="sum-time">00:00</div>
+              <div class="summary-stat-lbl">Thời gian đã làm</div>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" id="new-quiz-btn" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              Làm đề mới (20 câu ngẫu nhiên)
+            </button>
+            <button type="button" id="back-home-btn" class="btn-secondary">Chọn lại phạm vi ôn tập</button>
+            <a href="triet-hoc.html" class="btn-secondary">Sang môn Triết học</a>
+            <a href="index.html" class="btn-secondary">Về Trang chủ</a>
+          </div>
+        </div>
+
+        <div class="card review-card">
+          <div class="review-header">
+            <h2 class="review-title">Xem lại chi tiết bài làm</h2>
+            <div class="review-tabs" id="review-tabs">
+              <button type="button" class="review-tab-btn active" data-tab="wrong" id="tab-wrong">Câu làm sai (0)</button>
+              <button type="button" class="review-tab-btn" data-tab="unanswered" id="tab-unanswered">Chưa làm (0)</button>
+              <button type="button" class="review-tab-btn" data-tab="all" id="tab-all">Tất cả (20)</button>
+            </div>
+          </div>
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== CONFIRM MODAL ==================== -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modal-title">Xác nhận nộp bài</h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel-btn" class="btn-secondary">Tiếp tục làm bài</button>
+        <button type="button" id="modal-confirm-btn" class="btn-danger-solid">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DEFAULT_QUIZ_SIZE = 20;
+      const DURATION_SECONDS = 25 * 60;
+      const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+      const CHAPTER_SHORT = {
+        1: "Chương 1: Đối tượng, phương pháp & chức năng KTCT",
+        2: "Chương 2: Hàng hóa, thị trường & các chủ thể",
+        3: "Chương 3: Giá trị thặng dư trong nền KTTT",
+        4: "Chương 4: Cạnh tranh & độc quyền trong nền KTTT",
+        5: "Chương 5: KTTT định hướng XHCN & lợi ích kinh tế",
+        6: "Chương 6: CNH, HĐH & hội nhập kinh tế quốc tế"
+      };
+
+      const FILTER_LABELS = {
+        all: "Cả 6 chương",
+        1: "Chương 1",
+        2: "Chương 2",
+        3: "Chương 3",
+        4: "Chương 4",
+        5: "Chương 5",
+        6: "Chương 6"
+      };
+
+      const QUESTION_BANK = [
+        // ==================== CHƯƠNG 1 (15 CÂU) ====================
+        {
+          id: 1,
+          chapter: 1,
+          question: "Thuật ngữ 'Kinh tế chính trị' (Economie politique) xuất hiện lần đầu tiên vào năm 1615 trong tác phẩm của ai?",
+          options: [
+            "Adam Smith",
+            "Antoine de Montchrestien",
+            "David Ricardo",
+            "François Quesnay"
+          ],
+          correct: 1,
+          explanation: "Năm 1615, nhà kinh tế người Pháp Antoine de Montchrestien đã đề xuất thuật ngữ 'Kinh tế chính trị' trong tác phẩm 'Chuyên luận về kinh tế chính trị'."
+        },
+        {
+          id: 2,
+          chapter: 1,
+          question: "Kinh tế chính trị chính thức trở thành một môn khoa học độc lập với hệ thống các phạm trù và quy luật kinh tế từ đóng góp của nhà kinh tế học nào vào cuối thế kỷ XVIII?",
+          options: [
+            "Thomas Mun",
+            "Antoine de Montchrestien",
+            "Adam Smith",
+            "Jean-Baptiste Say"
+          ],
+          correct: 2,
+          explanation: "Đến thế kỷ XVIII, với tác phẩm 'Của cải của các quốc gia' (1776), Adam Smith đã đưa kinh tế chính trị trở thành một môn khoa học thực sự độc lập."
+        },
+        {
+          id: 3,
+          chapter: 1,
+          question: "Chủ nghĩa trọng thương (thế kỷ XV - cuối XVII) tập trung nghiên cứu lĩnh vực nào và coi đâu là nguồn gốc tạo ra lợi nhuận?",
+          options: [
+            "Lĩnh vực lưu thông, coi thương nghiệp (đặc biệt là ngoại thương) là nguồn gốc của lợi nhuận",
+            "Lĩnh vực sản xuất công nghiệp cơ khí, coi máy móc tạo ra giá trị thặng dư",
+            "Lĩnh vực sản xuất nông nghiệp, coi đất đai là nguồn gốc duy nhất của của cải",
+            "Lĩnh vực tiêu dùng cá nhân và tâm lý thị trường"
+          ],
+          correct: 0,
+          explanation: "Chủ nghĩa trọng thương là hệ thống lý luận đầu tiên nghiên cứu nền sản xuất tư bản chủ nghĩa, đặt trọng tâm vào lĩnh vực lưu thông và coi thương nghiệp (mua rẻ bán đắt) là nguồn gốc lợi nhuận."
+        },
+        {
+          id: 4,
+          chapter: 1,
+          question: "Bước tiến lý luận quan trọng của Chủ nghĩa trọng nông (nửa cuối thế kỷ XVII - nửa đầu XVIII, tiêu biểu là F. Quesnay) so với Chủ nghĩa trọng thương là gì?",
+          options: [
+            "Tuyệt đối hóa vai trò của tiền vàng trong lưu thông hàng hóa",
+            "Chủ trương nhà nước nắm độc quyền toàn bộ ngoại thương",
+            "Xây dựng hoàn chỉnh lý luận về giá trị thặng dư và tiền công",
+            "Chuyển đối tượng nghiên cứu từ lĩnh vực lưu thông sang lĩnh vực sản xuất nông nghiệp"
+          ],
+          correct: 3,
+          explanation: "Chủ nghĩa trọng nông (với đại biểu F. Quesnay, A. Turgot) đã có bước ngoặt khi hướng nghiên cứu vào lĩnh vực sản xuất, dù mới giới hạn ở sản xuất nông nghiệp."
+        },
+        {
+          id: 5,
+          chapter: 1,
+          question: "Ba đại biểu tiêu biểu nhất của Kinh tế chính trị tư sản cổ điển Anh là những ai?",
+          options: [
+            "Thomas Mun, François Quesnay và Anne Robert Turgot",
+            "Antoine de Montchrestien, Jean Sismondi và John Keynes",
+            "William Petty, Adam Smith và David Ricardo",
+            "Thomas Malthus, Friedrich List và Alfred Marshall"
+          ],
+          correct: 2,
+          explanation: "Kinh tế chính trị tư sản cổ điển Anh phát triển rực rỡ từ cuối thế kỷ XVIII đến đầu XIX với ba nhà kinh tế tiêu biểu là W. Petty (mở đầu), A. Smith và D. Ricardo."
+        },
+        {
+          id: 6,
+          chapter: 1,
+          question: "Thành tựu lý luận nổi bật của Kinh tế chính trị tư sản cổ điển Anh là gì?",
+          options: [
+            "Bước đầu trình bày có hệ thống các phạm trù kinh tế (hàng hóa, giá trị, tiền lương, lợi nhuận, địa tô) và đặt nền móng cho lý thuyết giá trị - lao động",
+            "Chỉ mô tả các hiện tượng bề ngoài của lưu thông tiền tệ",
+            "Phủ nhận sự tồn tại của quy luật khách quan trong nền kinh tế",
+            "Chứng minh rằng lợi nhuận thương nghiệp chỉ sinh ra từ lừa gạt trong trao đổi"
+          ],
+          correct: 0,
+          explanation: "KTCT tư sản cổ điển Anh đã chuyển nghiên cứu sang nền sản xuất công nghiệp, rút ra kết luận giá trị do hao phí lao động tạo ra và phân tích hệ thống phạm trù như hàng hóa, tiền lương, lợi nhuận, địa tô."
+        },
+        {
+          id: 7,
+          chapter: 1,
+          question: "C. Mác đã kế thừa có phê phán KTCT tư sản cổ điển Anh và thực hiện bước nhảy vọt khoa học nào trong bộ 'Tư bản'?",
+          options: [
+            "Quay trở lại quan điểm của chủ nghĩa trọng nông coi nông nghiệp là ngành duy nhất tạo giá trị",
+            "Loại bỏ hoàn toàn lý thuyết giá trị - lao động để thay bằng lý thuyết lợi ích giới hạn",
+            "Chứng minh chủ nghĩa tư bản là phương thức sản xuất vĩnh cửu không bao giờ thay đổi",
+            "Phát hiện tính hai mặt của lao động sản xuất hàng hóa và xây dựng học thuyết giá trị thặng dư"
+          ],
+          correct: 3,
+          explanation: "Nhờ phương pháp duy vật biện chứng, C. Mác phát hiện ra tính hai mặt của lao động (lao động cụ thể và lao động trừu tượng), từ đó giải quyết mâu thuẫn của cổ điển Anh và xây dựng học thuyết giá trị thặng dư."
+        },
+        {
+          id: 8,
+          chapter: 1,
+          question: "Đối tượng nghiên cứu của Kinh tế chính trị Mác - Lênin là gì?",
+          options: [
+            "Chỉ nghiên cứu kỹ thuật canh tác nông nghiệp và quản trị phân xưởng",
+            "Các quan hệ sản xuất và trao đổi trong một phương thức sản xuất nhất định, đặt trong mối liên hệ với lực lượng sản xuất và kiến trúc thượng tầng",
+            "Các chỉ số kỹ thuật của dây chuyền sản xuất công nghiệp tự động",
+            "Tâm lý tiêu dùng cá nhân tách rời mọi quan hệ xã hội"
+          ],
+          correct: 1,
+          explanation: "KTCT Mác - Lênin nghiên cứu các quan hệ xã hội của sản xuất và trao đổi đặt trong sự liên hệ biện chứng với trình độ phát triển của lực lượng sản xuất và kiến trúc thượng tầng tương ứng."
+        },
+        {
+          id: 9,
+          chapter: 1,
+          question: "Mục đích nghiên cứu của Kinh tế chính trị Mác - Lênin là nhằm điều gì?",
+          options: [
+            "Chỉ mô tả số liệu thống kê giá cả qua các năm lịch sử",
+            "Hướng dẫn kỹ năng đầu tư ngắn hạn trên sàn chứng khoán cá nhân",
+            "Thay thế hoàn toàn vai trò của kế toán và quản trị kinh doanh",
+            "Phát hiện ra các quy luật kinh tế chi phối sự vận động và phát triển của phương thức sản xuất"
+          ],
+          correct: 3,
+          explanation: "Nghiên cứu KTCT Mác - Lênin nhằm tìm ra các quy luật kinh tế khách quan chi phối quan hệ giữa người với người trong sản xuất và trao đổi, phục vụ thực tiễn phát triển kinh tế - xã hội."
+        },
+        {
+          id: 10,
+          chapter: 1,
+          question: "Điểm khác biệt căn bản giữa 'quy luật kinh tế' và 'chính sách kinh tế' là gì?",
+          options: [
+            "Quy luật kinh tế tồn tại khách quan, con người không thể thủ tiêu mà chỉ nhận thức và vận dụng; chính sách kinh tế là sản phẩm chủ quan của con người",
+            "Chính sách kinh tế luôn tồn tại vĩnh viễn không phụ thuộc vào Nhà nước",
+            "Con người có thể ban hành luật để xóa bỏ hoàn toàn quy luật kinh tế",
+            "Quy luật kinh tế và chính sách kinh tế hoàn toàn đồng nhất với nhau"
+          ],
+          correct: 0,
+          explanation: "Quy luật kinh tế phản ánh mối liên hệ bản chất, tất yếu, khách quan của quá trình kinh tế; còn chính sách kinh tế do Nhà nước ban hành dựa trên sự nhận thức (đúng hoặc sai) các quy luật kinh tế đó."
+        },
+        {
+          id: 11,
+          chapter: 1,
+          question: "Phương pháp nghiên cứu quan trọng nhất (đặc thù) của Kinh tế chính trị Mác - Lênin là phương pháp nào?",
+          options: [
+            "Phương pháp thử nghiệm trong phòng thí nghiệm hóa học",
+            "Phương pháp điều tra phỏng vấn ngẫu nhiên đơn thuần",
+            "Phương pháp trừu tượng hóa khoa học",
+            "Phương pháp mô tả hiện tượng thuần túy"
+          ],
+          correct: 2,
+          explanation: "Vì không thể tách các hiện tượng kinh tế - xã hội vào phòng thí nghiệm vật lý hay hóa học, KTCT Mác - Lênin coi trừu tượng hóa khoa học là phương pháp quan trọng nhất."
+        },
+        {
+          id: 12,
+          chapter: 1,
+          question: "Thực chất của phương pháp trừu tượng hóa khoa học trong Kinh tế chính trị Mác - Lênin là gì?",
+          options: [
+            "Tưởng tượng ra các mô hình kinh tế phi thực tế không cần kiểm chứng",
+            "Gạt bỏ những yếu tố ngẫu nhiên, tạm thời, gián tiếp để tách ra những dấu hiệu điển hình, bền vững, mang tính bản chất",
+            "Chỉ nghiên cứu các con số kế toán chi tiết của một doanh nghiệp đơn lẻ",
+            "Bỏ qua toàn bộ lịch sử hình thành của các phạm trù kinh tế"
+          ],
+          correct: 1,
+          explanation: "Trừu tượng hóa khoa học là nhận ra và gạt bỏ khỏi quá trình nghiên cứu những yếu tố ngẫu nhiên, bề ngoài, tạm thời để nắm bắt bản chất ổn định và quy luật chi phối đối tượng."
+        },
+        {
+          id: 13,
+          chapter: 1,
+          question: "Kinh tế chính trị Mác - Lênin thực hiện bốn chức năng cơ bản nào sau đây?",
+          options: [
+            "Sản xuất, Phân phối, Lưu thông và Tiêu dùng",
+            "Nhận thức, Thực tiễn, Tư tưởng và Phương pháp luận",
+            "Lập pháp, Hành pháp, Tư pháp và Giám sát",
+            "Kế hoạch hóa, Thống kê, Kiểm toán và Thuế khóa"
+          ],
+          correct: 1,
+          explanation: "KTCT Mác - Lênin có 4 chức năng cơ bản: chức năng nhận thức, chức năng thực tiễn, chức năng tư tưởng và chức năng phương pháp luận."
+        },
+        {
+          id: 14,
+          chapter: 1,
+          question: "Chức năng thực tiễn và chức năng tư tưởng của Kinh tế chính trị Mác - Lênin được thể hiện qua nội dung nào?",
+          options: [
+            "Chỉ phục vụ hoạt động giải trí học thuật của giảng viên đại học",
+            "Quy định mức lãi suất ngân hàng hằng ngày cho các ngân hàng thương mại",
+            "Cung cấp cơ sở khoa học để xây dựng đường lối, chính sách cải tạo thực tiễn kinh tế và góp phần hình thành thế giới quan, niềm tin khoa học",
+            "Trực tiếp thay thế bộ luật dân sự trong giải quyết tranh chấp hợp đồng"
+          ],
+          correct: 2,
+          explanation: "Chức năng thực tiễn giúp vận dụng quy luật kinh tế vào hoạch định chính sách và nâng cao hiệu quả kinh tế - xã hội; chức năng tư tưởng góp phần xây dựng nền tảng tư tưởng tiến bộ cho người lao động và xã hội."
+        },
+        {
+          id: 15,
+          chapter: 1,
+          question: "Chức năng phương pháp luận của Kinh tế chính trị Mác - Lênin có ý nghĩa gì?",
+          options: [
+            "Là nền tảng lý luận khoa học cho việc nhận diện và nghiên cứu các môn khoa học kinh tế chuyên ngành",
+            "Loại bỏ sự cần thiết của các môn tài chính, ngân hàng và kinh tế học vi mô",
+            "Chỉ áp dụng cho việc tính toán giá thành sản phẩm trong nông nghiệp",
+            "Chỉ dùng để viết sử học thời cổ đại"
+          ],
+          correct: 0,
+          explanation: "KTCT Mác - Lênin cung cấp hệ thống khái niệm, phạm trù và quy luật chung nhất làm cơ sở phương pháp luận cho các khoa học kinh tế chuyên ngành (tài chính, kế toán, quản trị, kinh tế phát triển...)."
+        },
+
+        // ==================== CHƯƠNG 2 (15 CÂU) ====================
+        {
+          id: 16,
+          chapter: 2,
+          question: "Sản xuất hàng hóa chỉ ra đời và tồn tại khi có đủ hai điều kiện nào sau đây?",
+          options: [
+            "Sự xuất hiện tiền giấy và hệ thống ngân hàng thương mại hiện đại",
+            "Sự phát triển của máy hơi nước và nền đại công nghiệp cơ khí",
+            "Sự tồn tại của chế độ công hữu tuyệt đối và kế hoạch hóa tập trung",
+            "Phân công lao động xã hội và Sự tách biệt tương đối về mặt kinh tế giữa các chủ thể sản xuất"
+          ],
+          correct: 3,
+          explanation: "Phân công lao động xã hội làm mỗi người chỉ sản xuất một/vài sản phẩm nên cần trao đổi; sự tách biệt tương đối về kinh tế (do chế độ sở hữu khác nhau quy định) khiến muốn tiêu dùng sản phẩm của người khác phải thông qua mua bán ngang giá."
+        },
+        {
+          id: 17,
+          chapter: 2,
+          question: "Hàng hóa là gì và có hai thuộc tính cơ bản nào?",
+          options: [
+            "Là sản phẩm tự nhiên có sẵn không qua lao động; gồm tính khan hiếm và tính thẩm mỹ",
+            "Là mọi vật phẩm do con người làm ra để tự tiêu dùng trong gia đình",
+            "Là sản phẩm của lao động, thỏa mãn nhu cầu nào đó của con người thông qua trao đổi, mua bán; gồm Giá trị sử dụng và Giá trị",
+            "Là tiền tệ kim loại quý và chứng khoán lưu hành trên thị trường"
+          ],
+          correct: 2,
+          explanation: "Một vật phẩm chỉ trở thành hàng hóa khi là sản phẩm của lao động, có công dụng thỏa mãn nhu cầu con người và đi vào tiêu dùng thông qua trao đổi, mua bán. Hàng hóa luôn thống nhất 2 thuộc tính: giá trị sử dụng và giá trị."
+        },
+        {
+          id: 18,
+          chapter: 2,
+          question: "Nhận định nào sau đây phản ánh ĐÚNG bản chất hai thuộc tính của hàng hóa?",
+          options: [
+            "Giá trị sử dụng do thuộc tính tự nhiên của vật quy định (là phạm trù vĩnh viễn); Giá trị là lao động xã hội kết tinh trong hàng hóa (là phạm trù lịch sử)",
+            "Giá trị sử dụng chỉ tồn tại trong xã hội tư bản chủ nghĩa",
+            "Giá trị của hàng hóa do độ hiếm tự nhiên tạo ra mà không liên quan đến lao động",
+            "Giá trị trao đổi là nội dung bên trong quyết định hoàn toàn giá trị sử dụng"
+          ],
+          correct: 0,
+          explanation: "Giá trị sử dụng (công dụng) là nội dung vật chất, tồn tại vĩnh viễn ở mọi xã hội; còn Giá trị là hao phí lao động xã hội của người sản xuất kết tinh trong hàng hóa, phản ánh quan hệ xã hội và chỉ tồn tại trong kinh tế hàng hóa."
+        },
+        {
+          id: 19,
+          chapter: 2,
+          question: "Tính hai mặt của lao động sản xuất hàng hóa biểu hiện mối quan hệ nào với hai thuộc tính của hàng hóa?",
+          options: [
+            "Lao động cụ thể tạo ra giá trị; Lao động trừu tượng tạo ra giá trị sử dụng",
+            "Lao động chân tay tạo ra giá trị sử dụng; Lao động trí óc chỉ tạo ra giá trị trao đổi",
+            "Cả hai thuộc tính đều chỉ do lao động cụ thể cá biệt tạo ra",
+            "Lao động cụ thể tạo ra giá trị sử dụng; Lao động trừu tượng tạo ra giá trị của hàng hóa"
+          ],
+          correct: 3,
+          explanation: "C. Mác phát hiện lao động sản xuất hàng hóa có tính hai mặt: Lao động cụ thể (nghề nghiệp, công cụ, đối tượng riêng) tạo ra giá trị sử dụng; Lao động trừu tượng (sự hao phí sức lao động nói chung) tạo ra giá trị hàng hóa."
+        },
+        {
+          id: 20,
+          chapter: 2,
+          question: "Lượng giá trị của một đơn vị hàng hóa được đo lường bằng thước đo nào?",
+          options: [
+            "Thời gian lao động cá biệt của người sản xuất có tay nghề kém nhất",
+            "Thời gian lao động xã hội cần thiết để sản xuất ra hàng hóa đó",
+            "Sức mua chủ quan tùy ý của người tiêu dùng giàu có nhất",
+            "Số lượng nguyên liệu vật chất tính theo đơn vị kilôgam"
+          ],
+          correct: 1,
+          explanation: "Lượng giá trị hàng hóa được đo bằng thời gian lao động xã hội cần thiết (thời gian đòi hỏi để sản xuất ra một giá trị sử dụng trong điều kiện sản xuất bình thường của xã hội, trình độ thành thạo và cường độ trung bình)."
+        },
+        {
+          id: 21,
+          chapter: 2,
+          question: "Khi năng suất lao động xã hội tăng lên (các yếu tố khác không đổi) thì lượng giá trị của một đơn vị hàng hóa thay đổi như thế nào?",
+          options: [
+            "Tăng lên tỷ lệ thuận với năng suất lao động",
+            "Không hề thay đổi bất kể năng suất tăng bao nhiêu lần",
+            "Tăng gấp đôi còn tổng số lượng sản phẩm giảm đi",
+            "Giảm xuống tỷ lệ nghịch với năng suất lao động, còn tổng giá trị tạo ra trong một đơn vị thời gian không đổi"
+          ],
+          correct: 3,
+          explanation: "Tăng năng suất lao động làm lượng sản phẩm tăng lên trong cùng thời gian, nên hao phí lao động xã hội kết tinh trong 1 đơn vị hàng hóa giảm xuống (tỷ lệ nghịch), còn tổng giá trị tạo ra không đổi."
+        },
+        {
+          id: 22,
+          chapter: 2,
+          question: "Trong lịch sử, tiền tệ đã ra đời thông qua sự phát triển kế tiếp nhau của bốn hình thái giá trị theo trình tự nào?",
+          options: [
+            "Giản đơn (ngẫu nhiên) → Đầy đủ (mở rộng) → Chung → Tiền tệ",
+            "Đầy đủ → Giản đơn → Tiền tệ → Chung",
+            "Chung → Giản đơn → Đầy đủ → Tiền tệ",
+            "Tiền tệ → Chung → Đầy đủ → Giản đơn"
+          ],
+          correct: 0,
+          explanation: "Tiền tệ là kết quả phát triển lâu dài của sản xuất và trao đổi hàng hóa qua 4 hình thái giá trị: (1) Giản đơn hay ngẫu nhiên → (2) Đầy đủ hay mở rộng → (3) Chung của giá trị → (4) Tiền tệ."
+        },
+        {
+          id: 23,
+          chapter: 2,
+          question: "Theo C. Mác, tiền tệ có năm chức năng cơ bản nào trong nền kinh tế hàng hóa?",
+          options: [
+            "Định giá, Đầu cơ, Cho vay lãi nặng, Thu thuế và Viện trợ",
+            "Tiết kiệm, Chuyển khoản, Phát hành cổ phiếu, Bảo hiểm và Tín dụng",
+            "Thước đo giá trị, Phương tiện lưu thông, Phương tiện cất trữ, Phương tiện thanh toán và Tiền tệ thế giới",
+            "Thước đo trọng lượng, Công cụ sản xuất, Hàng hóa đặc biệt, Cổ tức và Địa tô"
+          ],
+          correct: 2,
+          explanation: "Năm chức năng của tiền tệ gồm: (1) Thước đo giá trị, (2) Phương tiện lưu thông, (3) Phương tiện cất trữ, (4) Phương tiện thanh toán, và (5) Tiền tệ thế giới."
+        },
+        {
+          id: 24,
+          chapter: 2,
+          question: "Khi thực hiện chức năng nào tiền tệ KHÔNG nhất thiết phải là tiền mặt có đủ giá trị (vàng) mà có thể dùng tiền tưởng tượng hoặc tiền ký hiệu (tiền giấy)?",
+          options: [
+            "Phương tiện cất trữ luôn bắt buộc phải là tiền ký hiệu bằng giấy",
+            "Thước đo giá trị (chỉ cần tiền tưởng tượng) và Phương tiện lưu thông / thanh toán (có thể dùng tiền giấy, tiền ký hiệu)",
+            "Chức năng cất trữ và tiền tệ thế giới đều không bao giờ cần tiền đủ giá trị",
+            "Tất cả 5 chức năng đều bắt buộc trao tay vàng khối trực tiếp"
+          ],
+          correct: 1,
+          explanation: "Để làm thước đo giá trị (biểu hiện giá cả), chỉ cần tiền tưởng tượng trong ý nghĩ; khi làm phương tiện lưu thông và thanh toán, tiền chỉ đóng vai trò môi giới chốc lát nên tiền giấy/tiền ký hiệu thay thế được tiền vàng; còn cất trữ đòi hỏi tiền đủ giá trị."
+        },
+        {
+          id: 25,
+          chapter: 2,
+          question: "Nội dung yêu cầu cơ bản nhất của Quy luật giá trị trong sản xuất và lưu thông hàng hóa là gì?",
+          options: [
+            "Mọi người sản xuất phải bán hàng hóa cao hơn giá trị ít nhất 50%",
+            "Sản xuất và trao đổi hàng hóa phải dựa trên cơ sở hao phí lao động xã hội cần thiết (nguyên tắc ngang giá)",
+            "Nhà nước ấn định một mức giá cố định vĩnh viễn cho mọi mặt hàng",
+            "Trao đổi hàng hóa chỉ phụ thuộc vào sở thích ngẫu hứng của người mua"
+          ],
+          correct: 1,
+          explanation: "Quy luật giá trị là quy luật kinh tế cơ bản của sản xuất hàng hóa: đòi hỏi người sản xuất phải làm cho hao phí lao động cá biệt phù hợp (hoặc nhỏ hơn) hao phí lao động xã hội cần thiết, và trao đổi theo nguyên tắc ngang giá."
+        },
+        {
+          id: 26,
+          chapter: 2,
+          question: "Quy luật giá trị phát huy ba tác động cơ bản nào đối với nền kinh tế thị trường?",
+          options: [
+            "Xóa bỏ cạnh tranh, san bằng thu nhập mọi người và cố định công nghệ",
+            "Chỉ làm tăng giá cả hàng hóa và gây lạm phát kéo dài",
+            "Điều tiết sản xuất và lưu thông hàng hóa; kích thích cải tiến kỹ thuật tăng năng suất; phân hóa những người sản xuất thành giàu - nghèo",
+            "Ngăn cản phân công lao động xã hội và thu hẹp thị trường"
+          ],
+          correct: 2,
+          explanation: "Thông qua sự biến động của giá cả xoay quanh giá trị, quy luật giá trị tự phát điều tiết nguồn lực, buộc các chủ thể cải tiến kỹ thuật để hạ giá trị cá biệt và phân hóa người sản xuất thành người giàu, người nghèo."
+        },
+        {
+          id: 27,
+          chapter: 2,
+          question: "Quy luật cung - cầu tác động trực tiếp đến sự hình thành giá cả thị trường như thế nào?",
+          options: [
+            "Cung > Cầu thì giá cả thấp hơn giá trị; Cung < Cầu thì giá cả cao hơn giá trị; Cung = Cầu thì giá cả bằng giá trị",
+            "Cung > Cầu thì giá cả cao hơn giá trị; Cung < Cầu thì giá cả thấp hơn giá trị",
+            "Cung và cầu hoàn toàn không ảnh hưởng đến giá cả thị trường",
+            "Cung giảm mạnh sẽ tự động làm giá cả hàng hóa giảm về 0"
+          ],
+          correct: 0,
+          explanation: "Quy luật cung - cầu điều tiết quan hệ giữa bên bán và bên mua, làm giá cả thị trường xoay quanh giá trị: cung vượt cầu thì giá có xu hướng giảm dưới giá trị, cầu vượt cung thì giá tăng trên giá trị."
+        },
+        {
+          id: 28,
+          chapter: 2,
+          question: "Theo Quy luật lưu thông tiền tệ (M = (P × Q) / V), khối lượng tiền tệ cần thiết cho lưu thông tỷ lệ thuận và tỷ lệ nghịch với đại lượng nào?",
+          options: [
+            "Tỷ lệ nghịch với tổng giá cả hàng hóa và tỷ lệ thuận với tốc độ lưu thông của tiền",
+            "Không phụ thuộc vào số lượng hàng hóa mà chỉ phụ thuộc vào dân số",
+            "Tỷ lệ nghịch với cả khối lượng hàng hóa và mức giá cả",
+            "Tỷ lệ thuận với tổng giá cả hàng hóa lưu thông (P × Q) và tỷ lệ nghịch với tốc độ lưu thông của tiền tệ (V)"
+          ],
+          correct: 3,
+          explanation: "Công thức giản đơn của quy luật lưu thông tiền tệ M = (P × Q) / V cho thấy lượng tiền cần thiết tỷ lệ thuận với tổng số giá cả hàng hóa đem ra lưu thông và tỷ lệ nghịch với số vòng quay trung bình của tiền tệ."
+        },
+        {
+          id: 29,
+          chapter: 2,
+          question: "Trong quy luật cạnh tranh, kết quả kinh tế trực tiếp của cạnh tranh trong nội bộ ngành và cạnh tranh giữa các ngành lần lượt là gì?",
+          options: [
+            "Nội bộ ngành hình thành độc quyền tuyệt đối; giữa các ngành triệt tiêu toàn bộ lợi nhuận",
+            "Cả hai loại cạnh tranh đều làm mất vai trò của giá trị hàng hóa",
+            "Nội bộ ngành hình thành giá trị thị trường (giá trị xã hội); giữa các ngành hình thành tỷ suất lợi nhuận bình quân",
+            "Cạnh tranh giữa các ngành chỉ diễn ra trong lĩnh vực ngân hàng"
+          ],
+          correct: 2,
+          explanation: "Cạnh tranh trong nội bộ ngành thúc đẩy cải tiến kỹ thuật và hình thành giá trị thị trường thống nhất; cạnh tranh giữa các ngành qua tự do di chuyển vốn hình thành tỷ suất lợi nhuận bình quân và giá cả sản xuất."
+        },
+        {
+          id: 30,
+          chapter: 2,
+          question: "Bốn nhóm chủ thể chính tham gia thị trường bao gồm những đối tượng nào và chủ thể nào giữ vai trò quản lý, khắc phục khuyết tật thị trường?",
+          options: [
+            "Người sản xuất, Người tiêu dùng, Các chủ thể trung gian và Nhà nước (Nhà nước quản lý và khắc phục khuyết tật thị trường)",
+            "Công nhân, Nông dân, Trí thức và Sinh viên",
+            "Ngân hàng trung ương, Quỹ đầu tư, Công ty bảo hiểm và Người tiêu dùng",
+            "Chỉ có Người sản xuất và Người tiêu dùng, thị trường hoàn toàn tự cân bằng không cần Nhà nước"
+          ],
+          correct: 0,
+          explanation: "Bốn chủ thể chính trên thị trường là Người sản xuất, Người tiêu dùng, Các chủ thể trung gian (thương nhân, môi giới, ngân hàng...) và Nhà nước (điều tiết vĩ mô và khắc phục các khuyết tật của cơ chế thị trường)."
+        },
+
+        // ==================== CHƯƠNG 3 (15 CÂU) ====================
+        {
+          id: 31,
+          chapter: 3,
+          question: "Trong công thức chung của tư bản T - H - T' (với T' = T + ΔT), đại lượng ΔT được gọi là gì và mâu thuẫn của công thức chung nằm ở đâu?",
+          options: [
+            "ΔT là chi phí vận chuyển; giá trị tăng thêm sinh ra hoàn toàn từ việc bán đắt",
+            "ΔT là tiền thuế nộp cho nhà nước; tiền tự đẻ ra tiền trong két sắt",
+            "ΔT là giá trị sử dụng; lưu thông hàng hóa thông thường H - T - H cũng tạo ra m",
+            "ΔT là giá trị thặng dư (m); mâu thuẫn là giá trị thặng dư không thể sinh ra từ lưu thông thuần túy nhưng cũng không thể tách rời lưu thông"
+          ],
+          correct: 3,
+          explanation: "Công thức chung T - H - T' cho thấy mục đích vận động của tư bản là giá trị tăng thêm ΔT (giá trị thặng dư m). Mâu thuẫn được C. Mác giải quyết nhờ tìm ra hàng hóa đặc biệt trong lưu thông là sức lao động."
+        },
+        {
+          id: 32,
+          chapter: 3,
+          question: "Sức lao động chỉ trở thành hàng hóa khi thỏa mãn đồng thời hai điều kiện lịch sử nào?",
+          options: [
+            "Người lao động có bằng cấp đại học và có sẵn nhiều tư liệu sản xuất",
+            "Người lao động được tự do về thân thể và không có đủ tư liệu sản xuất cần thiết để tự sản xuất ra của cải",
+            "Nhà nước cấm hoàn toàn việc buôn bán hàng hóa tiêu dùng",
+            "Người lao động tự nguyện làm việc không nhận bất kỳ khoản tiền công nào"
+          ],
+          correct: 1,
+          explanation: "Muốn bán sức lao động như một hàng hóa, người lao động phải có quyền sở hữu năng lực lao động của mình (tự do thân thể) đồng thời bị tách khỏi tư liệu sản xuất nên buộc phải bán sức lao động để sinh sống."
+        },
+        {
+          id: 33,
+          chapter: 3,
+          question: "Vì sao hàng hóa sức lao động được coi là 'hàng hóa đặc biệt' đóng vai trò chìa khóa giải quyết mâu thuẫn công thức chung của tư bản?",
+          options: [
+            "Vì giá trị của nó luôn bằng không và không cần chi phí tái sản xuất",
+            "Vì nó có thể lưu giữ mãi mãi trong kho hàng như vàng bạc",
+            "Vì hàng hóa sức lao động không chịu tác động của quy luật cung - cầu",
+            "Vì giá trị sử dụng của nó có tính chất đặc biệt: khi sử dụng sẽ tạo ra một lượng giá trị mới lớn hơn giá trị của bản thân nó"
+          ],
+          correct: 3,
+          explanation: "Khác với hàng hóa thông thường mất dần giá trị khi tiêu dùng, hàng hóa sức lao động khi được sử dụng (lao động) lại tạo ra giá trị mới (v + m) lớn hơn giá trị bản thân nó (v)."
+        },
+        {
+          id: 34,
+          chapter: 3,
+          question: "Trong cơ cấu giá trị hàng hóa G = c + v + m, ký hiệu c và v đại diện cho những bộ phận tư bản nào?",
+          options: [
+            "c là tư bản bất biến (giá trị TLSX chuyển vào sản phẩm không tăng lượng); v là tư bản khả biến (mua sức lao động, nguồn gốc tạo ra giá trị mới)",
+            "c là tư bản lưu động; v là tư bản cố định",
+            "c là lợi nhuận thương nghiệp; v là địa tô nộp cho địa chủ",
+            "c là tiền lương công nhân; v là giá trị máy móc nhà xưởng"
+          ],
+          correct: 0,
+          explanation: "C. Mác chia tư bản thành c (tư bản bất biến: máy móc, nguyên liệu chỉ bảo tồn và chuyển dịch giá trị) và v (tư bản khả biến: dùng mua sức lao động, biến đổi về lượng trong sản xuất để tạo ra v + m)."
+        },
+        {
+          id: 35,
+          chapter: 3,
+          question: "Tỷ suất giá trị thặng dư (m' = (m / v) × 100%) phản ánh điều gì?",
+          options: [
+            "Tốc độ luân chuyển của hàng hóa trong khâu bán lẻ",
+            "Tỷ lệ khấu hao máy móc thiết bị hằng năm",
+            "Trình độ khai thác sức lao động làm thuê của nhà tư bản",
+            "Tổng số tiền thuế mà doanh nghiệp đóng góp cho ngân sách"
+          ],
+          correct: 2,
+          explanation: "Tỷ suất giá trị thặng dư m' = (m / v) × 100% (cũng bằng tỷ lệ giữa thời gian lao động thặng dư và thời gian lao động tất yếu) đo lường trình độ bóc lột/khai thác sức lao động làm thuê."
+        },
+        {
+          id: 36,
+          chapter: 3,
+          question: "Theo C. Mác, bản chất của tiền công trong nền kinh tế thị trường tư bản chủ nghĩa là gì (và phân biệt tiền công danh nghĩa với thực tế ra sao)?",
+          options: [
+            "Là giá cả của lao động, luôn bằng toàn bộ giá trị mới do công nhân tạo ra",
+            "Là giá cả của hàng hóa sức lao động; tiền công danh nghĩa là số tiền nhận được, còn tiền công thực tế đo bằng số lượng tư liệu sinh hoạt mua được",
+            "Là khoản chia đều lợi nhuận ròng của công ty cho tất cả nhân viên",
+            "Tiền công thực tế luôn tăng tỷ lệ thuận với lạm phát giá cả hàng hóa"
+          ],
+          correct: 1,
+          explanation: "Tiền công thực chất là hình thái biểu hiện bằng tiền của giá trị sức lao động (giá cả hàng hóa sức lao động). Tiền công thực tế phụ thuộc vào tiền công danh nghĩa và mức giá hàng hóa tiêu dùng (lạm phát)."
+        },
+        {
+          id: 37,
+          chapter: 3,
+          question: "Căn cứ để phân chia tư bản sản xuất thành 'tư bản cố định' và 'tư bản lưu động' là gì?",
+          options: [
+            "Căn cứ vào vai trò tạo ra giá trị thặng dư hay không tạo ra giá trị thặng dư",
+            "Căn cứ vào phương thức chu chuyển giá trị của các bộ phận tư bản vào sản phẩm trong quá trình sản xuất",
+            "Căn cứ vào nguồn gốc vốn vay trong nước hay vay nước ngoài",
+            "Căn cứ vào quy mô nhân sự ít hay nhiều của doanh nghiệp"
+          ],
+          correct: 1,
+          explanation: "Tư bản cố định (máy móc, nhà xưởng) chuyển dần từng phần giá trị vào sản phẩm qua khấu hao; Tư bản lưu động (nguyên nhiên liệu, sức lao động) chuyển toàn bộ giá trị một lần ngay trong một chu kỳ sản xuất."
+        },
+        {
+          id: 38,
+          chapter: 3,
+          question: "Chu chuyển của tư bản được đo lường bằng hai chỉ tiêu nào?",
+          options: [
+            "Giá trị sử dụng và giá trị trao đổi của hàng hóa",
+            "Lãi suất ngân hàng và tỷ giá hối đoái ngoại tệ",
+            "Thời gian chu chuyển và tốc độ chu chuyển tư bản (n = CH / ch)",
+            "Mức lương tối thiểu vùng và chỉ số giá tiêu dùng CPI"
+          ],
+          correct: 2,
+          explanation: "Chu chuyển tư bản là tuần hoàn tư bản xét với tư cách quá trình định kỳ đổi mới và lặp lại; đo bằng thời gian một vòng chu chuyển (sản xuất + lưu thông) và số vòng chu chuyển trong một năm n = CH / ch."
+        },
+        {
+          id: 39,
+          chapter: 3,
+          question: "Hai phương pháp cơ bản để sản xuất giá trị thặng dư trong nền kinh tế thị trường tư bản chủ nghĩa khác nhau ở điểm nào?",
+          options: [
+            "Phương pháp tuyệt đối kéo dài ngày lao động hoặc tăng cường độ lao động; phương pháp tương đối rút ngắn thời gian lao động tất yếu nhờ tăng năng suất lao động xã hội",
+            "Phương pháp tuyệt đối chỉ áp dụng trong nông nghiệp; phương pháp tương đối chỉ áp dụng trong ngân hàng",
+            "Phương pháp tuyệt đối dựa vào cải tiến công nghệ thông tin; phương pháp tương đối dựa vào kéo dài giờ làm lên 16 tiếng",
+            "Cả hai phương pháp đều làm giảm tỷ suất giá trị thặng dư của doanh nghiệp"
+          ],
+          correct: 0,
+          explanation: "Giá trị thặng dư tuyệt đối thu được bằng cách kéo dài ngày lao động vượt quá thời gian tất yếu (hoặc tăng cường độ lao động); giá trị thặng dư tương đối thu được nhờ tăng năng suất lao động xã hội làm giảm giá trị tư liệu sinh hoạt và rút ngắn thời gian lao động tất yếu."
+        },
+        {
+          id: 40,
+          chapter: 3,
+          question: "Giá trị thặng dư siêu ngạch là gì và giữ vai trò gì đối với sự phát triển kỹ thuật trong từng doanh nghiệp?",
+          options: [
+            "Là phần giá trị thặng dư thu được do bán phá giá hàng tồn kho",
+            "Là khoản trợ cấp không hoàn lại từ ngân sách nhà nước",
+            "Là hiện tượng cố định vĩnh viễn chỉ thuộc về một doanh nghiệp suốt nhiều thế kỷ",
+            "Là phần giá trị thặng dư thu thêm do áp dụng công nghệ mới làm giá trị cá biệt thấp hơn giá trị xã hội; là động lực trực tiếp thúc đẩy cải tiến kỹ thuật"
+          ],
+          correct: 3,
+          explanation: "Giá trị thặng dư siêu ngạch là biến tướng của giá trị thặng dư tương đối, mang tính tạm thời ở từng xí nghiệp nhưng tồn tại thường xuyên trong toàn xã hội, thôi thúc các doanh nghiệp liên tục đổi mới công nghệ."
+        },
+        {
+          id: 41,
+          chapter: 3,
+          question: "Bản chất của quá trình tích lũy tư bản là gì?",
+          options: [
+            "Việc cất giữ toàn bộ tiền lợi nhuận vào két sắt không đưa vào sản xuất",
+            "Việc bán bớt máy móc nhà xưởng để chi tiêu cá nhân",
+            "Việc chuyển hóa một bộ phận giá trị thặng dư trở lại thành tư bản để thực hiện tái sản xuất mở rộng",
+            "Việc vay nợ tiêu dùng của người lao động làm thuê"
+          ],
+          correct: 2,
+          explanation: "Tích lũy tư bản thực chất là tư bản hóa giá trị thặng dư: nhà tư bản không tiêu dùng hết giá trị thặng dư thu được mà trích một phần bổ sung vào tư bản (c và v) nhằm mở rộng quy mô sản xuất."
+        },
+        {
+          id: 42,
+          chapter: 3,
+          question: "Một trong những hệ quả tất yếu của quá trình tích lũy tư bản đối với cấu tạo tư bản và quy mô sản xuất là gì?",
+          options: [
+            "Làm tăng cấu tạo hữu cơ của tư bản (c/v) và thúc đẩy tích tụ, tập trung tư bản",
+            "Làm giảm cấu tạo hữu cơ của tư bản (c/v) về gần bằng 0",
+            "Xóa bỏ hoàn toàn mọi sự khác biệt về thu nhập trong xã hội",
+            "Khiến doanh nghiệp ngày càng thu hẹp quy mô thành kinh tế hộ gia đình"
+          ],
+          correct: 0,
+          explanation: "Tích lũy tư bản kéo theo đổi mới kỹ thuật nên phần tư bản bất biến (c) tăng nhanh hơn tư bản khả biến (v) làm cấu tạo hữu cơ (c/v) tăng lên, đồng thời đẩy mạnh tích tụ và tập trung tư bản."
+        },
+        {
+          id: 43,
+          chapter: 3,
+          question: "Trong nền kinh tế thị trường, Lợi nhuận (p = G - k, với chi phí sản xuất k = c + v) có mối quan hệ bản chất như thế nào với giá trị thặng dư (m)?",
+          options: [
+            "Lợi nhuận và giá trị thặng dư là hai phạm trù hoàn toàn đối lập, không liên quan nhau",
+            "Lợi nhuận chỉ do máy móc thiết bị c tạo ra chứ không liên quan đến sức lao động",
+            "Trong mọi trường hợp giao dịch, lợi nhuận luôn lớn hơn giá trị thặng dư gấp 10 lần",
+            "Lợi nhuận là hình thái biểu hiện của giá trị thặng dư trên bề mặt thị trường, dễ gây ngộ nhận rằng toàn bộ tư bản ứng trước (c + v) sinh ra nó"
+          ],
+          correct: 3,
+          explanation: "Về bản chất, lợi nhuận (p) chính là giá trị thặng dư (m) được quan niệm như con đẻ của toàn bộ tư bản ứng trước (k = c + v), do đó che giấu nguồn gốc thực sự của m là từ tư bản khả biến v."
+        },
+        {
+          id: 44,
+          chapter: 3,
+          question: "Trong các hình thức biểu hiện của giá trị thặng dư, 'Lợi tức' (z) phản ánh quan hệ kinh tế nào?",
+          options: [
+            "Là toàn bộ tiền lương cộng thưởng cuối năm của công nhân sản xuất",
+            "Là một phần của lợi nhuận bình quân mà nhà tư bản đi vay phải trả cho người cho vay vì quyền sử dụng tư bản tiền tệ nhàn rỗi",
+            "Là khoản tiền phạt hành chính khi doanh nghiệp vi phạm môi trường",
+            "Là số tiền mà người cho vay phải trả lại cho địa chủ"
+          ],
+          correct: 1,
+          explanation: "Lợi tức (z) là giá cả quyền sử dụng tư bản cho vay trong thời gian nhất định; thông thường tỷ suất lợi tức nằm trong giới hạn 0 < z' < p' bình quân."
+        },
+        {
+          id: 45,
+          chapter: 3,
+          question: "Địa tô tư bản chủ nghĩa (R) là gì và hai hình thức cơ bản của địa tô gồm những loại nào?",
+          options: [
+            "Là thuế giá trị gia tăng đánh trên hàng nông sản xuất khẩu; gồm Địa tô nội địa và Địa tô quốc tế",
+            "Là tiền công trả cho nông dân làm thuê; gồm Địa tô danh nghĩa và Địa tô thực tế",
+            "Là toàn bộ doanh thu bán thóc lúa chưa trừ chi phí giống và phân bón",
+            "Là phần giá trị thặng dư còn lại sau khi đã khấu trừ phần lợi nhuận bình quân mà nhà tư bản kinh doanh nông nghiệp nộp cho địa chủ; gồm Địa tô chênh lệch và Địa tô tuyệt đối"
+          ],
+          correct: 3,
+          explanation: "Địa tô tư bản chủ nghĩa là phần giá trị thặng dư siêu ngạch trong nông nghiệp nộp cho địa chủ; gồm Địa tô chênh lệch (I do độ màu mỡ/vị trí tự nhiên thuận lợi, II do đầu tư thâm canh) và Địa tô tuyệt đối (do độc quyền tư hữu ruộng đất)."
+        },
+
+        // ==================== CHƯƠNG 4 (15 CÂU) ====================
+        {
+          id: 46,
+          chapter: 4,
+          question: "Theo phân tích của V.I. Lênin, mối quan hệ giữa cạnh tranh và độc quyền trong nền kinh tế thị trường được hiểu như thế nào?",
+          options: [
+            "Độc quyền sinh ra từ cạnh tranh tự do, đối lập với cạnh tranh tự do nhưng không thủ tiêu cạnh tranh mà làm cạnh tranh trở nên gay gắt hơn",
+            "Độc quyền xóa bỏ hoàn toàn cạnh tranh, tạo ra trạng thái tĩnh lặng tuyệt đối",
+            "Cạnh tranh và độc quyền chưa từng cùng tồn tại trong lịch sử kinh tế",
+            "Nhà nước tạo ra độc quyền trước rồi mới phát sinh cạnh tranh tự do"
+          ],
+          correct: 0,
+          explanation: "V.I. Lênin khẳng định: cạnh tranh tự do đẻ ra tập trung sản xuất và dẫn tới độc quyền; độc quyền tồn tại song song với cạnh tranh, không thủ tiêu cạnh tranh mà làm nó khốc liệt hơn với quy mô lớn hơn."
+        },
+        {
+          id: 47,
+          chapter: 4,
+          question: "Trong giai đoạn chủ nghĩa tư bản độc quyền, cạnh tranh diễn ra dưới những hình thức chủ yếu nào?",
+          options: [
+            "Chỉ còn duy nhất cạnh tranh giữa các hộ tiểu thương bán lẻ",
+            "Chỉ có cạnh tranh về giá trong phạm vi một thị trấn nhỏ",
+            "Cạnh tranh giữa tổ chức độc quyền với doanh nghiệp ngoài độc quyền; giữa các tổ chức độc quyền với nhau; và trong nội bộ các tổ chức độc quyền",
+            "Không còn cạnh tranh vì mọi doanh nghiệp đều sáp nhập thành một hãng duy nhất"
+          ],
+          correct: 2,
+          explanation: "Thời kỳ độc quyền xuất hiện thêm các loại cạnh tranh mới gay gắt hơn: giữa tổ chức độc quyền với doanh nghiệp ngoài độc quyền, giữa các tổ chức độc quyền cùng/khác ngành, và ngay trong nội bộ tổ chức độc quyền."
+        },
+        {
+          id: 48,
+          chapter: 4,
+          question: "Nguyên nhân kinh tế cơ bản nhất dẫn đến sự ra đời của các tổ chức độc quyền vào cuối thế kỷ XIX - đầu XX là gì?",
+          options: [
+            "Sự biến mất của thị trường chứng khoán và ngân hàng thương mại",
+            "Sự phát triển của lực lượng sản xuất và khoa học kỹ thuật thúc đẩy tích tụ, tập trung sản xuất quy mô lớn và cạnh tranh khốc liệt",
+            "Quyết định cấm doanh nghiệp tư nhân phát triển của các quốc gia châu Âu",
+            "Sự sụt giảm đột ngột của thương mại quốc tế xuống mức bằng không"
+          ],
+          correct: 1,
+          explanation: "Thành tựu khoa học kỹ thuật cuối thế kỷ XIX đòi hỏi vốn lớn, đẩy mạnh tích tụ và tập trung sản xuất; kết hợp với khủng hoảng kinh tế và cạnh tranh gay gắt khiến các xí nghiệp lớn liên minh lại thành tổ chức độc quyền."
+        },
+        {
+          id: 49,
+          chapter: 4,
+          question: "Bốn hình thức tổ chức độc quyền cơ bản phát triển theo mức độ liên kết từ thấp đến cao là:",
+          options: [
+            "Trust → Cartel → Consortium → Syndicate",
+            "Cartel → Syndicate → Trust → Consortium",
+            "Consortium → Trust → Syndicate → Cartel",
+            "Syndicate → Consortium → Cartel → Trust"
+          ],
+          correct: 1,
+          explanation: "Mức độ liên kết chặt chẽ tăng dần qua 4 hình thức cổ điển: Cartel (liên minh giá/thị trường) → Syndicate (chung đầu mối lưu thông) → Trust (chung cả sản xuất và tiêu thụ) → Consortium (liên kết đa ngành gồm công nghiệp và ngân hàng)."
+        },
+        {
+          id: 50,
+          chapter: 4,
+          question: "Điểm khác biệt cốt lõi giữa hình thức tổ chức độc quyền Cartel (Các-ten) và Trust (Tơ-rớt) là gì?",
+          options: [
+            "Cartel chỉ hoạt động trong nông nghiệp còn Trust chỉ hoạt động trong y tế",
+            "Trong Trust mỗi thành viên tự do định giá bán phá giá lẫn nhau",
+            "Trong Cartel các xí nghiệp vẫn giữ độc lập về sản xuất và lưu thông (chỉ thỏa thuận giá, sản lượng, thị trường); trong Trust mọi thành viên mất độc lập, sản xuất và tiêu thụ hợp nhất dưới một ban quản trị chung",
+            "Cartel hợp nhất toàn bộ tài sản thành một pháp nhân duy nhất ngay từ đầu"
+          ],
+          correct: 2,
+          explanation: "Cartel là hình thức liên minh lỏng lẻo dễ tan vỡ vì các thành viên còn độc lập sản xuất và lưu thông; Trust thống nhất hoàn toàn cả sản xuất, tiêu thụ và tài vụ thành một công ty cổ phần khổng lồ."
+        },
+        {
+          id: 51,
+          chapter: 4,
+          question: "Theo V.I. Lênin, 'Tư bản tài chính' là kết quả của quá trình nào sau đây?",
+          options: [
+            "Sự tích tụ, tập trung dẫn đến hợp nhất (thâm nhập lẫn nhau) giữa tư bản độc quyền ngân hàng và tư bản độc quyền công nghiệp",
+            "Sự tách rời hoàn toàn giữa hoạt động ngân hàng và hoạt động sản xuất công nghiệp",
+            "Việc các công ty chỉ sử dụng tiền mặt mà không vay vốn ngân hàng",
+            "Hoạt động cứu trợ nhân đạo của các quỹ từ thiện quốc tế"
+          ],
+          correct: 0,
+          explanation: "Khi độc quyền ngân hàng và độc quyền công nghiệp liên kết, mua cổ phần và cử đại diện vào ban quản trị của nhau đã hình thành Tư bản tài chính và bọn đầu sỏ tài chính chi phối nền kinh tế - chính trị qua 'chế độ tham dự'."
+        },
+        {
+          id: 52,
+          chapter: 4,
+          question: "Bản chất của 'Xuất khẩu tư bản' trong chủ nghĩa tư bản độc quyền là gì và được thực hiện qua hai hình thức chủ yếu nào?",
+          options: [
+            "Là việc bán hàng hóa tiêu dùng ế thừa sang nước láng giềng",
+            "Là việc chỉ viện trợ không hoàn lại toàn bộ ngân sách cho các nước nghèo",
+            "Là việc cấm toàn bộ dòng vốn đầu tư di chuyển qua biên giới quốc gia",
+            "Là xuất khẩu giá trị ra nước ngoài nhằm thu giá trị thặng dư và lợi nhuận cao; gồm đầu tư trực tiếp (FDI) và đầu tư gián tiếp (cho vay, mua cổ phiếu/trái phiếu)"
+          ],
+          correct: 3,
+          explanation: "Xuất khẩu tư bản là đưa tư bản (tiền, công nghệ, máy móc...) ra nước ngoài kinh doanh hoặc cho vay để chiếm đoạt giá trị thặng dư và lợi nhuận ở các nước nhập khẩu tư bản, gồm hình thức trực tiếp (FDI) và gián tiếp."
+        },
+        {
+          id: 53,
+          chapter: 4,
+          question: "So với giai đoạn chủ nghĩa tư bản tự do cạnh tranh, đặc trưng kinh tế đối ngoại nổi bật nhất của giai đoạn chủ nghĩa tư bản độc quyền là gì?",
+          options: [
+            "Giai đoạn độc quyền chỉ trao đổi hàng hóa theo hình thức hàng đổi hàng",
+            "Giai đoạn tự do cạnh tranh thực hiện đầu tư FDI quy mô toàn cầu nhiều hơn giai đoạn độc quyền",
+            "Giai đoạn tự do cạnh tranh chủ yếu xuất khẩu hàng hóa; giai đoạn độc quyền nổi bật lên là xuất khẩu tư bản",
+            "Không có sự khác biệt nào giữa hai giai đoạn về dòng vốn quốc tế"
+          ],
+          correct: 2,
+          explanation: "Ở giai đoạn tự do cạnh tranh, xuất khẩu hàng hóa giữ vai trò chủ yếu; sang giai đoạn độc quyền, do xuất hiện 'tư bản thừa' tương đối và nhu cầu bành trướng thị trường, xuất khẩu tư bản trở thành phổ biến."
+        },
+        {
+          id: 54,
+          chapter: 4,
+          question: "Đặc điểm thứ tư của chủ nghĩa tư bản độc quyền theo phân tích của V.I. Lênin đề cập đến vấn đề gì?",
+          options: [
+            "Sự phân chia thế giới về mặt kinh tế giữa các liên minh (tổ chức) độc quyền quốc tế",
+            "Việc xóa bỏ toàn bộ các tập đoàn đa quốc gia trên thế giới",
+            "Sự chấm dứt mọi hoạt động đầu tư xuyên biên giới",
+            "Việc áp dụng chế độ tự cung tự cấp ở từng địa phương"
+          ],
+          correct: 0,
+          explanation: "Xuất khẩu tư bản mở rộng dẫn đến cuộc cạnh tranh khốc liệt trên thị trường thế giới, buộc các tổ chức độc quyền lớn thỏa hiệp tạm thời để phân chia thị trường tiêu thụ, nguồn nguyên liệu và phạm vi ảnh hưởng kinh tế."
+        },
+        {
+          id: 55,
+          chapter: 4,
+          question: "Đặc điểm thứ năm của chủ nghĩa tư bản độc quyền theo V.I. Lênin nói về hiện tượng lịch sử nào?",
+          options: [
+            "Sự sáp nhập mọi quốc gia thành một chính phủ thế giới hòa bình tuyệt đối",
+            "Việc trao trả độc lập ngay lập tức cho tất cả các thuộc địa vào năm 1900",
+            "Sự biến mất của xung đột lợi ích giữa các cường quốc",
+            "Sự phân chia thế giới về mặt lãnh thổ giữa các cường quốc đế quốc"
+          ],
+          correct: 3,
+          explanation: "Đặc điểm thứ năm là cuộc đấu tranh giữa các cường quốc đế quốc nhằm phân chia (và phân chia lại) lãnh thổ, thuộc địa trên thế giới, bắt nguồn từ quy luật phát triển không đều về kinh tế và chính trị."
+        },
+        {
+          id: 56,
+          chapter: 4,
+          question: "Khái niệm 'Độc quyền nhà nước' trong chủ nghĩa tư bản được hiểu chính xác là gì?",
+          options: [
+            "Là sự tách biệt tuyệt đối giữa chính phủ và các tập đoàn kinh tế tư nhân",
+            "Là sự kết hợp sức mạnh của các tổ chức độc quyền tư nhân với sức mạnh của Nhà nước tư sản thành một cơ cấu thống nhất",
+            "Là việc quốc hữu hóa 100% tài sản tư nhân để xóa bỏ kinh tế thị trường",
+            "Là tình trạng nhà nước tư sản không thu bất kỳ loại thuế nào từ tập đoàn lớn"
+          ],
+          correct: 1,
+          explanation: "Độc quyền nhà nước trong CNTB là sự dung hợp sức mạnh kinh tế của các tổ chức độc quyền tư nhân với quyền lực chính trị - kinh tế của Nhà nước tư sản nhằm bảo vệ lợi ích của giai cấp tư sản độc quyền và cứu nguy cho CNTB."
+        },
+        {
+          id: 57,
+          chapter: 4,
+          question: "Nguyên nhân nào KHÔNG thuộc nhóm nguyên nhân dẫn tới sự hình thành chủ nghĩa tư bản độc quyền nhà nước?",
+          options: [
+            "Tích tụ và tập trung sản xuất quá lớn đòi hỏi sự điều tiết kế hoạch ở tầm vĩ mô của Nhà nước",
+            "Xuất hiện các ngành kết cấu hạ tầng và nghiên cứu khoa học đòi hỏi vốn khổng lồ, thu hồi chậm mà tư nhân không muốn đảm nhận",
+            "Mâu thuẫn giai cấp và xu hướng quốc tế hóa đòi hỏi vai trò can thiệp trực tiếp của Nhà nước",
+            "Mong muốn tự nguyện giải thể toàn bộ hệ thống tư hữu tư bản chủ nghĩa của giới tài phiệt"
+          ],
+          correct: 3,
+          explanation: "Độc quyền nhà nước hình thành do yêu cầu tất yếu của xã hội hóa lực lượng sản xuất và nhằm bảo vệ, củng cố sự thống trị của tư bản độc quyền chứ không phải để xóa bỏ chế độ tư bản."
+        },
+        {
+          id: 58,
+          chapter: 4,
+          question: "Khi tổ chức độc quyền áp đặt giá cả độc quyền (giá độc quyền cao khi bán, giá độc quyền thấp khi mua), quy luật giá trị biểu hiện như thế nào?",
+          options: [
+            "Quy luật giá trị không bị thủ tiêu mà biểu hiện thông qua hình thức giá cả độc quyền, tổng giá cả toàn xã hội vẫn xoay quanh tổng giá trị",
+            "Quy luật giá trị bị thủ tiêu hoàn toàn trên mọi phạm vi",
+            "Giá cả độc quyền luôn thấp hơn chi phí sản xuất của tổ chức độc quyền",
+            "Mọi doanh nghiệp nhỏ đều tự do bán cao hơn giá của tổ chức độc quyền"
+          ],
+          correct: 0,
+          explanation: "Giá cả độc quyền có thể chênh lệch lớn so với giá trị từng mặt hàng, nhưng xét trên phạm vi toàn xã hội thì tổng giá cả vẫn bằng tổng giá trị — tức quy luật giá trị vẫn hoạt động dưới hình thái mới."
+        },
+        {
+          id: 59,
+          chapter: 4,
+          question: "Một trong những tác động tích cực của độc quyền đối với sự phát triển kinh tế - kỹ thuật là gì?",
+          options: [
+            "Loại bỏ hoàn toàn mọi rủi ro khủng hoảng kinh tế chu kỳ",
+            "Đảm bảo mọi doanh nghiệp nhỏ lẻ đều hưởng lợi nhuận bằng các tập đoàn lớn",
+            "Tạo nguồn lực tài chính và nhân lực to lớn để nghiên cứu, ứng dụng tiến bộ khoa học - kỹ thuật và nâng cao năng suất lao động",
+            "Giảm bớt nhu cầu đổi mới công nghệ trên toàn cầu"
+          ],
+          correct: 2,
+          explanation: "Nhờ tích tụ vốn và quy mô lớn, các tổ chức độc quyền có điều kiện đầu tư mạnh vào R&D, hiện đại hóa sản xuất, tăng năng suất lao động và thúc đẩy lực lượng sản xuất phát triển."
+        },
+        {
+          id: 60,
+          chapter: 4,
+          question: "Tác động tiêu cực chủ yếu của độc quyền đối với nền kinh tế thị trường và người tiêu dùng là gì?",
+          options: [
+            "Làm giảm hoàn toàn giá bán hàng hóa xuống dưới chi phí sản xuất",
+            "Gây cạnh tranh không hoàn hảo làm thiệt hại người tiêu dùng, có thể kìm hãm tiến bộ kỹ thuật nếu thiếu áp lực cạnh tranh và làm gia tăng phân hóa giàu nghèo",
+            "Khiến lực lượng sản xuất quay trở về trình độ thủ công thời trung cổ",
+            "Làm tăng thu nhập đồng đều cho toàn bộ tầng lớp lao động phổ thông"
+          ],
+          correct: 1,
+          explanation: "Độc quyền có thể lợi dụng vị thế thống trị để định giá cao gây bất lợi cho xã hội, trì hoãn ứng dụng phát minh mới khi đang thu lợi lớn từ công nghệ cũ và đào sâu phân hóa thu nhập."
+        },
+
+        // ==================== CHƯƠNG 5 (15 CÂU) ====================
+        {
+          id: 61,
+          chapter: 5,
+          question: "Kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam được xác định là nền kinh tế như thế nào?",
+          options: [
+            "Nền kinh tế kế hoạch hóa tập trung bao cấp hoàn toàn, cấm mọi giao dịch thị trường",
+            "Vận hành theo các quy luật thị trường có sự điều tiết của Nhà nước pháp quyền XHCN dưới sự lãnh đạo của Đảng Cộng sản Việt Nam, vì mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh",
+            "Nền kinh tế thị trường tự do tuyệt đối theo kiểu thả nổi, không có sự quản lý của Nhà nước",
+            "Nền kinh tế chỉ phát triển duy nhất thành phần kinh tế nhà nước"
+          ],
+          correct: 1,
+          explanation: "KTTT định hướng XHCN vừa tuân thủ đầy đủ quy luật khách quan của thị trường, vừa bảo đảm định hướng XHCN với vai trò lãnh đạo của Đảng, quản lý của Nhà nước nhằm mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh."
+        },
+        {
+          id: 62,
+          chapter: 5,
+          question: "Mục tiêu tổng quát và hệ giá trị định hướng của phát triển kinh tế thị trường định hướng XHCN ở Việt Nam là gì?",
+          options: [
+            "Tối đa hóa lợi nhuận của một nhóm nhỏ tư bản tài chính bằng mọi giá",
+            "Đóng cửa nền kinh tế để giữ nguyên mô hình sản xuất tự cấp tự túc",
+            "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh",
+            "Chỉ chú trọng tăng trưởng GDP mà không quan tâm đến công bằng xã hội"
+          ],
+          correct: 2,
+          explanation: "Định hướng XHCN ở Việt Nam hướng tới xác lập quan hệ sản xuất tiến bộ phù hợp với trình độ LLSX, hiện thực hóa mục tiêu 'dân giàu, nước mạnh, dân chủ, công bằng, văn minh'."
+        },
+        {
+          id: 63,
+          chapter: 5,
+          question: "Phát triển kinh tế thị trường định hướng XHCN ở Việt Nam mang tính tất yếu khách quan trước hết vì lý do nào?",
+          options: [
+            "Phù hợp với xu hướng phát triển khách quan của thời đại, phát huy tính ưu việt trong phân bổ nguồn lực thúc đẩy LLSX và phù hợp khát vọng của nhân dân",
+            "Do sự áp đặt từ bên ngoài chứ không xuất phát từ nhu cầu nội tại của Việt Nam",
+            "Vì kinh tế thị trường hoàn toàn không có bất kỳ khuyết tật nào cần khắc phục",
+            "Vì Việt Nam không có nguồn lực lao động nên không thể tổ chức sản xuất"
+          ],
+          correct: 0,
+          explanation: "Tính tất yếu bắt nguồn từ thực tiễn tồn tại nhiều hình thức sở hữu và phân công lao động xã hội, từ vai trò động lực của KTTT trong giải phóng LLSX và mục tiêu tiến bộ xã hội của Việt Nam."
+        },
+        {
+          id: 64,
+          chapter: 5,
+          question: "Về quan hệ sở hữu và các thành phần kinh tế, đặc trưng cơ bản của KTTT định hướng XHCN ở Việt Nam hiện nay là gì?",
+          options: [
+            "Chỉ thừa nhận duy nhất sở hữu toàn dân và sở hữu tập thể",
+            "Kinh tế có vốn đầu tư nước ngoài giữ vai trò lãnh đạo toàn bộ nền kinh tế",
+            "Xóa bỏ hoàn toàn kinh tế tư nhân để chuyển sang kinh tế tự cung tự cấp",
+            "Có nhiều hình thức sở hữu và nhiều thành phần kinh tế bình đẳng trước pháp luật; kinh tế nhà nước giữ vai trò chủ đạo, kinh tế tư nhân là một động lực quan trọng"
+          ],
+          correct: 3,
+          explanation: "Việt Nam phát triển nền kinh tế đa sở hữu, đa thành phần (kinh tế nhà nước, tập thể, tư nhân, có vốn ĐTNN) cùng hợp tác và cạnh tranh lành mạnh; trong đó kinh tế nhà nước giữ vai trò chủ đạo và kinh tế tư nhân là một động lực quan trọng."
+        },
+        {
+          id: 65,
+          chapter: 5,
+          question: "Trong KTTT định hướng XHCN ở Việt Nam, quan hệ phân phối được thực hiện theo nguyên tắc chủ yếu nào?",
+          options: [
+            "Phân phối bình quân chia đều theo đầu người bất kể hiệu quả lao động",
+            "Chỉ phân phối duy nhất theo số vốn đầu tư cổ phần",
+            "Thực hiện nhiều hình thức phân phối, trong đó phân phối theo kết quả lao động, hiệu quả kinh tế, mức đóng góp vốn/nguồn lực và thông qua hệ thống an sinh, phúc lợi xã hội",
+            "Phân phối hoàn toàn bằng tem phiếu hiện vật như thời kỳ bao cấp"
+          ],
+          correct: 2,
+          explanation: "Quan hệ phân phối phản ánh công bằng về cơ hội và kết quả đóng góp: vừa khuyến khích người tài, người đầu tư (theo lao động, hiệu quả, vốn) vừa bảo đảm an sinh xã hội qua phúc lợi công."
+        },
+        {
+          id: 66,
+          chapter: 5,
+          question: "Quan điểm đặc trưng của Việt Nam về mối quan hệ giữa tăng trưởng kinh tế và công bằng xã hội là gì?",
+          options: [
+            "Gắn tăng trưởng kinh tế với thực hiện tiến bộ và công bằng xã hội ngay trong từng bước, từng chính sách phát triển",
+            "Phát triển kinh tế thật giàu trước rồi mới nghĩ đến công bằng xã hội sau nhiều thập kỷ",
+            "Hy sinh hoàn toàn tăng trưởng kinh tế để thực hiện chia đều thu nhập",
+            "Giao toàn bộ vấn đề công bằng xã hội cho cơ chế thị trường tự giải quyết"
+          ],
+          correct: 0,
+          explanation: "Khác với một số mô hình tăng trưởng trước - công bằng sau, Việt Nam chủ trương gắn kết hữu cơ tăng trưởng kinh tế với phát triển văn hóa, con người và thực hiện công bằng xã hội ngay trong từng giai đoạn."
+        },
+        {
+          id: 67,
+          chapter: 5,
+          question: "Ba nhóm nội dung trọng tâm cần thực hiện để hoàn thiện thể chế KTTT định hướng XHCN ở Việt Nam là gì?",
+          options: [
+            "Đình chỉ cổ phần hóa doanh nghiệp; đóng băng giá cả hành chính; hạn chế giao thương quốc tế",
+            "Tập trung toàn bộ quyền lực sản xuất về một bộ duy nhất; bỏ qua thị trường tài chính",
+            "Cắt giảm hoàn toàn chính sách an sinh xã hội và xóa bỏ thị trường lao động",
+            "Hoàn thiện thể chế về sở hữu & thành phần kinh tế; phát triển đồng bộ các yếu tố thị trường & các loại thị trường; gắn tăng trưởng với tiến bộ, công bằng xã hội và hội nhập quốc tế"
+          ],
+          correct: 3,
+          explanation: "Hoàn thiện thể chế KTTT định hướng XHCN đòi hỏi đồng bộ từ xác lập quyền sở hữu và bình đẳng các thành phần kinh tế, phát triển các loại thị trường đến hoàn thiện cơ chế điều tiết gắn tăng trưởng với công bằng và hội nhập."
+        },
+        {
+          id: 68,
+          chapter: 5,
+          question: "Trong các loại thị trường cần phát triển đồng bộ ở Việt Nam, nhóm thị trường yếu tố sản xuất cơ bản bao gồm những thị trường nào?",
+          options: [
+            "Chỉ duy nhất thị trường nông sản thực phẩm bán lẻ",
+            "Thị trường tài chính (vốn), thị trường bất động sản, thị trường lao động và thị trường khoa học - công nghệ",
+            "Thị trường tem phiếu và phân phối hiện vật nhà nước",
+            "Chỉ thị trường hàng xa xỉ nhập khẩu"
+          ],
+          correct: 1,
+          explanation: "Bên cạnh thị trường hàng hóa - dịch vụ, phát triển đồng bộ các loại thị trường yếu tố đầu vào (vốn/tài chính, bất động sản, sức lao động, KH-CN) là điều kiện thiết yếu để phân bổ nguồn lực hiệu quả."
+        },
+        {
+          id: 69,
+          chapter: 5,
+          question: "Trong Kinh tế chính trị Mác - Lênin, 'lợi ích kinh tế' là gì và phản ánh điều gì?",
+          options: [
+            "Là danh hiệu tinh thần hoàn toàn không gắn với thu nhập vật chất",
+            "Là khoản tiền trợ cấp ngẫu nhiên không liên quan đến quá trình sản xuất",
+            "Là cảm xúc thẩm mỹ khi thưởng thức nghệ thuật",
+            "Là lợi ích vật chất thu được khi thực hiện các hoạt động kinh tế của con người, phản ánh mục đích và động cơ khách quan của các quan hệ kinh tế"
+          ],
+          correct: 3,
+          explanation: "Lợi ích kinh tế là sự thỏa mãn nhu cầu vật chất của con người thông qua hoạt động kinh tế; nó tồn tại khách quan và đóng vai trò động cơ trực tiếp thúc đẩy hành động của mọi chủ thể."
+        },
+        {
+          id: 70,
+          chapter: 5,
+          question: "Vai trò quyết định nhất của lợi ích kinh tế đối với các chủ thể và tiến trình phát triển xã hội là gì?",
+          options: [
+            "Là động lực trực tiếp của các chủ thể và hoạt động kinh tế - xã hội, đồng thời là cơ sở thúc đẩy sự phát triển các lợi ích khác",
+            "Chỉ làm nảy sinh tranh chấp và không có bất kỳ vai trò thúc đẩy sản xuất nào",
+            "Là hệ quả phụ thuộc hoàn toàn vào lợi ích văn hóa - thể thao",
+            "Chỉ có ý nghĩa đối với doanh nghiệp nước ngoài, không ảnh hưởng tới người lao động"
+          ],
+          correct: 0,
+          explanation: "Vì lợi ích kinh tế gắn liền với nhu cầu sinh tồn và phát triển vật chất, nó là động lực trực tiếp để người lao động nâng cao tay nghề, doanh nghiệp đổi mới công nghệ và thúc đẩy các lợi ích chính trị - xã hội."
+        },
+        {
+          id: 71,
+          chapter: 5,
+          question: "Tính hai mặt (thống nhất và mâu thuẫn) trong quan hệ lợi ích giữa Người lao động và Người sử dụng lao động biểu hiện như thế nào?",
+          options: [
+            "Hoàn toàn thống nhất không bao giờ có mâu thuẫn về lương thưởng",
+            "Hoàn toàn đối kháng không thể hợp tác sản xuất trong cùng một doanh nghiệp",
+            "Thống nhất vì doanh nghiệp phát triển mới có việc làm và tiền lương, người lao động làm việc tốt mới tạo ra lợi nhuận; mâu thuẫn trong phân chia thu nhập giữa tiền lương và lợi nhuận",
+            "Chỉ mâu thuẫn về thời gian nghỉ lễ mà không liên quan đến lợi ích vật chất"
+          ],
+          correct: 2,
+          explanation: "Người lao động và người sử dụng lao động có sự phụ thuộc lẫn nhau để tạo ra giá trị mới (thống nhất), nhưng cũng xung đột lợi ích khi phân chia phần giá trị mới đó (tăng lợi nhuận có thể làm ép tiền lương và ngược lại)."
+        },
+        {
+          id: 72,
+          chapter: 5,
+          question: "Quan hệ lợi ích kinh tế giữa những người lao động với nhau trong thị trường lao động mang tính chất gì?",
+          options: [
+            "Chỉ có sự giúp đỡ vô điều kiện, không bao giờ cạnh tranh việc làm",
+            "Vừa cạnh tranh (tranh giành vị trí việc làm, thu nhập tốt hơn) vừa thống nhất hợp tác (liên kết bảo vệ quyền lợi chung trước người sử dụng lao động)",
+            "Chỉ có sự đối đầu loại trừ nhau, không thể liên kết qua công đoàn",
+            "Hoàn toàn phụ thuộc vào yếu tố địa lý mà không phụ thuộc tay nghề"
+          ],
+          correct: 1,
+          explanation: "Người lao động vừa cạnh tranh để tìm việc làm và mức lương cao hơn (dễ dẫn tới chấp nhận điều kiện thấp nếu thiếu đoàn kết), vừa cần liên kết thông qua tổ chức đại diện để bảo vệ quyền lợi chung."
+        },
+        {
+          id: 73,
+          chapter: 5,
+          question: "Xử lý đúng đắn mối quan hệ giữa lợi ích cá nhân, lợi ích nhóm và lợi ích xã hội đòi hỏi nguyên tắc nào?",
+          options: [
+            "Phủ nhận mọi lợi ích cá nhân để bảo đảm lợi ích xã hội",
+            "Tôn trọng lợi ích cá nhân chính đáng gắn với bảo vệ lợi ích xã hội; khuyến khích liên kết nhóm hợp pháp và kiên quyết chống 'lợi ích nhóm' tiêu cực",
+            "Dung túng cho mọi 'lợi ích nhóm' thao túng chính sách miễn là tăng lợi nhuận cá biệt",
+            "Coi lợi ích xã hội chỉ là tổng số học đơn giản không cần Nhà nước bảo vệ"
+          ],
+          correct: 1,
+          explanation: "Lợi ích cá nhân hợp pháp là động lực quan trọng cho lợi ích xã hội; cần ủng hộ sự liên kết nhóm lành mạnh vì lợi ích chung và ngăn chặn 'lợi ích nhóm' móc ngoặc gây phương hại đến lợi ích quốc gia."
+        },
+        {
+          id: 74,
+          chapter: 5,
+          question: "Các quan hệ lợi ích kinh tế chủ yếu được thực hiện thông qua hai phương thức cơ bản nào?",
+          options: [
+            "Chỉ thực hiện bằng mệnh lệnh hành chính cưỡng bức",
+            "Chỉ thực hiện thông qua thỏa thuận miệng phi chính thức",
+            "Thực hiện theo nguyên tắc thị trường kết hợp với thực hiện theo chính sách của Nhà nước và vai trò của các tổ chức xã hội",
+            "Hoàn toàn phó mặc cho sự tự phát không có luật pháp"
+          ],
+          correct: 2,
+          explanation: "Chủ thể kinh tế tìm kiếm lợi ích trước hết theo nguyên tắc thị trường (cung - cầu, cạnh tranh, thỏa thuận hợp đồng), đồng thời chịu sự điều tiết theo chính sách pháp luật của Nhà nước và giám sát của tổ chức xã hội."
+        },
+        {
+          id: 75,
+          chapter: 5,
+          question: "Nhà nước đóng vai trò trọng yếu nào trong việc bảo đảm sự hài hòa các quan hệ lợi ích kinh tế ở Việt Nam?",
+          options: [
+            "Bảo vệ lợi ích hợp pháp, tạo môi trường kinh doanh thuận lợi, điều hòa lợi ích giữa các tầng lớp qua chính sách phân phối/an sinh, kiểm soát ngăn ngừa tiêu cực và giải quyết mâu thuẫn lợi ích",
+            "Ấn định mức lương giống hệt nhau cho mọi ngành nghề từ công nhân đến kỹ sư",
+            "Cấm hoàn toàn doanh nghiệp tư nhân tìm kiếm lợi nhuận hợp pháp",
+            "Đứng ngoài hoàn toàn không tham gia giải quyết tranh chấp lao động"
+          ],
+          correct: 0,
+          explanation: "Nhà nước là chủ thể quan trọng nhất bảo đảm hài hòa các quan hệ lợi ích thông qua hoàn thiện luật pháp, chống tham nhũng/lợi ích nhóm, điều tiết thu nhập qua thuế - an sinh và hòa giải tranh chấp."
+        },
+
+        // ==================== CHƯƠNG 6 (15 CÂU) ====================
+        {
+          id: 76,
+          chapter: 6,
+          question: "Đặc trưng công nghệ cốt lõi phân biệt bốn cuộc Cách mạng công nghiệp từ 1.0 đến 4.0 theo đúng thứ tự là gì?",
+          options: [
+            "1.0: Điện khí hóa → 2.0: Cơ khí hóa → 3.0: AI & dữ liệu lớn → 4.0: Máy hơi nước",
+            "1.0: Năng lượng hạt nhân → 2.0: In 3D → 3.0: Động cơ đốt trong → 4.0: Điện thoại cố định",
+            "1.0: Công nghệ sinh học → 2.0: Internet → 3.0: Dệt thủ công → 4.0: Máy hơi nước",
+            "1.0: Cơ khí hóa (máy hơi nước) → 2.0: Điện khí hóa & dây chuyền → 3.0: Tự động hóa & CNTT → 4.0: Kết nối số, AI, IoT, dữ liệu lớn"
+          ],
+          correct: 3,
+          explanation: "Lịch sử trải qua 4 cuộc CMCN: 1.0 (cơ khí hóa với máy hơi nước), 2.0 (điện năng và sản xuất hàng loạt), 3.0 (máy tính và tự động hóa) và 4.0 (hội tụ vật lý - số - sinh học với AI, IoT, Big Data)."
+        },
+        {
+          id: 77,
+          chapter: 6,
+          question: "Tác động mang tính quy luật của các cuộc cách mạng công nghiệp đối với sự phát triển kinh tế - xã hội là gì?",
+          options: [
+            "Chỉ làm thay đổi công cụ trong nông nghiệp mà không ảnh hưởng đến quan hệ sản xuất",
+            "Làm giảm trình độ chuyên môn của người lao động và thu hẹp phân công lao động",
+            "Thúc đẩy lực lượng sản xuất phát triển nhảy vọt, thúc đẩy hoàn thiện quan hệ sản xuất và đổi mới phương thức quản trị phát triển",
+            "Kìm hãm quá trình giao lưu và hội nhập kinh tế giữa các quốc gia"
+          ],
+          correct: 2,
+          explanation: "Mỗi cuộc CMCN tạo bước nhảy vọt về năng suất và LLSX, kéo theo yêu cầu điều chỉnh QHSX (sở hữu, tổ chức quản lý, phân phối) và đổi mới quản trị của cả Nhà nước lẫn doanh nghiệp."
+        },
+        {
+          id: 78,
+          chapter: 6,
+          question: "Ba mô hình công nghiệp hóa tiêu biểu trong lịch sử thế giới được phân biệt chủ yếu qua đặc điểm nào?",
+          options: [
+            "Mô hình cổ điển (Anh): bắt đầu từ công nghiệp nhẹ; Mô hình Liên Xô (cũ): ưu tiên công nghiệp nặng theo kế hoạch tập trung; Mô hình Nhật Bản & NICs: công nghiệp hóa rút ngắn gắn với xuất khẩu và tiếp thu công nghệ hiện đại",
+            "Mô hình cổ điển chỉ phát triển công nghệ phần mềm; Mô hình NICs đóng cửa thị trường tuyệt đối",
+            "Cả ba mô hình đều hoàn toàn giống nhau về trình tự ưu tiên ngành và nguồn vốn",
+            "Mô hình Liên Xô cũ ưu tiên du lịch dịch vụ trước công nghiệp nặng"
+          ],
+          correct: 0,
+          explanation: "Kinh nghiệm quốc tế cho thấy 3 mô hình CNH: Cổ điển (từ dệt/công nghiệp nhẹ tích lũy vốn sang nặng), Liên Xô cũ (huy động tập trung ưu tiên công nghiệp nặng) và Nhật Bản/NICs (rút ngắn thời gian dựa vào xuất khẩu và chuyển giao công nghệ)."
+        },
+        {
+          id: 79,
+          chapter: 6,
+          question: "Công nghiệp hóa, hiện đại hóa (CNH, HĐH) ở Việt Nam được hiểu là quá trình như thế nào?",
+          options: [
+            "Chỉ xây dựng thêm nhiều nhà máy xi măng và khai thác khoáng sản thô",
+            "Thay thế toàn bộ nông nghiệp bằng khai thác dầu khí xuất khẩu",
+            "Tăng thêm giờ làm việc thủ công của người lao động mà không cần đổi mới máy móc",
+            "Chuyển đổi căn bản, toàn diện hoạt động sản xuất, dịch vụ và quản lý từ sử dụng lao động thủ công là chính sang sử dụng phổ biến lao động với công nghệ, phương tiện tiên tiến hiện đại nhằm đạt năng suất lao động xã hội cao"
+          ],
+          correct: 3,
+          explanation: "CNH, HĐH là quá trình chuyển đổi toàn diện kinh tế - xã hội dựa trên công nghệ hiện đại, áp dụng thành tựu khoa học tiên tiến để nâng cao năng suất lao động và sức cạnh tranh quốc gia."
+        },
+        {
+          id: 80,
+          chapter: 6,
+          question: "Đặc điểm chủ yếu của quá trình công nghiệp hóa, hiện đại hóa ở Việt Nam hiện nay là gì?",
+          options: [
+            "CNH khép kín tự cung tự túc, không thu hút vốn và công nghệ nước ngoài",
+            "CNH, HĐH theo định hướng XHCN, gắn với phát triển kinh tế tri thức, vận hành trong KTTT và bối cảnh hội nhập kinh tế quốc tế",
+            "CNH tách rời hoàn toàn khỏi mục tiêu bảo đảm công bằng xã hội",
+            "CNH chỉ dựa trên cơ khí hóa trình độ 1.0 thuần túy"
+          ],
+          correct: 1,
+          explanation: "CNH, HĐH ở Việt Nam mang 4 đặc điểm lớn: định hướng XHCN vì con người; gắn với kinh tế tri thức; đặt trong nền kinh tế thị trường định hướng XHCN; và gắn với toàn cầu hóa, hội nhập quốc tế sâu rộng."
+        },
+        {
+          id: 81,
+          chapter: 6,
+          question: "Trong nền 'kinh tế tri thức', yếu tố nào giữ vai trò quyết định nhất đối với sự phát triển kinh tế và tạo ra của cải?",
+          options: [
+            "Tài nguyên khoáng sản thô chưa qua chế biến",
+            "Số lượng lao động cơ bắp giản đơn",
+            "Diện tích đất nông nghiệp truyền thống",
+            "Sự sản sinh, phổ cập và sử dụng tri thức (khoa học, công nghệ, đổi mới sáng tạo)"
+          ],
+          correct: 3,
+          explanation: "Theo OECD và giáo trình KTCT Mác - Lênin, kinh tế tri thức là nền kinh tế trong đó sự sản sinh, phổ cập và sử dụng tri thức giữ vai trò quyết định nhất đối với phát triển kinh tế và nâng cao chất lượng cuộc sống."
+        },
+        {
+          id: 82,
+          chapter: 6,
+          question: "Để thực hiện CNH, HĐH thích ứng với Cách mạng công nghiệp 4.0, Việt Nam cần tập trung vào nhóm giải pháp trọng tâm nào?",
+          options: [
+            "Hoàn thiện thể chế đổi mới sáng tạo, đẩy mạnh ứng dụng KH-CN, phát triển nguồn nhân lực chất lượng cao và đầu tư hạ tầng công nghệ thông tin - số",
+            "Hạn chế sử dụng internet và công nghệ số trong doanh nghiệp vừa và nhỏ",
+            "Duy trì dây chuyền sản xuất lạc hậu tiêu tốn nhiều năng lượng",
+            "Cắt giảm ngân sách cho giáo dục đại học và nghiên cứu khoa học"
+          ],
+          correct: 0,
+          explanation: "Thích ứng với CMCN 4.0 đòi hỏi hoàn thiện thể chế thúc đẩy sáng tạo, nắm bắt công nghệ lõi, chuyển dịch cơ cấu kinh tế số, đào tạo nhân lực chất lượng cao và xây dựng hạ tầng viễn thông - dữ liệu hiện đại."
+        },
+        {
+          id: 83,
+          chapter: 6,
+          question: "Vì sao hội nhập kinh tế quốc tế là một xu thế tất yếu khách quan đối với các quốc gia, trong đó có Việt Nam?",
+          options: [
+            "Vì một quốc gia hiện đại có thể tự sản xuất mọi thứ rẻ hơn khi đóng cửa hoàn toàn",
+            "Chỉ là phong trào chính trị nhất thời không liên quan đến quy luật kinh tế",
+            "Do xu thế toàn cầu hóa kinh tế làm phân công lao động vượt khỏi biên giới quốc gia và là phương thức phát triển phổ biến để tận dụng nguồn lực bên ngoài",
+            "Để phụ thuộc hoàn toàn vào các quyết định kinh tế của nước ngoài"
+          ],
+          correct: 2,
+          explanation: "Toàn cầu hóa kinh tế thúc đẩy liên kết sản xuất, thương mại và tài chính xuyên biên giới; đối với nước đang phát triển như Việt Nam, hội nhập là cơ hội tất yếu để tiếp thu vốn, công nghệ, kinh nghiệm quản lý và mở rộng thị trường."
+        },
+        {
+          id: 84,
+          chapter: 6,
+          question: "Các cấp độ hội nhập kinh tế quốc tế từ mức độ liên kết thấp đến cao được sắp xếp theo trình tự nào?",
+          options: [
+            "Liên minh tiền tệ → Thị trường chung → Khu vực mậu dịch tự do (FTA) → PTA",
+            "Thỏa thuận thương mại ưu đãi (PTA) → Khu vực mậu dịch tự do (FTA) → Liên minh thuế quan → Thị trường chung → Liên minh kinh tế - tiền tệ",
+            "Thị trường chung → PTA → Liên minh thuế quan → FTA",
+            "FTA → PTA → Liên minh kinh tế - tiền tệ → Liên minh thuế quan"
+          ],
+          correct: 1,
+          explanation: "Hội nhập kinh tế quốc tế tiến triển từ thấp đến cao qua 5 nấc thang: PTA (giảm thuế chọn lọc) → FTA (xóa bỏ thuế quan nội khối) → Liên minh thuế quan (thêm biểu thuế chung với ngoài khối) → Thị trường chung (tự do di chuyển vốn, lao động) → Liên minh kinh tế - tiền tệ."
+        },
+        {
+          id: 85,
+          chapter: 6,
+          question: "Hai nội dung cơ bản trong quá trình hội nhập kinh tế quốc tế của Việt Nam là gì?",
+          options: [
+            "Ký càng nhiều hiệp định càng tốt mà không cần cải cách thể chế trong nước",
+            "Chuẩn bị các điều kiện nội bộ thực hiện hội nhập hiệu quả và thực hiện đa dạng các hình thức, các mức độ hội nhập kinh tế quốc tế",
+            "Chỉ giao dịch với một đối tác duy nhất và từ chối các tổ chức đa phương",
+            "Bãi bỏ toàn bộ doanh nghiệp nội địa để nhường chỗ cho hàng nhập khẩu"
+          ],
+          correct: 1,
+          explanation: "Hội nhập thành công đòi hỏi đồng thời chuẩn bị tốt nội lực (thể chế, hạ tầng, nhân lực, doanh nghiệp trong nước) và chủ động đa phương hóa, đa dạng hóa các hình thức, cấp độ hợp tác kinh tế quốc tế."
+        },
+        {
+          id: 86,
+          chapter: 6,
+          question: "Đâu là những tác động TÍCH CỰC cơ bản của hội nhập kinh tế quốc tế đối với nền kinh tế Việt Nam?",
+          options: [
+            "Triệt tiêu hoàn toàn áp lực cạnh tranh đối với mọi doanh nghiệp nội địa",
+            "Đảm bảo hàng hóa sản xuất trong nước luôn không bao giờ gặp rào cản kỹ thuật",
+            "Mở rộng thị trường xuất nhập khẩu, thu hút vốn và công nghệ mới, thúc đẩy chuyển dịch cơ cấu kinh tế và nâng cao chất lượng nguồn nhân lực",
+            "Loại bỏ hoàn toàn nguy cơ biến động từ khủng hoảng tài chính toàn cầu"
+          ],
+          correct: 2,
+          explanation: "Hội nhập giúp Việt Nam mở rộng thị trường, tham gia chuỗi giá trị toàn cầu, tiếp nhận vốn FDI và công nghệ tiên tiến, thúc đẩy cải cách thể chế và chuyển dịch cơ cấu kinh tế theo hướng hiện đại."
+        },
+        {
+          id: 87,
+          chapter: 6,
+          question: "Những thách thức và tác động TIÊU CỰC nào có thể phát sinh trong quá trình hội nhập kinh tế quốc tế?",
+          options: [
+            "Gia tăng cạnh tranh gay gắt khiến doanh nghiệp yếu dễ thua thiệt, tăng nguy cơ phụ thuộc vào thị trường bên ngoài, ô nhiễm môi trường và thách thức văn hóa - xã hội",
+            "Làm thị trường tiêu thụ bị thu hẹp về bằng không",
+            "Khiến người tiêu dùng có ít sự lựa chọn hàng hóa chất lượng hơn",
+            "Làm giảm tốc độ tiếp cận thông tin khoa học công nghệ mới"
+          ],
+          correct: 0,
+          explanation: "Bên cạnh cơ hội, hội nhập làm tăng cạnh tranh khốc liệt, tiềm ẩn nguy cơ trở thành bãi thải công nghệ, phụ thuộc vào chuỗi cung ứng nước ngoài, gia tăng khoảng cách giàu nghèo và xói mòn bản sắc văn hóa nếu thiếu bản lĩnh."
+        },
+        {
+          id: 88,
+          chapter: 6,
+          question: "Mối quan hệ biện chứng giữa xây dựng 'nền kinh tế độc lập, tự chủ' và 'hội nhập kinh tế quốc tế' ở Việt Nam được xác định như thế nào?",
+          options: [
+            "Hai quá trình đối lập loại trừ nhau: muốn tự chủ thì phải đóng cửa không hội nhập",
+            "Hội nhập kinh tế quốc tế có nghĩa là từ bỏ quyền tự quyết chính sách tiền tệ và tài khóa",
+            "Kinh tế độc lập tự chủ đồng nghĩa với nền kinh tế không có xuất nhập khẩu",
+            "Thống nhất bổ sung cho nhau: độc lập, tự chủ là điều kiện để hội nhập hiệu quả; ngược lại hội nhập thành công giúp tăng cường tiềm lực để giữ vững độc lập, tự chủ"
+          ],
+          correct: 3,
+          explanation: "Nền kinh tế độc lập tự chủ không phải là kinh tế đóng cửa mà là nền kinh tế không bị lệ thuộc, đủ sức chống chịu trước biến động bên ngoài; độc lập tự chủ tạo thế vững để hội nhập và hội nhập làm giàu thêm nội lực tự chủ."
+        },
+        {
+          id: 89,
+          chapter: 6,
+          question: "Một trong những phương hướng cơ bản nhằm nâng cao hiệu quả hội nhập kinh tế quốc tế ở Việt Nam hiện nay là gì?",
+          options: [
+            "Vi phạm có hệ thống các cam kết trong FTA để bảo hộ doanh nghiệp kém hiệu quả",
+            "Duy trì thủ tục hành chính phức tạp để hạn chế nhà đầu tư nước ngoài",
+            "Hoàn thiện thể chế kinh tế và pháp luật tương thích với cam kết quốc tế gắn với nâng cao năng lực cạnh tranh quốc gia và doanh nghiệp",
+            "Ngừng đào tạo ngoại ngữ và kỹ năng số cho lực lượng lao động"
+          ],
+          correct: 2,
+          explanation: "Để hội nhập hiệu quả phải đồng bộ hóa thể chế pháp luật, cải thiện môi trường kinh doanh, nâng cao năng lực cạnh tranh thực chất của doanh nghiệp Việt Nam và chủ động tham gia định hình luật chơi khu vực."
+        },
+        {
+          id: 90,
+          chapter: 6,
+          question: "Trong bối cảnh CMCN 4.0 và hội nhập sâu rộng, yếu tố nào được coi là 'chìa khóa' quyết định khả năng bứt phá và tránh tụt hậu cho Việt Nam?",
+          options: [
+            "Phát triển nguồn nhân lực chất lượng cao gắn với làm chủ khoa học - công nghệ và đổi mới sáng tạo",
+            "Chỉ xuất khẩu tài nguyên khoáng sản thô không qua chế biến",
+            "Dựa mãi vào lợi thế nhân công giá rẻ trình độ thấp",
+            "Giảm đầu tư cho hạ tầng số và giáo dục kỹ năng"
+          ],
+          correct: 0,
+          explanation: "Trong kỷ nguyên kinh tế tri thức và CMCN 4.0, lợi thế nhân công giá rẻ dần mất đi; chỉ có nguồn nhân lực chất lượng cao và năng lực khoa học - công nghệ, đổi mới sáng tạo mới giúp nâng cao năng suất và vị thế trong chuỗi giá trị toàn cầu."
+        }
+      ];
+
+      // ==================== STATE ====================
+      let selectedFilter = "all";
+      let quizQuestions = [];
+      let currentIndex = 0;
+      let startTimeMs = 0;
+      let endTimeMs = 0;
+      let remainingSeconds = DURATION_SECONDS;
+      let timerId = null;
+      let quizFinished = false;
+      let activeReviewTab = "wrong";
+      let pendingNavHref = null;
+
+      // ==================== DOM ELEMENTS ====================
+      const startScreen = document.getElementById("start-screen");
+      const quizScreen = document.getElementById("quiz-screen");
+      const summaryScreen = document.getElementById("summary-screen");
+
+      const heroMetaStrip = document.getElementById("hero-meta-strip");
+      const chapterChoices = document.querySelectorAll(".chapter-choice");
+      const startBtn = document.getElementById("start-btn");
+
+      const quizProgressText = document.getElementById("quiz-progress-text");
+      const quizModeLabel = document.getElementById("quiz-mode-label");
+      const timerBadge = document.getElementById("timer-badge");
+      const timerDisplay = document.getElementById("timer-display");
+      const liveCorrectEl = document.getElementById("live-correct");
+      const liveWrongEl = document.getElementById("live-wrong");
+      const liveScoreEl = document.getElementById("live-score");
+      const earlySubmitBtn = document.getElementById("early-submit-btn");
+      const topbarProgressFill = document.getElementById("topbar-progress-fill");
+
+      const questionChapterBadge = document.getElementById("question-chapter-badge");
+      const questionStatusTag = document.getElementById("question-status-tag");
+      const questionText = document.getElementById("question-text");
+      const optionsList = document.getElementById("options-list");
+      const explanationBox = document.getElementById("explanation-box");
+      const explanationTitle = document.getElementById("explanation-title");
+      const explanationBody = document.getElementById("explanation-body");
+
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const finishReadyBtn = document.getElementById("finish-ready-btn");
+
+      const navigatorGrid = document.getElementById("navigator-grid");
+      const navigatorAnsweredCount = document.getElementById("navigator-answered-count");
+
+      const summarySubtitle = document.getElementById("summary-subtitle");
+      const summaryScoreTen = document.getElementById("summary-score-ten");
+      const summaryRatingBadge = document.getElementById("summary-rating-badge");
+      const summaryRatingDesc = document.getElementById("summary-rating-desc");
+      const sumCorrect = document.getElementById("sum-correct");
+      const sumWrong = document.getElementById("sum-wrong");
+      const sumUnanswered = document.getElementById("sum-unanswered");
+      const sumTime = document.getElementById("sum-time");
+      const newQuizBtn = document.getElementById("new-quiz-btn");
+      const backHomeBtn = document.getElementById("back-home-btn");
+
+      const tabWrong = document.getElementById("tab-wrong");
+      const tabUnanswered = document.getElementById("tab-unanswered");
+      const tabAll = document.getElementById("tab-all");
+      const reviewTabs = document.querySelectorAll(".review-tab-btn");
+      const reviewList = document.getElementById("review-list");
+
+      const confirmModal = document.getElementById("confirm-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalDesc = document.getElementById("modal-desc");
+      const modalCancelBtn = document.getElementById("modal-cancel-btn");
+      const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+
+      // ==================== HELPERS ====================
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function formatClock(totalSeconds) {
+        const safe = Math.max(0, Math.floor(totalSeconds));
+        const mins = Math.floor(safe / 60);
+        const secs = safe % 60;
+        return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+      }
+
+      function formatDurationVerbose(totalSeconds) {
+        const safe = Math.max(0, Math.floor(totalSeconds));
+        const mins = Math.floor(safe / 60);
+        const secs = safe % 60;
+        return mins + " phút " + String(secs).padStart(2, "0") + " giây";
+      }
+
+      function showScreen(screenEl) {
+        [startScreen, quizScreen, summaryScreen].forEach((s) => s.classList.remove("active"));
+        screenEl.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function buildQuizQuestions(filter) {
+        const pool = filter === "all"
+          ? QUESTION_BANK
+          : QUESTION_BANK.filter((q) => String(q.chapter) === String(filter));
+
+        const targetSize = Math.min(DEFAULT_QUIZ_SIZE, pool.length);
+        const picked = shuffleArray(pool).slice(0, targetSize);
+
+        return picked.map((q) => {
+          const taggedOptions = q.options.map((text, idx) => ({
+            text: text,
+            isCorrect: idx === q.correct
+          }));
+          const shuffledOptions = shuffleArray(taggedOptions);
+          const newCorrectIndex = shuffledOptions.findIndex((item) => item.isCorrect);
+
+          return {
+            id: q.id,
+            chapter: q.chapter,
+            question: q.question,
+            options: shuffledOptions.map((item) => item.text),
+            correct: newCorrectIndex,
+            explanation: q.explanation,
+            selectedIndex: null
+          };
+        });
+      }
+
+      function getQuizMetrics() {
+        const totalCount = quizQuestions.length || 1;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let answeredCount = 0;
+
+        quizQuestions.forEach((q) => {
+          if (q.selectedIndex !== null) {
+            answeredCount++;
+            if (q.selectedIndex === q.correct) {
+              correctCount++;
+            } else {
+              wrongCount++;
+            }
+          }
+        });
+
+        const scoreTen = (correctCount * 10) / totalCount;
+        return {
+          totalCount,
+          correctCount,
+          wrongCount,
+          answeredCount,
+          unansweredCount: totalCount - answeredCount,
+          scoreTen
+        };
+      }
+
+      // ==================== TIMER ====================
+      function stopTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function updateTimerUI(secondsLeft) {
+        timerDisplay.textContent = formatClock(secondsLeft);
+        timerBadge.classList.remove("warning", "critical");
+        if (secondsLeft <= 60) {
+          timerBadge.classList.add("critical");
+        } else if (secondsLeft <= 300) {
+          timerBadge.classList.add("warning");
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        startTimeMs = Date.now();
+        endTimeMs = startTimeMs + DURATION_SECONDS * 1000;
+        remainingSeconds = DURATION_SECONDS;
+        updateTimerUI(remainingSeconds);
+
+        timerId = setInterval(() => {
+          const msLeft = endTimeMs - Date.now();
+          remainingSeconds = Math.max(0, Math.ceil(msLeft / 1000));
+          updateTimerUI(remainingSeconds);
+
+          if (remainingSeconds <= 0) {
+            stopTimer();
+            finishQuiz(true);
+          }
+        }, 250);
+      }
+
+      // ==================== QUIZ FLOW ====================
+      function startQuiz() {
+        quizFinished = false;
+        currentIndex = 0;
+        quizQuestions = buildQuizQuestions(selectedFilter);
+        quizModeLabel.textContent = "Phạm vi: " + FILTER_LABELS[selectedFilter];
+
+        renderNavigator();
+        updateStatsBar();
+        renderCurrentQuestion();
+        showScreen(quizScreen);
+        startTimer();
+      }
+
+      function updateStatsBar() {
+        const m = getQuizMetrics();
+        liveCorrectEl.textContent = String(m.correctCount);
+        liveWrongEl.textContent = String(m.wrongCount);
+        liveScoreEl.textContent = m.scoreTen.toFixed(1);
+        quizProgressText.textContent = "Câu " + (currentIndex + 1) + "/" + m.totalCount;
+        navigatorAnsweredCount.textContent = "Đã làm: " + m.answeredCount + "/" + m.totalCount;
+        topbarProgressFill.style.width = ((m.answeredCount / m.totalCount) * 100) + "%";
+
+        if (m.answeredCount === m.totalCount) {
+          finishReadyBtn.classList.add("visible");
+        } else {
+          finishReadyBtn.classList.remove("visible");
+        }
+      }
+
+      function renderNavigator() {
+        navigatorGrid.innerHTML = "";
+        quizQuestions.forEach((q, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-nav-btn";
+          btn.textContent = String(idx + 1);
+          btn.setAttribute("aria-label", "Chuyển đến câu " + (idx + 1));
+
+          if (q.selectedIndex === null) {
+            btn.classList.add("unanswered");
+          } else if (q.selectedIndex === q.correct) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("wrong");
+          }
+
+          if (idx === currentIndex) {
+            btn.classList.add("current");
+          }
+
+          btn.addEventListener("click", () => {
+            currentIndex = idx;
+            renderCurrentQuestion();
+            updateNavigatorStates();
+            updateStatsBar();
+          });
+
+          navigatorGrid.appendChild(btn);
+        });
+      }
+
+      function updateNavigatorStates() {
+        const buttons = navigatorGrid.querySelectorAll(".q-nav-btn");
+        buttons.forEach((btn, idx) => {
+          const q = quizQuestions[idx];
+          btn.classList.remove("unanswered", "correct", "wrong", "current");
+
+          if (q.selectedIndex === null) {
+            btn.classList.add("unanswered");
+          } else if (q.selectedIndex === q.correct) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("wrong");
+          }
+
+          if (idx === currentIndex) {
+            btn.classList.add("current");
+          }
+        });
+      }
+
+      function renderCurrentQuestion() {
+        const q = quizQuestions[currentIndex];
+        const total = quizQuestions.length;
+        const isAnswered = q.selectedIndex !== null;
+        const isCorrect = isAnswered && q.selectedIndex === q.correct;
+
+        questionChapterBadge.textContent = CHAPTER_SHORT[q.chapter];
+        questionChapterBadge.className = "chapter-badge ch" + q.chapter;
+
+        questionStatusTag.className = "q-status-tag";
+        if (!isAnswered) {
+          questionStatusTag.textContent = "Chưa trả lời";
+        } else if (isCorrect) {
+          questionStatusTag.textContent = "Chính xác ✓";
+          questionStatusTag.classList.add("answered-correct");
+        } else {
+          questionStatusTag.textContent = "Chưa chính xác";
+          questionStatusTag.classList.add("answered-wrong");
+        }
+
+        questionText.textContent = "Câu " + (currentIndex + 1) + ": " + q.question;
+
+        optionsList.innerHTML = "";
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = OPTION_LETTERS[idx];
+
+          const textSpan = document.createElement("span");
+          textSpan.className = "option-content";
+          textSpan.textContent = optText;
+
+          const markSpan = document.createElement("span");
+          markSpan.className = "option-mark";
+
+          if (isAnswered) {
+            btn.disabled = true;
+            if (idx === q.correct) {
+              btn.classList.add("is-correct");
+              markSpan.textContent = "✓";
+            } else if (idx === q.selectedIndex) {
+              btn.classList.add("is-wrong");
+              markSpan.textContent = "✕";
+            } else {
+              btn.classList.add("is-dimmed");
+            }
+          } else {
+            btn.addEventListener("click", () => handleAnswerSelect(idx));
+          }
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          btn.appendChild(markSpan);
+          optionsList.appendChild(btn);
+        });
+
+        explanationBox.className = "explanation-box";
+        if (isAnswered) {
+          explanationBox.classList.add("visible", isCorrect ? "correct" : "wrong");
+          if (isCorrect) {
+            explanationTitle.textContent = "✓ Chính xác! Bạn đã chọn đáp án " + OPTION_LETTERS[q.correct] + ".";
+          } else {
+            explanationTitle.textContent =
+              "✕ Chưa chính xác! Bạn chọn " + OPTION_LETTERS[q.selectedIndex] +
+              ", đáp án đúng là " + OPTION_LETTERS[q.correct] + ".";
+          }
+          explanationBody.textContent = "Giải thích: " + q.explanation;
+        } else {
+          explanationTitle.textContent = "";
+          explanationBody.textContent = "";
+        }
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === total - 1;
+        quizProgressText.textContent = "Câu " + (currentIndex + 1) + "/" + total;
+      }
+
+      function handleAnswerSelect(selectedIdx) {
+        if (quizFinished) return;
+        const q = quizQuestions[currentIndex];
+        if (q.selectedIndex !== null) return;
+
+        q.selectedIndex = selectedIdx;
+        renderCurrentQuestion();
+        updateNavigatorStates();
+        updateStatsBar();
+      }
+
+      function openConfirmModal() {
+        pendingNavHref = null;
+        modalTitle.textContent = "Xác nhận nộp bài";
+        modalConfirmBtn.textContent = "Nộp bài ngay";
+        const m = getQuizMetrics();
+        if (m.unansweredCount > 0) {
+          modalDesc.textContent =
+            "Bạn mới hoàn thành " + m.answeredCount + "/" + m.totalCount +
+            " câu (còn " + m.unansweredCount +
+            " câu chưa trả lời sẽ tính 0 điểm). Bạn có chắc chắn muốn kết thúc bài thi ngay bây giờ?";
+        } else {
+          modalDesc.textContent =
+            "Bạn đã hoàn thành toàn bộ " + m.totalCount + "/" + m.totalCount +
+            " câu hỏi. Xác nhận nộp bài để xem bảng tổng kết chi tiết?";
+        }
+        confirmModal.classList.add("open");
+      }
+
+      function openNavGuardModal(href) {
+        pendingNavHref = href;
+        const m = getQuizMetrics();
+        modalTitle.textContent = "Rời khỏi bài thi hiện tại?";
+        modalDesc.textContent =
+          "Bạn đang làm dở bài thi (" + m.answeredCount + "/" + m.totalCount +
+          " câu). Nếu chuyển trang lúc này, tiến độ lượt thi hiện tại sẽ không được lưu.";
+        modalConfirmBtn.textContent = "Chuyển trang";
+        confirmModal.classList.add("open");
+      }
+
+      function closeConfirmModal() {
+        pendingNavHref = null;
+        confirmModal.classList.remove("open");
+      }
+
+      function getEvaluation(scoreTen) {
+        if (scoreTen >= 9.0) {
+          return {
+            cls: "excellent",
+            label: "Xuất sắc",
+            desc: "Bạn nắm rất vững các quy luật kinh tế, phạm trù và nội dung trọng tâm của Kinh tế chính trị Mác - Lênin."
+          };
+        }
+        if (scoreTen >= 8.0) {
+          return {
+            cls: "excellent",
+            label: "Giỏi",
+            desc: "Nền tảng kiến thức rất chắc chắn! Hãy rà soát lại vài chi tiết nhỏ để đạt điểm tối đa."
+          };
+        }
+        if (scoreTen >= 6.5) {
+          return {
+            cls: "good",
+            label: "Khá",
+            desc: "Bạn đã nắm được phần lớn kiến thức cốt lõi, nên củng cố thêm các công thức và khái niệm dễ nhầm."
+          };
+        }
+        if (scoreTen >= 5.0) {
+          return {
+            cls: "average",
+            label: "Trung bình",
+            desc: "Đạt yêu cầu cơ bản, nhưng bạn nên xem kỹ phần giải thích các câu sai và ôn tập thêm."
+          };
+        }
+        return {
+          cls: "poor",
+          label: "Cần cố gắng thêm",
+          desc: "Kiến thức còn nhiều chỗ hổng. Hãy xem lại toàn bộ giải thích các câu sai và luyện theo từng chương!"
+        };
+      }
+
+      function finishQuiz(isTimeout) {
+        if (quizFinished) return;
+        quizFinished = true;
+        stopTimer();
+        closeConfirmModal();
+
+        const elapsedSeconds = isTimeout
+          ? DURATION_SECONDS
+          : Math.min(DURATION_SECONDS, Math.max(1, Math.round((Date.now() - startTimeMs) / 1000)));
+
+        const m = getQuizMetrics();
+        const evalInfo = getEvaluation(m.scoreTen);
+
+        summarySubtitle.className = "summary-subtitle" + (isTimeout ? " timeout" : "");
+        summarySubtitle.textContent = isTimeout
+          ? "Hết thời gian 25:00 — Hệ thống đã tự động nộp bài"
+          : "Đã hoàn thành bài thi (" + FILTER_LABELS[selectedFilter] + ")";
+
+        summaryScoreTen.textContent = m.scoreTen.toFixed(1);
+        summaryRatingBadge.className = "summary-rating-badge " + evalInfo.cls;
+        summaryRatingBadge.textContent = "Đánh giá: " + evalInfo.label;
+        summaryRatingDesc.textContent = evalInfo.desc;
+
+        sumCorrect.textContent = m.correctCount + " / " + m.totalCount;
+        sumWrong.textContent = String(m.wrongCount);
+        sumUnanswered.textContent = String(m.unansweredCount);
+        sumTime.textContent = formatDurationVerbose(elapsedSeconds);
+
+        newQuizBtn.lastChild.textContent =
+          " Làm đề mới (" + m.totalCount + " câu ngẫu nhiên)";
+
+        tabWrong.textContent = "Câu làm sai (" + m.wrongCount + ")";
+        tabUnanswered.textContent = "Chưa làm (" + m.unansweredCount + ")";
+        tabAll.textContent = "Tất cả (" + m.totalCount + ")";
+
+        if (m.wrongCount > 0) {
+          activeReviewTab = "wrong";
+        } else if (m.unansweredCount > 0) {
+          activeReviewTab = "unanswered";
+        } else {
+          activeReviewTab = "all";
+        }
+
+        renderReviewTab();
+        showScreen(summaryScreen);
+      }
+
+      function renderReviewTab() {
+        reviewTabs.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === activeReviewTab);
+        });
+
+        const items = [];
+        quizQuestions.forEach((q, idx) => {
+          const isUnanswered = q.selectedIndex === null;
+          const isWrong = !isUnanswered && q.selectedIndex !== q.correct;
+
+          if (activeReviewTab === "wrong" && !isWrong) return;
+          if (activeReviewTab === "unanswered" && !isUnanswered) return;
+
+          items.push({ q, idx, isUnanswered, isWrong });
+        });
+
+        reviewList.innerHTML = "";
+        if (items.length === 0) {
+          const emptyDiv = document.createElement("div");
+          emptyDiv.className = "empty-review";
+          if (activeReviewTab === "wrong") {
+            emptyDiv.textContent = "Tuyệt vời! Bạn không làm sai câu nào trong lượt thi này.";
+          } else if (activeReviewTab === "unanswered") {
+            emptyDiv.textContent = "Bạn đã trả lời đầy đủ tất cả câu hỏi.";
+          } else {
+            emptyDiv.textContent = "Không có dữ liệu câu hỏi.";
+          }
+          reviewList.appendChild(emptyDiv);
+          return;
+        }
+
+        items.forEach(({ q, idx, isUnanswered, isWrong }) => {
+          const card = document.createElement("div");
+          card.className = "review-item";
+
+          const top = document.createElement("div");
+          top.className = "review-item-top";
+
+          const chBadge = document.createElement("span");
+          chBadge.className = "chapter-badge ch" + q.chapter;
+          chBadge.textContent = CHAPTER_SHORT[q.chapter];
+
+          const stBadge = document.createElement("span");
+          stBadge.className = "q-status-tag";
+          if (isUnanswered) {
+            stBadge.textContent = "Chưa làm";
+          } else if (isWrong) {
+            stBadge.textContent = "Làm sai";
+            stBadge.classList.add("answered-wrong");
+          } else {
+            stBadge.textContent = "Chính xác";
+            stBadge.classList.add("answered-correct");
+          }
+
+          top.appendChild(chBadge);
+          top.appendChild(stBadge);
+
+          const qEl = document.createElement("div");
+          qEl.className = "review-q-text";
+          qEl.textContent = "Câu " + (idx + 1) + ": " + q.question;
+
+          const ansWrap = document.createElement("div");
+          ansWrap.className = "review-answers";
+
+          q.options.forEach((optText, oIdx) => {
+            const isThisCorrect = oIdx === q.correct;
+            const isThisSelected = oIdx === q.selectedIndex;
+            if (!isThisCorrect && !isThisSelected) return;
+
+            const row = document.createElement("div");
+            row.className = "review-ans-row";
+            if (isThisCorrect) row.classList.add("is-correct");
+            else if (isThisSelected) row.classList.add("is-wrong");
+
+            const textSpan = document.createElement("span");
+            textSpan.textContent = OPTION_LETTERS[oIdx] + ". " + optText;
+
+            const tag = document.createElement("span");
+            tag.className = "review-ans-tag " + (isThisCorrect ? "ok" : "bad");
+            if (isThisCorrect && isThisSelected) {
+              tag.textContent = "Bạn chọn đúng";
+            } else if (isThisCorrect) {
+              tag.textContent = "Đáp án đúng";
+            } else {
+              tag.textContent = "Bạn đã chọn";
+            }
+
+            row.appendChild(textSpan);
+            row.appendChild(tag);
+            ansWrap.appendChild(row);
+          });
+
+          const expDiv = document.createElement("div");
+          expDiv.className = "review-explanation";
+          expDiv.textContent = "Giải thích: " + q.explanation;
+
+          card.appendChild(top);
+          card.appendChild(qEl);
+          card.appendChild(ansWrap);
+          card.appendChild(expDiv);
+          reviewList.appendChild(card);
+        });
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      chapterChoices.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedFilter = btn.dataset.filter;
+          chapterChoices.forEach((other) => {
+            const isSel = other === btn;
+            other.classList.toggle("selected", isSel);
+            other.setAttribute("aria-checked", isSel ? "true" : "false");
+          });
+          const countLabel = selectedFilter === "all" ? "20 câu hỏi" : "15 câu hỏi";
+          heroMetaStrip.textContent = countLabel + " • 25 phút • Chấm điểm tức thì";
+        });
+      });
+
+      startBtn.addEventListener("click", startQuiz);
+
+      prevBtn.addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderCurrentQuestion();
+          updateNavigatorStates();
+          updateStatsBar();
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (currentIndex < quizQuestions.length - 1) {
+          currentIndex++;
+          renderCurrentQuestion();
+          updateNavigatorStates();
+          updateStatsBar();
+        }
+      });
+
+      earlySubmitBtn.addEventListener("click", openConfirmModal);
+      finishReadyBtn.addEventListener("click", () => finishQuiz(false));
+
+      modalCancelBtn.addEventListener("click", closeConfirmModal);
+      modalConfirmBtn.addEventListener("click", () => {
+        if (pendingNavHref) {
+          const target = pendingNavHref;
+          stopTimer();
+          window.location.href = target;
+          return;
+        }
+        finishQuiz(false);
+      });
+      confirmModal.addEventListener("click", (e) => {
+        if (e.target === confirmModal) closeConfirmModal();
+      });
+
+      document.querySelectorAll("[data-nav-guard]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          if (quizScreen.classList.contains("active") && !quizFinished) {
+            e.preventDefault();
+            openNavGuardModal(link.getAttribute("href"));
+          }
+        });
+      });
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialChapter = urlParams.get("chapter");
+      if (initialChapter && Object.prototype.hasOwnProperty.call(FILTER_LABELS, initialChapter)) {
+        const targetChoice = document.querySelector('.chapter-choice[data-filter="' + initialChapter + '"]');
+        if (targetChoice) targetChoice.click();
+      }
+
+      newQuizBtn.addEventListener("click", startQuiz);
+      backHomeBtn.addEventListener("click", () => {
+        stopTimer();
+        showScreen(startScreen);
+      });
+
+      reviewTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeReviewTab = btn.dataset.tab;
+          renderReviewTab();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (confirmModal.classList.contains("open")) {
+          if (e.key === "Escape") closeConfirmModal();
+          return;
+        }
+        if (!quizScreen.classList.contains("active")) return;
+
+        if (e.key === "ArrowLeft") {
+          if (currentIndex > 0) prevBtn.click();
+        } else if (e.key === "ArrowRight") {
+          if (currentIndex < quizQuestions.length - 1) nextBtn.click();
+        } else {
+          const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+          const mapped = keyMap[e.key.toLowerCase()];
+          if (mapped !== undefined && quizQuestions[currentIndex].selectedIndex === null) {
+            handleAnswerSelect(mapped);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
