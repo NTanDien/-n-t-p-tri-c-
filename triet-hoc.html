@@ -664,6 +664,29 @@
       border: 1px solid #fecdd3;
     }
 
+    .question-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .difficulty-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .difficulty-badge.diff-1 { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .difficulty-badge.diff-2 { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+    .difficulty-badge.diff-3 { background: #fef9c3; color: #854d0e; border: 1px solid #fde68a; }
+    .difficulty-badge.diff-4 { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .difficulty-badge.diff-5 { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+
     .q-status-tag {
       font-size: 0.8rem;
       font-weight: 700;
@@ -1440,10 +1463,10 @@
           </div>
           <h1 class="hero-title">Trắc Nghiệm Triết Học Mác - Lênin</h1>
           <div class="hero-meta-strip">
-            20 câu hỏi • 25 phút • Chấm điểm tức thì
+            20 câu hỏi • Từ dễ nhất → khó nhất • 25 phút • Chấm điểm tức thì
           </div>
           <p class="hero-desc">
-            Ôn luyện toàn diện kiến thức trọng tâm cả 3 chương môn Triết học Mác - Lênin. Mỗi lượt thi chọn ngẫu nhiên 20 câu hỏi và tự động xáo trộn thứ tự 4 đáp án A, B, C, D.
+            Ôn luyện toàn diện kiến thức trọng tâm cả 3 chương môn Triết học Mác - Lênin. Mỗi lượt thi chọn ngẫu nhiên 20 câu hỏi trải đều 5 mức độ từ dễ nhất đến khó nhất và tự động xáo trộn thứ tự 4 đáp án A, B, C, D.
           </p>
 
           <div class="features-grid">
@@ -1481,8 +1504,8 @@
                 </svg>
               </div>
               <div>
-                <div class="feature-title">Xáo trộn thông minh</div>
-                <div class="feature-sub">Ngẫu nhiên câu hỏi và tráo vị trí 4 đáp án ở mỗi lượt thi.</div>
+                <div class="feature-title">Xáo trộn theo độ khó</div>
+                <div class="feature-sub">Bốc ngẫu nhiên 20 câu sắp xếp từ dễ nhất đến khó nhất, đồng thời tráo vị trí 4 đáp án.</div>
               </div>
             </div>
           </div>
@@ -1570,7 +1593,10 @@
       <div class="quiz-layout">
         <main class="card question-card">
           <div class="question-header">
-            <span class="chapter-badge ch1" id="question-chapter-badge">Chương 1</span>
+            <div class="question-badges">
+              <span class="chapter-badge ch1" id="question-chapter-badge">Chương 1</span>
+              <span class="difficulty-badge diff-1" id="question-difficulty-badge">Mức 1/5 • Rất dễ</span>
+            </div>
             <span class="q-status-tag" id="question-status-tag">Chưa trả lời</span>
           </div>
 
@@ -1687,6 +1713,14 @@
       const QUIZ_SIZE = 20;
       const DURATION_SECONDS = 25 * 60;
       const OPTION_LETTERS = ["A", "B", "C", "D"];
+      const DIFFICULTY_LEVELS = [1, 2, 3, 4, 5];
+      const DIFFICULTY_LABELS = {
+        1: "Mức 1/5 • Rất dễ",
+        2: "Mức 2/5 • Dễ",
+        3: "Mức 3/5 • Trung bình",
+        4: "Mức 4/5 • Khó",
+        5: "Mức 5/5 • Rất khó"
+      };
 
       const CHAPTER_SHORT = {
         1: "Chương 1: Khái luận về triết học & TH Mác - Lênin",
@@ -1706,6 +1740,7 @@
         {
           id: 1,
           chapter: 1,
+          difficulty: 2,
           question: "Triết học ra đời vào khoảng thời gian nào và ở những cái nôi văn minh tiêu biểu nào sau đây?",
           options: [
             "Khoảng thế kỷ XV - XVI sau Công nguyên, ở Tây Âu thời Phục hưng",
@@ -1719,6 +1754,7 @@
         {
           id: 2,
           chapter: 1,
+          difficulty: 2,
           question: "Nguồn gốc nhận thức dẫn đến sự ra đời của triết học là gì?",
           options: [
             "Sự xuất hiện của chữ viết tượng hình và tôn giáo nhất thần",
@@ -1732,6 +1768,7 @@
         {
           id: 3,
           chapter: 1,
+          difficulty: 3,
           question: "Nguồn gốc xã hội trực tiếp thúc đẩy sự ra đời của triết học là gì?",
           options: [
             "Phân công lao động xã hội dẫn đến sự phân chia giai cấp và tách lao động trí óc khỏi lao động chân tay",
@@ -1745,6 +1782,7 @@
         {
           id: 4,
           chapter: 1,
+          difficulty: 1,
           question: "Theo quan điểm của chủ nghĩa Mác - Lênin, đối tượng nghiên cứu chung của triết học là gì?",
           options: [
             "Các hiện tượng vật lý vi mô và cấu trúc hạt nhân nguyên tử",
@@ -1758,6 +1796,7 @@
         {
           id: 5,
           chapter: 1,
+          difficulty: 1,
           question: "Trong cấu trúc của thế giới quan, triết học giữ vai trò gì?",
           options: [
             "Là một bộ phận phụ thuộc hoàn toàn vào thế giới quan thần thoại",
@@ -1771,6 +1810,7 @@
         {
           id: 6,
           chapter: 1,
+          difficulty: 2,
           question: "Ba hình thức cơ bản của thế giới quan phát triển kế tiếp nhau trong lịch sử là gì?",
           options: [
             "Thế giới quan huyền thoại, thế giới quan tôn giáo và thế giới quan triết học",
@@ -1784,6 +1824,7 @@
         {
           id: 7,
           chapter: 1,
+          difficulty: 1,
           question: "Theo Ph. Ăngghen, vấn đề cơ bản lớn của mọi triết học, đặc biệt là của triết học hiện đại, là vấn đề nào?",
           options: [
             "Mối quan hệ giữa kinh tế và chính trị trong xã hội tư bản",
@@ -1797,6 +1838,7 @@
         {
           id: 8,
           chapter: 1,
+          difficulty: 1,
           question: "Mặt thứ nhất (mặt bản thể luận) của vấn đề cơ bản trong triết học đặt ra câu hỏi gì?",
           options: [
             "Con người có khả năng nhận thức được bản chất của thế giới hay không?",
@@ -1810,6 +1852,7 @@
         {
           id: 9,
           chapter: 1,
+          difficulty: 1,
           question: "Mặt thứ hai (mặt nhận thức luận) của vấn đề cơ bản trong triết học giải quyết vấn đề nào?",
           options: [
             "Vật chất tồn tại dưới dạng nguyên tử hay năng lượng?",
@@ -1823,6 +1866,7 @@
         {
           id: 10,
           chapter: 1,
+          difficulty: 2,
           question: "Tiêu chuẩn trực tiếp để phân chia các trường phái triết học thành chủ nghĩa duy vật và chủ nghĩa duy tâm là gì?",
           options: [
             "Thái độ đối với phương pháp thực nghiệm khoa học",
@@ -1836,6 +1880,7 @@
         {
           id: 11,
           chapter: 1,
+          difficulty: 4,
           question: "Điểm khác biệt căn bản giữa chủ nghĩa duy tâm khách quan và chủ nghĩa duy tâm chủ quan là gì?",
           options: [
             "Duy tâm khách quan thừa nhận vật chất có trước; duy tâm chủ quan thừa nhận ý thức có trước",
@@ -1849,6 +1894,7 @@
         {
           id: 12,
           chapter: 1,
+          difficulty: 2,
           question: "Trong lịch sử triết học, chủ nghĩa duy vật đã phát triển qua ba hình thức cơ bản nào (theo trình tự từ thấp đến cao)?",
           options: [
             "Chủ nghĩa duy vật chất phác cổ đại → Chủ nghĩa duy vật siêu hình → Chủ nghĩa duy vật biện chứng",
@@ -1862,6 +1908,7 @@
         {
           id: 13,
           chapter: 1,
+          difficulty: 3,
           question: "Khi giải quyết mặt thứ hai vấn đề cơ bản của triết học, thuyết Bất khả tri (Agnosticism) khẳng định điều gì?",
           options: [
             "Con người hoàn toàn có thể nhận thức ngày càng sâu sắc bản chất thế giới thông qua thực tiễn",
@@ -1875,6 +1922,7 @@
         {
           id: 14,
           chapter: 1,
+          difficulty: 3,
           question: "Đặc trưng nổi bật của phương pháp tư duy siêu hình là gì?",
           options: [
             "Xem xét sự vật trong mối liên hệ phổ biến và sự chuyển hóa không ngừng do mâu thuẫn bên trong",
@@ -1888,6 +1936,7 @@
         {
           id: 15,
           chapter: 1,
+          difficulty: 2,
           question: "Đặc trưng cơ bản của phương pháp biện chứng là gì?",
           options: [
             "Nhận thức đối tượng trong các mối liên hệ phổ biến vốn có, trong trạng thái luôn vận động, phát triển không ngừng",
@@ -1901,6 +1950,7 @@
         {
           id: 16,
           chapter: 1,
+          difficulty: 3,
           question: "Lịch sử triết học đã xuất hiện ba hình thức cơ bản nào của phép biện chứng?",
           options: [
             "Phép biện chứng cơ giới, phép biện chứng siêu hình và phép biện chứng thực chứng",
@@ -1914,6 +1964,7 @@
         {
           id: 17,
           chapter: 1,
+          difficulty: 3,
           question: "Điều kiện kinh tế - xã hội quyết định sự ra đời của triết học Mác vào những năm 40 của thế kỷ XIX là gì?",
           options: [
             "Sự sụp đổ hoàn toàn của chế độ chiếm hữu nô lệ ở Đế chế La Mã",
@@ -1927,6 +1978,7 @@
         {
           id: 18,
           chapter: 1,
+          difficulty: 2,
           question: "Nguồn gốc lý luận trực tiếp nhất cho sự ra đời của Triết học Mác là bộ phận nào?",
           options: [
             "Triết học cổ điển Đức (trực tiếp là phép biện chứng của G.W.F. Hêghen và chủ nghĩa duy vật của L. Phơbách)",
@@ -1940,6 +1992,7 @@
         {
           id: 19,
           chapter: 1,
+          difficulty: 1,
           question: "Ba nguồn gốc lý luận trực tiếp cấu thành nên Chủ nghĩa Mác nói chung là gì?",
           options: [
             "Triết học Hy Lạp cổ đại, Thần học Thiên Chúa giáo và Luật học La Mã",
@@ -1953,6 +2006,7 @@
         {
           id: 20,
           chapter: 1,
+          difficulty: 2,
           question: "Ba phát minh khoa học tự nhiên vĩ đại nào là tiền đề trực tiếp cho sự ra đời của chủ nghĩa duy vật biện chứng?",
           options: [
             "Thuyết tương đối, Cơ học lượng tử và Cấu trúc xoắn kép ADN",
@@ -1966,6 +2020,7 @@
         {
           id: 21,
           chapter: 1,
+          difficulty: 1,
           question: "Ba bộ phận lý luận cơ bản cấu thành Chủ nghĩa Mác - Lênin bao gồm:",
           options: [
             "Triết học cổ điển, Lịch sử Đảng và Tư tưởng pháp quyền",
@@ -1979,6 +2034,7 @@
         {
           id: 22,
           chapter: 1,
+          difficulty: 4,
           question: "Đâu là thực chất bước ngoặt cách mạng trong triết học do C. Mác và Ph. Ăngghen thực hiện?",
           options: [
             "Loại bỏ hoàn toàn phép biện chứng để quay về chủ nghĩa duy vật chất phác cổ đại",
@@ -1992,6 +2048,7 @@
         {
           id: 23,
           chapter: 1,
+          difficulty: 2,
           question: "Luận điểm nổi tiếng nào của C. Mác thể hiện rõ chức năng cải tạo thế giới và tính thực tiễn của Triết học Mác?",
           options: [
             "'Tôi tư duy, vậy tôi tồn tại'",
@@ -2005,6 +2062,7 @@
         {
           id: 24,
           chapter: 1,
+          difficulty: 4,
           question: "Tác phẩm nào của V.I. Lênin năm 1909 đã bảo vệ chủ nghĩa duy vật biện chứng trước cuộc khủng hoảng vật lý học và đưa ra định nghĩa kinh điển về vật chất?",
           options: [
             "Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán",
@@ -2020,6 +2078,7 @@
         {
           id: 25,
           chapter: 2,
+          difficulty: 1,
           question: "Theo định nghĩa vật chất của V.I. Lênin, thuộc tính chung nhất, cơ bản nhất để phân biệt vật chất với ý thức là gì?",
           options: [
             "Có khối lượng và kích thước đo được bằng cân đo đong đếm cơ học",
@@ -2033,6 +2092,7 @@
         {
           id: 26,
           chapter: 2,
+          difficulty: 5,
           question: "V.I. Lênin đã sử dụng phương pháp định nghĩa đặc biệt nào khi định nghĩa phạm trù vật chất?",
           options: [
             "Quy phạm trù vật chất vào một khái niệm rộng hơn nó trong vật lý học",
@@ -2046,6 +2106,7 @@
         {
           id: 27,
           chapter: 2,
+          difficulty: 1,
           question: "Theo chủ nghĩa duy vật biện chứng, mối quan hệ giữa vận động và đứng im của vật chất được hiểu như thế nào?",
           options: [
             "Vận động là tuyệt đối, vĩnh viễn; đứng im là tương đối, tạm thời",
@@ -2059,6 +2120,7 @@
         {
           id: 28,
           chapter: 2,
+          difficulty: 3,
           question: "Ph. Ăngghen đã phân chia vận động của vật chất thành năm hình thức cơ bản theo thứ tự từ thấp đến cao là:",
           options: [
             "Vật lý → Cơ học → Sinh học → Hóa học → Xã hội",
@@ -2072,6 +2134,7 @@
         {
           id: 29,
           chapter: 2,
+          difficulty: 2,
           question: "Quan điểm của chủ nghĩa duy vật biện chứng về không gian và thời gian là gì?",
           options: [
             "Là những 'hình thức trực quan tiên nghiệm' có sẵn trong cảm giác chủ quan của con người",
@@ -2085,6 +2148,7 @@
         {
           id: 30,
           chapter: 2,
+          difficulty: 1,
           question: "Nguồn gốc tự nhiên của ý thức bao gồm những yếu tố nào?",
           options: [
             "Bộ óc người và thế giới khách quan tác động vào bộ óc tạo ra sự phản ánh năng động, sáng tạo",
@@ -2098,6 +2162,7 @@
         {
           id: 31,
           chapter: 2,
+          difficulty: 1,
           question: "Hai nhân tố xã hội nào giữ vai trò quyết định trực tiếp đối với sự hình thành và phát triển của ý thức?",
           options: [
             "Giáo dục gia đình và tôn giáo",
@@ -2111,6 +2176,7 @@
         {
           id: 32,
           chapter: 2,
+          difficulty: 3,
           question: "Về bản chất và kết cấu của ý thức, khẳng định nào sau đây là ĐÚNG theo chủ nghĩa duy vật biện chứng?",
           options: [
             "Ý thức là bản sao chụp máy móc y nguyên vật chất; trong kết cấu thì tình cảm là hạt nhân quyết định nhất",
@@ -2124,6 +2190,7 @@
         {
           id: 33,
           chapter: 2,
+          difficulty: 1,
           question: "Từ mối quan hệ biện chứng giữa vật chất và ý thức, triết học Mác - Lênin rút ra nguyên tắc phương pháp luận cơ bản nào?",
           options: [
             "Tuyệt đối hóa ý chí chủ quan, xem nhẹ mọi điều kiện vật chất hiện có",
@@ -2137,6 +2204,7 @@
         {
           id: 34,
           chapter: 2,
+          difficulty: 2,
           question: "Từ nguyên lý về mối liên hệ phổ biến, chúng ta rút ra những quan điểm phương pháp luận nào trong nhận thức và thực tiễn?",
           options: [
             "Quan điểm siêu hình và quan điểm chiết trung",
@@ -2150,6 +2218,7 @@
         {
           id: 35,
           chapter: 2,
+          difficulty: 2,
           question: "Theo nguyên lý về sự phát triển của phép biện chứng duy vật, khuynh hướng chung của sự phát triển diễn ra như thế nào?",
           options: [
             "Chỉ là sự tăng giảm thuần túy về số lượng, lặp lại nguyên xi cái cũ",
@@ -2163,6 +2232,7 @@
         {
           id: 36,
           chapter: 2,
+          difficulty: 3,
           question: "Trong cặp phạm trù Cái riêng và Cái chung, luận điểm nào sau đây phản ánh đúng quan hệ biện chứng giữa chúng?",
           options: [
             "Cái chung chỉ tồn tại trong cái riêng, thông qua cái riêng mà biểu hiện sự tồn tại của mình",
@@ -2176,6 +2246,7 @@
         {
           id: 37,
           chapter: 2,
+          difficulty: 4,
           question: "Trong cặp phạm trù Nguyên nhân và Kết quả, cần phân biệt 'nguyên nhân' với 'nguyên cớ' và 'điều kiện' như thế nào?",
           options: [
             "Nguyên nhân luôn xuất hiện sau kết quả về mặt thời gian",
@@ -2189,6 +2260,7 @@
         {
           id: 38,
           chapter: 2,
+          difficulty: 4,
           question: "Mối quan hệ biện chứng giữa cái Tất nhiên và cái Ngẫu nhiên được biểu hiện đúng nhất qua mệnh đề nào?",
           options: [
             "Cái ngẫu nhiên tồn tại tách biệt hoàn toàn với cái tất nhiên",
@@ -2202,6 +2274,7 @@
         {
           id: 39,
           chapter: 2,
+          difficulty: 3,
           question: "Mối quan hệ giữa Nội dung và Hình thức của sự vật được xác định như thế nào?",
           options: [
             "Nội dung giữ vai trò quyết định hình thức; hình thức có tính độc lập tương đối và tác động trở lại nội dung",
@@ -2215,6 +2288,7 @@
         {
           id: 40,
           chapter: 2,
+          difficulty: 4,
           question: "Theo phép biện chứng duy vật, khẳng định nào ĐÚNG về cặp phạm trù Bản chất và Hiện tượng?",
           options: [
             "Giả tượng là hiện tượng hoàn toàn tách rời, không liên quan gì đến bản chất sự vật",
@@ -2228,6 +2302,7 @@
         {
           id: 41,
           chapter: 2,
+          difficulty: 3,
           question: "Khi vận dụng cặp phạm trù Khả năng và Hiện thực vào hoạt động thực tiễn, cần lưu ý nguyên tắc nào?",
           options: [
             "Chỉ dựa vào các khả năng xa vời trong tưởng tượng mà bỏ qua hiện thực hiện có",
@@ -2241,6 +2316,7 @@
         {
           id: 42,
           chapter: 2,
+          difficulty: 2,
           question: "Trong quy luật Lượng - Chất, khái niệm 'Độ', 'Điểm nút' và 'Bước nhảy' phản ánh nội dung nào sau đây?",
           options: [
             "Độ là giới hạn lượng đổi chưa làm chất đổi căn bản; Điểm nút là giới hạn diễn ra sự thay đổi về chất; Bước nhảy là quá trình chuyển hóa về chất",
@@ -2254,6 +2330,7 @@
         {
           id: 43,
           chapter: 2,
+          difficulty: 2,
           question: "Quy luật nào được V.I. Lênin xác định là 'hạt nhân của phép biện chứng', chỉ ra nguồn gốc và động lực của mọi sự vận động, phát triển?",
           options: [
             "Quy luật chuyển hóa từ những sự thay đổi về lượng dẫn đến thay đổi về chất",
@@ -2267,6 +2344,7 @@
         {
           id: 44,
           chapter: 2,
+          difficulty: 2,
           question: "Hai đặc trưng cơ bản nhất của phủ định biện chứng (trong quy luật Phủ định của phủ định) là gì?",
           options: [
             "Tính chủ quan và tính xóa bỏ sạch trơn cái cũ",
@@ -2280,6 +2358,7 @@
         {
           id: 45,
           chapter: 2,
+          difficulty: 2,
           question: "Ba hình thức cơ bản của hoạt động thực tiễn theo lý luận nhận thức duy vật biện chứng là gì (trong đó hình thức nào cơ bản nhất)?",
           options: [
             "Hoạt động tư duy trừu tượng (cơ bản nhất), hoạt động nghệ thuật và hoạt động tôn giáo",
@@ -2293,6 +2372,7 @@
         {
           id: 46,
           chapter: 2,
+          difficulty: 2,
           question: "Vai trò quyết định của thực tiễn đối với nhận thức được khái quát qua những phương diện nào?",
           options: [
             "Thực tiễn chỉ là nơi minh họa thụ động cho những chân lý có sẵn trong lý thuyết thuần túy",
@@ -2306,6 +2386,7 @@
         {
           id: 47,
           chapter: 2,
+          difficulty: 3,
           question: "Con đường biện chứng của sự nhận thức chân lý đi qua hai giai đoạn nào với các hình thức tương ứng?",
           options: [
             "Nhận thức lý tính (cảm giác, phán đoán) → Nhận thức cảm tính (khái niệm, biểu tượng) → Tư duy",
@@ -2319,6 +2400,7 @@
         {
           id: 48,
           chapter: 2,
+          difficulty: 3,
           question: "Theo chủ nghĩa duy vật biện chứng, chân lý mang những tính chất cơ bản nào?",
           options: [
             "Tính khách quan, tính tương đối, tính tuyệt đối và tính cụ thể",
@@ -2334,6 +2416,7 @@
         {
           id: 49,
           chapter: 3,
+          difficulty: 1,
           question: "Hoạt động nào giữ vai trò là cơ sở, nền tảng cho sự tồn tại và phát triển của xã hội loài người?",
           options: [
             "Hoạt động tín ngưỡng và tôn giáo",
@@ -2347,6 +2430,7 @@
         {
           id: 50,
           chapter: 3,
+          difficulty: 2,
           question: "Trong kết cấu của lực lượng sản xuất (LLSX), yếu tố nào giữ vai trò quyết định hàng đầu và yếu tố nào là động nhất, cách mạng nhất?",
           options: [
             "Đối tượng lao động tự nhiên là yếu tố cách mạng nhất; máy móc giữ vai trò quyết định ý thức",
@@ -2360,6 +2444,7 @@
         {
           id: 51,
           chapter: 3,
+          difficulty: 1,
           question: "Trong ba mặt cấu thành Quan hệ sản xuất (QHSX), quan hệ nào giữ vai trò quyết định và chi phối các quan hệ còn lại?",
           options: [
             "Quan hệ sở hữu đối với tư liệu sản xuất",
@@ -2373,6 +2458,7 @@
         {
           id: 52,
           chapter: 3,
+          difficulty: 1,
           question: "Quy luật cơ bản nhất chi phối sự vận động, biến đổi và phát triển của lịch sử xã hội loài người là quy luật nào?",
           options: [
             "Quy luật cân bằng sinh thái tự nhiên",
@@ -2386,6 +2472,7 @@
         {
           id: 53,
           chapter: 3,
+          difficulty: 2,
           question: "Khái niệm 'Cơ sở hạ tầng' (CSHT) trong chủ nghĩa duy vật lịch sử dùng để chỉ điều gì?",
           options: [
             "Hệ thống cầu đường, bến cảng, điện lưới và nhà xưởng vật chất",
@@ -2399,6 +2486,7 @@
         {
           id: 54,
           chapter: 3,
+          difficulty: 1,
           question: "Trong kiến trúc thượng tầng (KTTT) của xã hội có giai cấp, bộ phận thiết chế nào có quyền lực mạnh mẽ và tác động trực tiếp nhất đến cơ sở hạ tầng?",
           options: [
             "Nhà nước",
@@ -2412,6 +2500,7 @@
         {
           id: 55,
           chapter: 3,
+          difficulty: 2,
           question: "Mối quan hệ biện chứng giữa Cơ sở hạ tầng (CSHT) và Kiến trúc thượng tầng (KTTT) được thể hiện như thế nào?",
           options: [
             "KTTT sinh ra CSHT và quyết định hoàn toàn tính chất của nền kinh tế",
@@ -2425,6 +2514,7 @@
         {
           id: 56,
           chapter: 3,
+          difficulty: 4,
           question: "Vì sao C. Mác khẳng định sự phát triển của các hình thái kinh tế - xã hội là một 'quá trình lịch sử - tự nhiên'?",
           options: [
             "Vì xã hội loài người vận động y hệt quá trình trao đổi chất sinh học của thực vật",
@@ -2438,6 +2528,7 @@
         {
           id: 57,
           chapter: 3,
+          difficulty: 2,
           question: "Trong định nghĩa giai cấp của V.I. Lênin (tác phẩm 'Sáng kiến vĩ đại'), đặc trưng nào giữ vai trò cơ bản và quyết định nhất?",
           options: [
             "Sự khác nhau về trình độ học vấn và bằng cấp chuyên môn",
@@ -2451,6 +2542,7 @@
         {
           id: 58,
           chapter: 3,
+          difficulty: 3,
           question: "Nguồn gốc sâu xa và nguồn gốc trực tiếp dẫn đến sự ra đời của giai cấp trong lịch sử là gì?",
           options: [
             "Nguồn gốc sâu xa là bạo lực chiến tranh; nguồn gốc trực tiếp là sự ra đời của tôn giáo",
@@ -2464,6 +2556,7 @@
         {
           id: 59,
           chapter: 3,
+          difficulty: 3,
           question: "Trong xã hội có giai cấp đối kháng, đấu tranh giai cấp giữ vai trò gì và hình thức đấu tranh nào của giai cấp vô sản giữ vị trí cao nhất?",
           options: [
             "Chỉ là hiện tượng phá hoại thuần túy; đấu tranh kinh tế là hình thức duy nhất cần thiết",
@@ -2477,6 +2570,7 @@
         {
           id: 60,
           chapter: 3,
+          difficulty: 2,
           question: "Các hình thức cộng đồng người đã phát triển trong lịch sử nhân loại theo trình tự nào sau đây?",
           options: [
             "Thị tộc → Bộ lạc → Bộ tộc → Dân tộc",
@@ -2490,6 +2584,7 @@
         {
           id: 61,
           chapter: 3,
+          difficulty: 4,
           question: "So với các nước phương Tây, sự hình thành dân tộc ở nhiều quốc gia phương Đông (trong đó có Việt Nam) mang đặc điểm nổi bật nào?",
           options: [
             "Chỉ xuất hiện sau khi chủ nghĩa tư bản công nghiệp phát triển rực rỡ vào thế kỷ XVIII",
@@ -2503,6 +2598,7 @@
         {
           id: 62,
           chapter: 3,
+          difficulty: 3,
           question: "Theo chủ nghĩa duy vật lịch sử, nhà nước ra đời từ nguyên nhân nào và mang bản chất giai cấp ra sao?",
           options: [
             "Là sản phẩm của một 'khế ước xã hội' siêu giai cấp, đứng hoàn toàn trung lập trên mọi lợi ích giai cấp",
@@ -2516,6 +2612,7 @@
         {
           id: 63,
           chapter: 3,
+          difficulty: 3,
           question: "Ba đặc trưng cơ bản nhất phân biệt Nhà nước với các tổ chức thị tộc, bộ lạc trước kia là gì?",
           options: [
             "Quản lý cư dân theo đơn vị lãnh thổ; có hệ thống cơ quan quyền lực chuyên nghiệp mang tính cưỡng chế; có hệ thống thuế khóa",
@@ -2529,6 +2626,7 @@
         {
           id: 64,
           chapter: 3,
+          difficulty: 2,
           question: "Lịch sử xã hội loài người đã và đang trải qua bốn kiểu nhà nước nào (trong đó có hai chức năng cơ bản gì)?",
           options: [
             "Thị tộc, Bộ lạc, Phong kiến, Cộng hòa; chỉ thực hiện chức năng đối ngoại",
@@ -2542,6 +2640,7 @@
         {
           id: 65,
           chapter: 3,
+          difficulty: 1,
           question: "Vấn đề cơ bản và quyết định nhất của mọi cuộc cách mạng xã hội là gì?",
           options: [
             "Cải cách một số điều khoản thuế khóa nhỏ lẻ trong hiến pháp cũ",
@@ -2555,6 +2654,7 @@
         {
           id: 66,
           chapter: 3,
+          difficulty: 4,
           question: "Điểm khác nhau căn bản giữa Cách mạng xã hội với Cải cách và Đảo chính là gì?",
           options: [
             "Cách mạng xã hội thay đổi căn bản về chất chế độ xã hội; Cải cách chỉ thay đổi bộ phận trong khuôn khổ chế độ cũ; Đảo chính chỉ thay đổi người/phe nhóm cầm quyền",
@@ -2568,6 +2668,7 @@
         {
           id: 67,
           chapter: 3,
+          difficulty: 2,
           question: "Tồn tại xã hội bao gồm ba yếu tố cơ bản nào và yếu tố nào giữ vai trò quyết định nhất?",
           options: [
             "Hệ tư tưởng chính trị, tôn giáo và tâm lý xã hội (quyết định nhất)",
@@ -2581,6 +2682,7 @@
         {
           id: 68,
           chapter: 3,
+          difficulty: 2,
           question: "Xét theo trình độ phản ánh, kết cấu của ý thức xã hội được chia thành hai cấp độ cơ bản nào?",
           options: [
             "Kinh tế chính trị và Quan hệ sở hữu",
@@ -2594,6 +2696,7 @@
         {
           id: 69,
           chapter: 3,
+          difficulty: 4,
           question: "Biểu hiện nào sau đây KHÔNG thuộc 'tính độc lập tương đối' của ý thức xã hội đối với tồn tại xã hội?",
           options: [
             "Ý thức xã hội thường lạc hậu hơn tồn tại xã hội",
@@ -2607,6 +2710,7 @@
         {
           id: 70,
           chapter: 3,
+          difficulty: 3,
           question: "Trong những điều kiện nào, ý thức xã hội có thể 'vượt trước' tồn tại xã hội?",
           options: [
             "Khi là những tư tưởng mê tín dị đoan tách rời khỏi mọi quy luật hiện thực",
@@ -2620,6 +2724,7 @@
         {
           id: 71,
           chapter: 3,
+          difficulty: 1,
           question: "Trong 'Luận cương về Phơbách', C. Mác đã khẳng định bản chất con người bằng luận điểm kinh điển nào?",
           options: [
             "'Con người bản chất sinh ra hoàn toàn cô lập, tách khỏi mọi quan hệ lịch sử'",
@@ -2633,6 +2738,7 @@
         {
           id: 72,
           chapter: 3,
+          difficulty: 1,
           question: "Theo chủ nghĩa duy vật lịch sử, lực lượng nào là chủ thể sáng tạo chân chính ra lịch sử?",
           options: [
             "Quần chúng nhân dân (với hạt nhân là những người lao động sản xuất ra của cải vật chất và tinh thần)",
@@ -2648,6 +2754,7 @@
         {
           id: 73,
           chapter: 1,
+          difficulty: 1,
           question: "Thuật ngữ 'Triết học' trong tiếng Hy Lạp cổ đại (Philosophia) mang ý nghĩa gốc là gì?",
           options: [
             "Thuật trị quốc và lập pháp",
@@ -2661,6 +2768,7 @@
         {
           id: 74,
           chapter: 1,
+          difficulty: 4,
           question: "Ở Ấn Độ cổ đại, thuật ngữ nào dùng để chỉ 'triết học' và mang hàm ý là con đường suy ngẫm để dẫn dắt con người đến với lẽ phải?",
           options: [
             "Darshana",
@@ -2674,6 +2782,7 @@
         {
           id: 75,
           chapter: 1,
+          difficulty: 3,
           question: "Theo người Trung Quốc cổ đại, chữ 'Triết' (哲) hàm ý điều gì?",
           options: [
             "Sự tin tưởng tuyệt đối vào số mệnh thiên định",
@@ -2687,6 +2796,7 @@
         {
           id: 76,
           chapter: 1,
+          difficulty: 3,
           question: "Triết học từng được mệnh danh là 'khoa học của mọi khoa học' trong thời kỳ lịch sử nào?",
           options: [
             "Triết học thực nghiệm thế kỷ XXI",
@@ -2700,6 +2810,7 @@
         {
           id: 77,
           chapter: 1,
+          difficulty: 3,
           question: "Quan điểm 'nhất nguyên luận' trong triết học thừa nhận điều gì về bản nguyên của thế giới?",
           options: [
             "Thế giới chỉ có một bản nguyên duy nhất (hoặc là vật chất, hoặc là tinh thần)",
@@ -2713,6 +2824,7 @@
         {
           id: 78,
           chapter: 1,
+          difficulty: 3,
           question: "Đại biểu tiêu biểu nào của chủ nghĩa duy vật cổ đại coi 'nước' là bản nguyên đầu tiên của mọi vật trên thế giới?",
           options: [
             "Đê-mô-crít (Democritus)",
@@ -2726,6 +2838,7 @@
         {
           id: 79,
           chapter: 1,
+          difficulty: 4,
           question: "Hạn chế cơ bản nhất của chủ nghĩa duy vật siêu hình thế kỷ XVII - XVIII là gì?",
           options: [
             "Khẳng định con người không thể nhận thức được thế giới",
@@ -2739,6 +2852,7 @@
         {
           id: 80,
           chapter: 1,
+          difficulty: 4,
           question: "Ai là đại biểu điển hình của trường phái chủ nghĩa duy tâm CHỦ QUAN với luận điểm 'tồn tại tức là được tri giác'?",
           options: [
             "Platon",
@@ -2752,6 +2866,7 @@
         {
           id: 81,
           chapter: 1,
+          difficulty: 2,
           question: "Khái niệm 'ý niệm tuyệt đối' hay 'tinh thần tuyệt đối' có trước và quyết định thế giới vật chất là đặc trưng của trường phái nào?",
           options: [
             "Chủ nghĩa duy tâm khách quan",
@@ -2765,6 +2880,7 @@
         {
           id: 82,
           chapter: 1,
+          difficulty: 3,
           question: "Người nổi tiếng với câu nói 'Không ai tắm hai lần trên cùng một dòng sông' đại diện cho phép biện chứng nào?",
           options: [
             "Chủ nghĩa duy tâm chủ quan",
@@ -2778,6 +2894,7 @@
         {
           id: 83,
           chapter: 1,
+          difficulty: 4,
           question: "Khuyết điểm cốt lõi của phép biện chứng duy tâm trong triết học cổ điển Đức (tiêu biểu là Hêghen) là gì?",
           options: [
             "Phủ nhận vai trò của mâu thuẫn trong sự vận động",
@@ -2791,6 +2908,7 @@
         {
           id: 84,
           chapter: 1,
+          difficulty: 2,
           question: "Quan điểm triết học khẳng định con người có khả năng nhận thức được bản chất của thế giới khách quan gọi là gì?",
           options: [
             "Thuyết định mệnh thần học",
@@ -2804,6 +2922,7 @@
         {
           id: 85,
           chapter: 1,
+          difficulty: 5,
           question: "Ba phong trào đấu tranh lớn của giai cấp công nhân châu Âu đầu những năm 30 - 40 thế kỷ XIX tạo cơ sở thực tiễn cho triết học Mác ra đời là gì?",
           options: [
             "Khởi nghĩa Lyon (Pháp), phong trào Hiến chương (Anh) và khởi nghĩa công nhân dệt Sơlêdi (Đức)",
@@ -2817,6 +2936,7 @@
         {
           id: 86,
           chapter: 1,
+          difficulty: 1,
           question: "Hai nhà triết học Đức có ảnh hưởng trực tiếp nhất tới sự hình thành triết học Mác là ai?",
           options: [
             "R. Descartes và B. Spinoza",
@@ -2830,6 +2950,7 @@
         {
           id: 87,
           chapter: 1,
+          difficulty: 5,
           question: "Ph. Ăngghen nhận xét tác phẩm nào của C. Mác là 'tài liệu đầu tiên chứa đựng mầm mống thiên tài của một thế giới quan mới'?",
           options: [
             "Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước",
@@ -2843,6 +2964,7 @@
         {
           id: 88,
           chapter: 1,
+          difficulty: 5,
           question: "Tác phẩm nào do C. Mác và Ph. Ăngghen viết năm 1845 - 1846 được xem là trình bày có hệ thống đầu tiên về quan niệm duy vật lịch sử?",
           options: [
             "Hệ tư tưởng Đức",
@@ -2856,6 +2978,7 @@
         {
           id: 89,
           chapter: 1,
+          difficulty: 5,
           question: "Hạn chế cơ bản trong triết học của L. Phoiơbắc khiến C. Mác phải vượt qua là gì?",
           options: [
             "Đứng trên lập trường duy tâm khách quan về tự nhiên",
@@ -2869,6 +2992,7 @@
         {
           id: 90,
           chapter: 1,
+          difficulty: 4,
           question: "Trong giai đoạn 1842 - 1844, tư tưởng của C. Mác và Ph. Ăngghen đã có bước chuyển biến như thế nào?",
           options: [
             "Từ duy vật, cộng sản sang duy tâm chủ quan",
@@ -2882,6 +3006,7 @@
         {
           id: 91,
           chapter: 1,
+          difficulty: 5,
           question: "Tác phẩm nào của Ph. Ăngghen có ý nghĩa như 'bách khoa toàn thư' trình bày ba bộ phận hợp thành của chủ nghĩa Mác nhằm chống lại quan điểm sai trái của Đuy-rinh?",
           options: [
             "Nội chiến ở Pháp",
@@ -2895,6 +3020,7 @@
         {
           id: 92,
           chapter: 1,
+          difficulty: 1,
           question: "Hai chức năng cơ bản và quan trọng nhất của Triết học Mác - Lênin là gì?",
           options: [
             "Chức năng dự báo thời tiết và chức năng đo lường",
@@ -2908,6 +3034,7 @@
         {
           id: 93,
           chapter: 1,
+          difficulty: 4,
           question: "Trong giai đoạn 1893 - 1907, bối cảnh nào thúc đẩy V.I. Lênin bảo vệ và phát triển triết học Mác?",
           options: [
             "Sự sụp đổ của Liên Xô đầu thập niên 1990",
@@ -2921,6 +3048,7 @@
         {
           id: 94,
           chapter: 1,
+          difficulty: 3,
           question: "Khẳng định nào dưới đây mô tả ĐÚNG về mối quan hệ giữa Triết học Mác - Lênin với các khoa học cụ thể?",
           options: [
             "Triết học Mác - Lênin thay thế hoàn toàn mọi khoa học tự nhiên và xã hội",
@@ -2934,6 +3062,7 @@
         {
           id: 95,
           chapter: 1,
+          difficulty: 2,
           question: "Vì sao nói triết học Mác - Lênin là một 'học thuyết mở'?",
           options: [
             "Vì không có bất kỳ nguyên lý cơ bản nào ổn định",
@@ -2947,6 +3076,7 @@
         {
           id: 96,
           chapter: 1,
+          difficulty: 2,
           question: "Điểm giống nhau giữa chủ nghĩa duy tâm và tôn giáo về mặt giải quyết vấn đề cơ bản của triết học là gì?",
           options: [
             "Đều cho rằng yếu tố tinh thần có trước và quyết định thế giới vật chất",
@@ -2960,6 +3090,7 @@
         {
           id: 97,
           chapter: 1,
+          difficulty: 4,
           question: "Nhà triết học cổ đại nào của Hy Lạp được xem là đại biểu xuất sắc của thuyết nguyên tử trong chủ nghĩa duy vật chất phác?",
           options: [
             "Xô-crát (Socrates)",
@@ -2973,6 +3104,7 @@
         {
           id: 98,
           chapter: 1,
+          difficulty: 1,
           question: "Trong sự nghiệp đổi mới ở Việt Nam từ năm 1986 đến nay, triết học Mác - Lênin giữ vai trò gì?",
           options: [
             "Công cụ hành chính thay thế các quy định pháp luật",
@@ -2988,6 +3120,7 @@
         {
           id: 99,
           chapter: 2,
+          difficulty: 4,
           question: "Phát minh khoa học nào cuối thế kỷ XIX - đầu XX đã bác bỏ quan niệm cũ cho rằng nguyên tử là hạt nhỏ nhất, bất biến?",
           options: [
             "Phát minh ra kính lúp quang học",
@@ -3001,6 +3134,7 @@
         {
           id: 100,
           chapter: 2,
+          difficulty: 5,
           question: "Sai lầm của các nhà vật lý duy tâm cuối thế kỷ XIX khi đối mặt với phát hiện về điện tử là gì?",
           options: [
             "Thừa nhận không gian và thời gian gắn liền với vật chất",
@@ -3014,6 +3148,7 @@
         {
           id: 101,
           chapter: 2,
+          difficulty: 4,
           question: "Ý nghĩa quan trọng của mệnh đề 'được cảm giác của chúng ta chép lại, chụp lại, phản ánh' trong định nghĩa vật chất của V.I. Lênin là gì?",
           options: [
             "Khẳng định vật chất chỉ là sản phẩm ảo ảnh của cảm giác",
@@ -3027,6 +3162,7 @@
         {
           id: 102,
           chapter: 2,
+          difficulty: 3,
           question: "Theo chủ nghĩa duy vật biện chứng, 'phương thức tồn tại' của vật chất là gì và 'hình thức tồn tại' của vật chất là gì?",
           options: [
             "Phương thức: đứng im; Hình thức: cảm giác",
@@ -3040,6 +3176,7 @@
         {
           id: 103,
           chapter: 2,
+          difficulty: 1,
           question: "Thuộc tính cơ bản phân biệt 'thời gian' với 'không gian' xét với tư cách là hình thức tồn tại của vật chất là gì?",
           options: [
             "Cả không gian và thời gian đều quay ngược lại được tùy ý",
@@ -3053,6 +3190,7 @@
         {
           id: 104,
           chapter: 2,
+          difficulty: 1,
           question: "Hình thức phản ánh nào là hình thức phản ánh cao nhất, đặc trưng riêng có của con người?",
           options: [
             "Phản ánh vật lý - hóa học",
@@ -3066,6 +3204,7 @@
         {
           id: 105,
           chapter: 2,
+          difficulty: 1,
           question: "Trong kết cấu của ý thức, yếu tố nào được coi là 'hạt nhân' quan trọng nhất định hướng các yếu tố khác?",
           options: [
             "Bản năng sinh học",
@@ -3079,6 +3218,7 @@
         {
           id: 106,
           chapter: 2,
+          difficulty: 2,
           question: "Vi phạm nguyên tắc 'xuất phát từ thực tế khách quan, tôn trọng quy luật khách quan' trong thực tiễn sẽ dẫn tới sai lầm nào?",
           options: [
             "Tự động giải quyết nhanh mọi mâu thuẫn kinh tế",
@@ -3092,6 +3232,7 @@
         {
           id: 107,
           chapter: 2,
+          difficulty: 2,
           question: "Những tính chất cơ bản của 'mối liên hệ phổ biến' theo phép biện chứng duy vật là gì?",
           options: [
             "Tính cô lập, tính tuyệt đối, tính bất khả tri",
@@ -3105,6 +3246,7 @@
         {
           id: 108,
           chapter: 2,
+          difficulty: 2,
           question: "Quan điểm 'lịch sử - cụ thể' trong nhận thức và hành động đòi hỏi điều gì?",
           options: [
             "Đặt sự vật, hiện tượng trong không gian, thời gian, điều kiện và hoàn cảnh lịch sử xác định của nó",
@@ -3118,6 +3260,7 @@
         {
           id: 109,
           chapter: 2,
+          difficulty: 5,
           question: "Sai lầm của 'chủ nghĩa chiết trung' và 'thuật ngụy biện' trong nhận thức biểu hiện như thế nào?",
           options: [
             "Chiết trung lắp ghép vô nguyên tắc các mối liên hệ đối lập; ngụy biện đánh tráo mối liên hệ cơ bản với không cơ bản",
@@ -3131,6 +3274,7 @@
         {
           id: 110,
           chapter: 2,
+          difficulty: 5,
           question: "Điểm giống nhau và khác nhau giữa 'Cái chung' và 'Cái đơn nhất' trong phép biện chứng duy vật là gì?",
           options: [
             "Cái đơn nhất bao hàm toàn bộ cái chung và không phụ thuộc vào cái riêng",
@@ -3144,6 +3288,7 @@
         {
           id: 111,
           chapter: 2,
+          difficulty: 4,
           question: "Trong cặp phạm trù Nguyên nhân và Kết quả, phát biểu nào sau đây là SAI?",
           options: [
             "Mọi hiện tượng nối tiếp nhau về mặt thời gian đều tất yếu là quan hệ nhân - quả",
@@ -3157,6 +3302,7 @@
         {
           id: 112,
           chapter: 2,
+          difficulty: 3,
           question: "Câu nói 'Bản chất không bao giờ bộc lộ hoàn toàn qua một hiện tượng đơn lẻ; còn hiện tượng có thể biểu hiện xuyên tạc bản chất' nhấn mạnh điều gì?",
           options: [
             "Nhận thức không được dừng lại ở hiện tượng bề ngoài mà phải đi sâu tìm hiểu bản chất qua nhiều hiện tượng khác nhau",
@@ -3170,6 +3316,7 @@
         {
           id: 113,
           chapter: 2,
+          difficulty: 3,
           question: "Trong mối quan hệ giữa Nội dung và Hình thức, khi hình thức trở nên lạc hậu, kìm hãm sự phát triển của nội dung thì điều gì tất yếu xảy ra?",
           options: [
             "Hai mặt tách rời nhau hoàn toàn",
@@ -3183,6 +3330,7 @@
         {
           id: 114,
           chapter: 2,
+          difficulty: 4,
           question: "Mệnh đề nào phản ánh đúng mối quan hệ giữa 'cái tất nhiên' và 'cái ngẫu nhiên'?",
           options: [
             "Có công mài sắt, có ngày nên kim (gắn lượng - chất)",
@@ -3196,6 +3344,7 @@
         {
           id: 115,
           chapter: 2,
+          difficulty: 5,
           question: "Trong quy luật Lượng - Chất, tư tưởng 'tả khuynh' (nóng vội) mắc sai lầm gì?",
           options: [
             "Kiên nhẫn tích lũy lượng theo đúng quy luật khách quan",
@@ -3209,6 +3358,7 @@
         {
           id: 116,
           chapter: 2,
+          difficulty: 1,
           question: "Quy luật chuyển hóa từ những thay đổi về lượng thành những thay đổi về chất và ngược lại vạch ra phương diện nào của sự phát triển?",
           options: [
             "Cách thức của sự phát triển",
@@ -3222,6 +3372,7 @@
         {
           id: 117,
           chapter: 2,
+          difficulty: 4,
           question: "Phát biểu nào sau đây về 'bước nhảy' trong quy luật Lượng - Chất là ĐÚNG?",
           options: [
             "Bước nhảy xảy ra mà không cần bất kỳ điểm nút nào",
@@ -3235,6 +3386,7 @@
         {
           id: 118,
           chapter: 2,
+          difficulty: 4,
           question: "Trong quy luật Mâu thuẫn, mối quan hệ giữa 'sự thống nhất' và 'sự đấu tranh' của các mặt đối lập được xác định như thế nào?",
           options: [
             "Không có sự thống nhất nào giữa hai mặt đối lập",
@@ -3248,6 +3400,7 @@
         {
           id: 119,
           chapter: 2,
+          difficulty: 3,
           question: "Loại mâu thuẫn nào giữ vai trò quyết định sự vận động của sự vật ở MỘT giai đoạn phát triển cụ thể nhất định?",
           options: [
             "Mâu thuẫn ngẫu nhiên bên ngoài",
@@ -3261,6 +3414,7 @@
         {
           id: 120,
           chapter: 2,
+          difficulty: 1,
           question: "Quy luật Phủ định của phủ định mô phỏng khuynh hướng phát triển của sự vật theo hình ảnh nào?",
           options: [
             "Đường xoáy ốc (có tính chu kỳ lặp lại nhưng ở trình độ cao hơn)",
@@ -3274,6 +3428,7 @@
         {
           id: 121,
           chapter: 2,
+          difficulty: 3,
           question: "Bốn đặc trưng cơ bản của 'phủ định biện chứng' giúp phân biệt với phủ định siêu hình là gì?",
           options: [
             "Tính bất biến, tính máy móc, tính áp đặt, tính duy tâm",
@@ -3287,6 +3442,7 @@
         {
           id: 122,
           chapter: 2,
+          difficulty: 2,
           question: "Các hình thức cơ bản của giai đoạn 'nhận thức cảm tính' (trực quan sinh động) sắp xếp từ thấp đến cao là gì?",
           options: [
             "Biểu tượng → Cảm giác → Khái niệm",
@@ -3300,6 +3456,7 @@
         {
           id: 123,
           chapter: 2,
+          difficulty: 2,
           question: "Ba hình thức cơ bản của giai đoạn 'nhận thức lý tính' (tư duy trừu tượng) là gì?",
           options: [
             "Phân tích, tưởng tượng, mơ ước",
@@ -3313,6 +3470,7 @@
         {
           id: 124,
           chapter: 2,
+          difficulty: 5,
           question: "Nếu quá đề cao thực tiễn mà coi nhẹ lý luận thì dễ rơi vào sai lầm nào; ngược lại đề cao lý luận tách rời thực tiễn sẽ rơi vào bệnh gì?",
           options: [
             "Coi nhẹ lý luận → bệnh giáo điều; tách rời thực tiễn → bệnh kinh nghiệm",
@@ -3328,6 +3486,7 @@
         {
           id: 125,
           chapter: 3,
+          difficulty: 1,
           question: "Trong cấu trúc của 'tư liệu sản xuất', yếu tố nào là yếu tố ĐỘNG NHẤT và CÁCH MẠNG NHẤT của lực lượng sản xuất?",
           options: [
             "Công cụ lao động",
@@ -3341,6 +3500,7 @@
         {
           id: 126,
           chapter: 3,
+          difficulty: 1,
           question: "Trong thời đại ngày nay, yếu tố nào đang ngày càng trở thành 'lực lượng sản xuất trực tiếp'?",
           options: [
             "Lao động cơ bắp giản đơn chưa qua đào tạo",
@@ -3354,6 +3514,7 @@
         {
           id: 127,
           chapter: 3,
+          difficulty: 2,
           question: "Quan hệ giữa con người với tự nhiên trong quá trình sản xuất vật chất được khái niệm nào phản ánh?",
           options: [
             "Kiến trúc thượng tầng",
@@ -3367,6 +3528,7 @@
         {
           id: 128,
           chapter: 3,
+          difficulty: 2,
           question: "Ba yếu tố cơ bản cấu thành một 'hình thái kinh tế - xã hội' gồm những bộ phận nào?",
           options: [
             "Ngôn ngữ, văn hóa và đạo đức cá nhân",
@@ -3380,6 +3542,7 @@
         {
           id: 129,
           chapter: 3,
+          difficulty: 2,
           question: "Trong sự vận động của xã hội có giai cấp, nguyên nhân sâu xa nhất làm thay đổi kiến trúc thượng tầng là gì?",
           options: [
             "Sự thay đổi khẩu hiệu tuyên truyền của chính đảng",
@@ -3393,6 +3556,7 @@
         {
           id: 130,
           chapter: 3,
+          difficulty: 3,
           question: "Quan điểm 'quan hệ sản xuất có thể tác động ngược trở lại lực lượng sản xuất theo hai chiều hướng' nghĩa là gì?",
           options: [
             "Chỉ luôn thúc đẩy lực lượng sản xuất vô điều kiện",
@@ -3406,6 +3570,7 @@
         {
           id: 131,
           chapter: 3,
+          difficulty: 5,
           question: "Nhận định của C. Mác: 'Sự phát triển của các hình thái KT-XH không phải lúc nào cũng tuần tự mà một số dân tộc có thể bỏ qua một hoặc vài hình thái' nhấn mạnh điều gì?",
           options: [
             "Việt Nam bắt buộc phải đi qua CNTB phát triển rồi mới lên CNXH",
@@ -3419,6 +3584,7 @@
         {
           id: 132,
           chapter: 3,
+          difficulty: 3,
           question: "Trong định nghĩa giai cấp của V.I. Lênin, điều gì quyết định sự khác nhau giữa các tập đoàn người về mặt phân phối sản phẩm lao động?",
           options: [
             "Sự chênh lệch về chiều cao và sức khỏe",
@@ -3432,6 +3598,7 @@
         {
           id: 133,
           chapter: 3,
+          difficulty: 1,
           question: "Xã hội đầu tiên trong lịch sử loài người xuất hiện giai cấp và nhà nước là xã hội nào?",
           options: [
             "Xã hội chiếm hữu nô lệ",
@@ -3445,6 +3612,7 @@
         {
           id: 134,
           chapter: 3,
+          difficulty: 3,
           question: "Trong các hình thức đấu tranh giai cấp của giai cấp vô sản (kinh tế, chính trị, tư tưởng), vì sao đấu tranh CHÍNH TRỊ giữ vị trí cao nhất?",
           options: [
             "Vì nhằm lật đổ ách thống trị của giai cấp tư sản, giành chính quyền nhà nước — điều kiện quyết định để giải quyết triệt để các nhiệm vụ kinh tế và tư tưởng",
@@ -3458,6 +3626,7 @@
         {
           id: 135,
           chapter: 3,
+          difficulty: 1,
           question: "Hình thức cộng đồng người có tính ổn định và tổ chức cao nhất, phát triển sau thị tộc, bộ lạc và bộ tộc là gì?",
           options: [
             "Công xã thị tộc",
@@ -3471,6 +3640,7 @@
         {
           id: 136,
           chapter: 3,
+          difficulty: 2,
           question: "Nguyên nhân trực tiếp dẫn đến sự ra đời của Nhà nước theo quan điểm của chủ nghĩa duy vật lịch sử là gì?",
           options: [
             "Do nhu cầu sáng tạo văn học nghệ thuật",
@@ -3484,6 +3654,7 @@
         {
           id: 137,
           chapter: 3,
+          difficulty: 3,
           question: "Mệnh đề nào sau đây KHÔNG phải là đặc trưng cơ bản của Nhà nước?",
           options: [
             "Là tổ chức phi giai cấp đại diện lợi ích hoàn toàn bình đẳng cho mọi giai cấp đối kháng",
@@ -3497,6 +3668,7 @@
         {
           id: 138,
           chapter: 3,
+          difficulty: 4,
           question: "Chủ nghĩa duy vật lịch sử khẳng định Nhà nước là một phạm trù lịch sử vì sao?",
           options: [
             "Vì nhà nước tồn tại vĩnh viễn từ lúc có loài người cho tới mãi mãi",
@@ -3510,6 +3682,7 @@
         {
           id: 139,
           chapter: 3,
+          difficulty: 5,
           question: "Theo V.I. Lênin, 'tình thế cách mạng' khách quan được nhận diện qua những dấu hiệu chủ yếu nào?",
           options: [
             "Chỉ cần một nhóm nhỏ âm mưu đảo chính bí mật trong cung điện",
@@ -3523,6 +3696,7 @@
         {
           id: 140,
           chapter: 3,
+          difficulty: 3,
           question: "Điểm khác biệt cốt lõi giữa 'Cách mạng xã hội' với 'Cải cách xã hội' là gì?",
           options: [
             "Hai khái niệm hoàn toàn đồng nghĩa với nhau",
@@ -3536,6 +3710,7 @@
         {
           id: 141,
           chapter: 3,
+          difficulty: 4,
           question: "Xét theo trình độ phản ánh, hai cấp độ kết cấu của ý thức xã hội gồm 'tâm lý xã hội' và 'hệ tư tưởng' khác nhau ở điểm nào?",
           options: [
             "Tâm lý xã hội gồm tình cảm, thói quen, tập quán phản ánh trực tiếp, tự phát; hệ tư tưởng là trình độ lý luận khái quát, có hệ thống và tính tự giác cao",
@@ -3549,6 +3724,7 @@
         {
           id: 142,
           chapter: 3,
+          difficulty: 4,
           question: "Trong xã hội có giai cấp, hai hình thái ý thức xã hội nào tác động mạnh mẽ và trực tiếp nhất đến đời sống chính trị - kinh tế?",
           options: [
             "Ý thức thẩm mỹ và ý thức tôn giáo",
@@ -3562,6 +3738,7 @@
         {
           id: 143,
           chapter: 3,
+          difficulty: 3,
           question: "Một trong những nguyên nhân chủ yếu làm cho ý thức xã hội thường LẠC HẬU hơn so với tồn tại xã hội là gì?",
           options: [
             "Do khoa học tự nhiên cản trở nhận thức xã hội",
@@ -3575,6 +3752,7 @@
         {
           id: 144,
           chapter: 3,
+          difficulty: 2,
           question: "Tính 'kế thừa' trong sự phát triển của ý thức xã hội cho thấy điều gì khi xây dựng nền văn hóa mới ở Việt Nam?",
           options: [
             "Cần kế thừa có chọn lọc những giá trị văn hóa truyền thống tốt đẹp của dân tộc kết hợp tiếp thu tinh hoa nhân loại",
@@ -3588,6 +3766,7 @@
         {
           id: 145,
           chapter: 3,
+          difficulty: 5,
           question: "Khái niệm 'tha hóa con người' trong triết học Mác xuất hiện gắn trực tiếp với điều kiện kinh tế - xã hội nào?",
           options: [
             "Khi lao động bị biến thành lao động cưỡng bức, sản phẩm lao động quay lại thống trị người tạo ra nó dưới chế độ tư hữu bóc lột",
@@ -3601,6 +3780,7 @@
         {
           id: 146,
           chapter: 3,
+          difficulty: 2,
           question: "Con người được triết học Mác - Lênin xem xét là sự thống nhất biện chứng của hai mặt nào?",
           options: [
             "Mặt kinh tế tách rời hoàn toàn khỏi mặt văn hóa",
@@ -3614,6 +3794,7 @@
         {
           id: 147,
           chapter: 3,
+          difficulty: 4,
           question: "Theo chủ nghĩa duy vật lịch sử, vai trò của 'lãnh tụ / vĩ nhân' đối với tiến trình lịch sử được nhìn nhận đúng đắn như thế nào?",
           options: [
             "Vĩ nhân một mình sáng tạo và xoay chuyển lịch sử bất chấp quy luật khách quan",
@@ -3627,6 +3808,7 @@
         {
           id: 148,
           chapter: 3,
+          difficulty: 1,
           question: "Vì sao quần chúng nhân dân được coi là lực lượng sáng tạo chân chính ra lịch sử?",
           options: [
             "Vì họ không cần tuân theo quy luật kinh tế khách quan",
@@ -3640,6 +3822,7 @@
         {
           id: 149,
           chapter: 3,
+          difficulty: 3,
           question: "Trong ba yếu tố cơ bản cấu thành tồn tại xã hội, yếu tố 'điều kiện tự nhiên - hoàn cảnh địa lý' có vai trò gì?",
           options: [
             "Hoàn toàn vô nghĩa đối với sản xuất nông nghiệp",
@@ -3653,6 +3836,7 @@
         {
           id: 150,
           chapter: 3,
+          difficulty: 5,
           question: "Vận dụng quy luật 'phù hợp giữa QHSX với trình độ phát triển của LLSX' ở Việt Nam từ năm 1986 đến nay thể hiện nổi bật ở chủ trương nào?",
           options: [
             "Quay trở về cơ chế tập trung quan liêu bao cấp tuyệt đối",
@@ -3696,6 +3880,7 @@
       const topbarProgressFill = document.getElementById("topbar-progress-fill");
 
       const questionChapterBadge = document.getElementById("question-chapter-badge");
+      const questionDifficultyBadge = document.getElementById("question-difficulty-badge");
       const questionStatusTag = document.getElementById("question-status-tag");
       const questionText = document.getElementById("question-text");
       const optionsList = document.getElementById("options-list");
@@ -3765,12 +3950,36 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
+      function pickStratifiedByDifficulty(pool, targetSize) {
+        if (pool.length <= targetSize) {
+          return shuffleArray(pool).sort((a, b) => a.difficulty - b.difficulty);
+        }
+
+        const buckets = DIFFICULTY_LEVELS.map((lvl) =>
+          shuffleArray(pool.filter((q) => q.difficulty === lvl))
+        );
+
+        const selected = [];
+        const baseQuota = Math.floor(targetSize / buckets.length);
+
+        buckets.forEach((bucket) => {
+          selected.push(...bucket.splice(0, baseQuota));
+        });
+
+        if (selected.length < targetSize) {
+          const leftovers = shuffleArray(buckets.flat());
+          selected.push(...leftovers.slice(0, targetSize - selected.length));
+        }
+
+        return shuffleArray(selected).sort((a, b) => a.difficulty - b.difficulty);
+      }
+
       function buildQuizQuestions(filter) {
         const pool = filter === "all"
           ? QUESTION_BANK
           : QUESTION_BANK.filter((q) => String(q.chapter) === String(filter));
 
-        const picked = shuffleArray(pool).slice(0, QUIZ_SIZE);
+        const picked = pickStratifiedByDifficulty(pool, Math.min(QUIZ_SIZE, pool.length));
         return picked.map((q) => {
           const taggedOptions = q.options.map((text, idx) => ({
             text: text,
@@ -3782,6 +3991,7 @@
           return {
             id: q.id,
             chapter: q.chapter,
+            difficulty: q.difficulty,
             question: q.question,
             options: shuffledOptions.map((item) => item.text),
             correct: newCorrectIndex,
@@ -3859,7 +4069,7 @@
         quizFinished = false;
         currentIndex = 0;
         quizQuestions = buildQuizQuestions(selectedFilter);
-        quizModeLabel.textContent = "Phạm vi: " + FILTER_LABELS[selectedFilter];
+        quizModeLabel.textContent = "Phạm vi: " + FILTER_LABELS[selectedFilter] + " • Dễ → Khó";
 
         renderNavigator();
         updateStatsBar();
@@ -3943,6 +4153,9 @@
 
         questionChapterBadge.textContent = CHAPTER_SHORT[q.chapter];
         questionChapterBadge.className = "chapter-badge ch" + q.chapter;
+
+        questionDifficultyBadge.textContent = DIFFICULTY_LABELS[q.difficulty];
+        questionDifficultyBadge.className = "difficulty-badge diff-" + q.difficulty;
 
         questionStatusTag.className = "q-status-tag";
         if (!isAnswered) {
@@ -4179,9 +4392,19 @@
           const top = document.createElement("div");
           top.className = "review-item-top";
 
+          const badgesWrap = document.createElement("div");
+          badgesWrap.className = "question-badges";
+
           const chBadge = document.createElement("span");
           chBadge.className = "chapter-badge ch" + q.chapter;
           chBadge.textContent = CHAPTER_SHORT[q.chapter];
+
+          const diffBadge = document.createElement("span");
+          diffBadge.className = "difficulty-badge diff-" + q.difficulty;
+          diffBadge.textContent = DIFFICULTY_LABELS[q.difficulty];
+
+          badgesWrap.appendChild(chBadge);
+          badgesWrap.appendChild(diffBadge);
 
           const stBadge = document.createElement("span");
           stBadge.className = "q-status-tag";
@@ -4195,7 +4418,7 @@
             stBadge.classList.add("answered-correct");
           }
 
-          top.appendChild(chBadge);
+          top.appendChild(badgesWrap);
           top.appendChild(stBadge);
 
           const qEl = document.createElement("div");

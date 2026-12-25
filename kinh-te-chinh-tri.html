@@ -656,6 +656,29 @@
     .chapter-badge.ch5 { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
     .chapter-badge.ch6 { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
 
+    .question-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .difficulty-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .difficulty-badge.diff-1 { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .difficulty-badge.diff-2 { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+    .difficulty-badge.diff-3 { background: #fef9c3; color: #854d0e; border: 1px solid #fde68a; }
+    .difficulty-badge.diff-4 { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .difficulty-badge.diff-5 { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+
     .q-status-tag {
       font-size: 0.8rem;
       font-weight: 700;
@@ -1433,10 +1456,10 @@
           </div>
           <h1 class="hero-title">Trắc Nghiệm Kinh Tế Chính Trị Mác - Lênin</h1>
           <div class="hero-meta-strip" id="hero-meta-strip">
-            20 câu hỏi • 25 phút • Chấm điểm tức thì
+            20 câu hỏi • Từ dễ nhất → khó nhất • 25 phút • Chấm điểm tức thì
           </div>
           <p class="hero-desc">
-            Ôn luyện toàn diện kiến thức trọng tâm cả 6 chương môn Kinh tế chính trị Mác - Lênin. Hệ thống tự động chọn ngẫu nhiên câu hỏi và xáo trộn vị trí 4 đáp án A, B, C, D sau mỗi lượt thi.
+            Ôn luyện toàn diện kiến thức trọng tâm cả 6 chương môn Kinh tế chính trị Mác - Lênin. Hệ thống tự động chọn ngẫu nhiên 20 câu trải đều 5 mức độ từ dễ nhất đến khó nhất và xáo trộn vị trí 4 đáp án A, B, C, D sau mỗi lượt thi.
           </p>
 
           <div class="features-grid">
@@ -1587,7 +1610,10 @@
       <div class="quiz-layout">
         <main class="card question-card">
           <div class="question-header">
-            <span class="chapter-badge ch1" id="question-chapter-badge">Chương 1</span>
+            <div class="question-badges">
+              <span class="chapter-badge ch1" id="question-chapter-badge">Chương 1</span>
+              <span class="difficulty-badge diff-1" id="question-difficulty-badge">Mức 1/5 • Rất dễ</span>
+            </div>
             <span class="q-status-tag" id="question-status-tag">Chưa trả lời</span>
           </div>
 
@@ -1704,6 +1730,14 @@
       const DEFAULT_QUIZ_SIZE = 20;
       const DURATION_SECONDS = 25 * 60;
       const OPTION_LETTERS = ["A", "B", "C", "D"];
+      const DIFFICULTY_LEVELS = [1, 2, 3, 4, 5];
+      const DIFFICULTY_LABELS = {
+        1: "Mức 1/5 • Rất dễ",
+        2: "Mức 2/5 • Dễ",
+        3: "Mức 3/5 • Trung bình",
+        4: "Mức 4/5 • Khó",
+        5: "Mức 5/5 • Rất khó"
+      };
 
       const CHAPTER_SHORT = {
         1: "Chương 1: Đối tượng, phương pháp & chức năng KTCT",
@@ -1729,6 +1763,7 @@
         {
           id: 1,
           chapter: 1,
+          difficulty: 2,
           question: "Thuật ngữ 'Kinh tế chính trị' (Economie politique) xuất hiện lần đầu tiên vào năm 1615 trong tác phẩm của ai?",
           options: [
             "Adam Smith",
@@ -1742,6 +1777,7 @@
         {
           id: 2,
           chapter: 1,
+          difficulty: 2,
           question: "Kinh tế chính trị chính thức trở thành một môn khoa học độc lập với hệ thống các phạm trù và quy luật kinh tế từ đóng góp của nhà kinh tế học nào vào cuối thế kỷ XVIII?",
           options: [
             "Thomas Mun",
@@ -1755,6 +1791,7 @@
         {
           id: 3,
           chapter: 1,
+          difficulty: 2,
           question: "Chủ nghĩa trọng thương (thế kỷ XV - cuối XVII) tập trung nghiên cứu lĩnh vực nào và coi đâu là nguồn gốc tạo ra lợi nhuận?",
           options: [
             "Lĩnh vực lưu thông, coi thương nghiệp (đặc biệt là ngoại thương) là nguồn gốc của lợi nhuận",
@@ -1768,6 +1805,7 @@
         {
           id: 4,
           chapter: 1,
+          difficulty: 3,
           question: "Bước tiến lý luận quan trọng của Chủ nghĩa trọng nông (nửa cuối thế kỷ XVII - nửa đầu XVIII, tiêu biểu là F. Quesnay) so với Chủ nghĩa trọng thương là gì?",
           options: [
             "Tuyệt đối hóa vai trò của tiền vàng trong lưu thông hàng hóa",
@@ -1781,6 +1819,7 @@
         {
           id: 5,
           chapter: 1,
+          difficulty: 3,
           question: "Ba đại biểu tiêu biểu nhất của Kinh tế chính trị tư sản cổ điển Anh là những ai?",
           options: [
             "Thomas Mun, François Quesnay và Anne Robert Turgot",
@@ -1794,6 +1833,7 @@
         {
           id: 6,
           chapter: 1,
+          difficulty: 3,
           question: "Thành tựu lý luận nổi bật của Kinh tế chính trị tư sản cổ điển Anh là gì?",
           options: [
             "Bước đầu trình bày có hệ thống các phạm trù kinh tế (hàng hóa, giá trị, tiền lương, lợi nhuận, địa tô) và đặt nền móng cho lý thuyết giá trị - lao động",
@@ -1807,6 +1847,7 @@
         {
           id: 7,
           chapter: 1,
+          difficulty: 4,
           question: "C. Mác đã kế thừa có phê phán KTCT tư sản cổ điển Anh và thực hiện bước nhảy vọt khoa học nào trong bộ 'Tư bản'?",
           options: [
             "Quay trở lại quan điểm của chủ nghĩa trọng nông coi nông nghiệp là ngành duy nhất tạo giá trị",
@@ -1820,6 +1861,7 @@
         {
           id: 8,
           chapter: 1,
+          difficulty: 2,
           question: "Đối tượng nghiên cứu của Kinh tế chính trị Mác - Lênin là gì?",
           options: [
             "Chỉ nghiên cứu kỹ thuật canh tác nông nghiệp và quản trị phân xưởng",
@@ -1833,6 +1875,7 @@
         {
           id: 9,
           chapter: 1,
+          difficulty: 1,
           question: "Mục đích nghiên cứu của Kinh tế chính trị Mác - Lênin là nhằm điều gì?",
           options: [
             "Chỉ mô tả số liệu thống kê giá cả qua các năm lịch sử",
@@ -1846,6 +1889,7 @@
         {
           id: 10,
           chapter: 1,
+          difficulty: 2,
           question: "Điểm khác biệt căn bản giữa 'quy luật kinh tế' và 'chính sách kinh tế' là gì?",
           options: [
             "Quy luật kinh tế tồn tại khách quan, con người không thể thủ tiêu mà chỉ nhận thức và vận dụng; chính sách kinh tế là sản phẩm chủ quan của con người",
@@ -1859,6 +1903,7 @@
         {
           id: 11,
           chapter: 1,
+          difficulty: 1,
           question: "Phương pháp nghiên cứu quan trọng nhất (đặc thù) của Kinh tế chính trị Mác - Lênin là phương pháp nào?",
           options: [
             "Phương pháp thử nghiệm trong phòng thí nghiệm hóa học",
@@ -1872,6 +1917,7 @@
         {
           id: 12,
           chapter: 1,
+          difficulty: 3,
           question: "Thực chất của phương pháp trừu tượng hóa khoa học trong Kinh tế chính trị Mác - Lênin là gì?",
           options: [
             "Tưởng tượng ra các mô hình kinh tế phi thực tế không cần kiểm chứng",
@@ -1885,6 +1931,7 @@
         {
           id: 13,
           chapter: 1,
+          difficulty: 2,
           question: "Kinh tế chính trị Mác - Lênin thực hiện bốn chức năng cơ bản nào sau đây?",
           options: [
             "Sản xuất, Phân phối, Lưu thông và Tiêu dùng",
@@ -1898,6 +1945,7 @@
         {
           id: 14,
           chapter: 1,
+          difficulty: 2,
           question: "Chức năng thực tiễn và chức năng tư tưởng của Kinh tế chính trị Mác - Lênin được thể hiện qua nội dung nào?",
           options: [
             "Chỉ phục vụ hoạt động giải trí học thuật của giảng viên đại học",
@@ -1911,6 +1959,7 @@
         {
           id: 15,
           chapter: 1,
+          difficulty: 2,
           question: "Chức năng phương pháp luận của Kinh tế chính trị Mác - Lênin có ý nghĩa gì?",
           options: [
             "Là nền tảng lý luận khoa học cho việc nhận diện và nghiên cứu các môn khoa học kinh tế chuyên ngành",
@@ -1926,6 +1975,7 @@
         {
           id: 16,
           chapter: 2,
+          difficulty: 2,
           question: "Sản xuất hàng hóa chỉ ra đời và tồn tại khi có đủ hai điều kiện nào sau đây?",
           options: [
             "Sự xuất hiện tiền giấy và hệ thống ngân hàng thương mại hiện đại",
@@ -1939,6 +1989,7 @@
         {
           id: 17,
           chapter: 2,
+          difficulty: 1,
           question: "Hàng hóa là gì và có hai thuộc tính cơ bản nào?",
           options: [
             "Là sản phẩm tự nhiên có sẵn không qua lao động; gồm tính khan hiếm và tính thẩm mỹ",
@@ -1952,6 +2003,7 @@
         {
           id: 18,
           chapter: 2,
+          difficulty: 3,
           question: "Nhận định nào sau đây phản ánh ĐÚNG bản chất hai thuộc tính của hàng hóa?",
           options: [
             "Giá trị sử dụng do thuộc tính tự nhiên của vật quy định (là phạm trù vĩnh viễn); Giá trị là lao động xã hội kết tinh trong hàng hóa (là phạm trù lịch sử)",
@@ -1965,6 +2017,7 @@
         {
           id: 19,
           chapter: 2,
+          difficulty: 2,
           question: "Tính hai mặt của lao động sản xuất hàng hóa biểu hiện mối quan hệ nào với hai thuộc tính của hàng hóa?",
           options: [
             "Lao động cụ thể tạo ra giá trị; Lao động trừu tượng tạo ra giá trị sử dụng",
@@ -1978,6 +2031,7 @@
         {
           id: 20,
           chapter: 2,
+          difficulty: 1,
           question: "Lượng giá trị của một đơn vị hàng hóa được đo lường bằng thước đo nào?",
           options: [
             "Thời gian lao động cá biệt của người sản xuất có tay nghề kém nhất",
@@ -1991,6 +2045,7 @@
         {
           id: 21,
           chapter: 2,
+          difficulty: 3,
           question: "Khi năng suất lao động xã hội tăng lên (các yếu tố khác không đổi) thì lượng giá trị của một đơn vị hàng hóa thay đổi như thế nào?",
           options: [
             "Tăng lên tỷ lệ thuận với năng suất lao động",
@@ -2004,6 +2059,7 @@
         {
           id: 22,
           chapter: 2,
+          difficulty: 4,
           question: "Trong lịch sử, tiền tệ đã ra đời thông qua sự phát triển kế tiếp nhau của bốn hình thái giá trị theo trình tự nào?",
           options: [
             "Giản đơn (ngẫu nhiên) → Đầy đủ (mở rộng) → Chung → Tiền tệ",
@@ -2017,6 +2073,7 @@
         {
           id: 23,
           chapter: 2,
+          difficulty: 2,
           question: "Theo C. Mác, tiền tệ có năm chức năng cơ bản nào trong nền kinh tế hàng hóa?",
           options: [
             "Định giá, Đầu cơ, Cho vay lãi nặng, Thu thuế và Viện trợ",
@@ -2030,6 +2087,7 @@
         {
           id: 24,
           chapter: 2,
+          difficulty: 5,
           question: "Khi thực hiện chức năng nào tiền tệ KHÔNG nhất thiết phải là tiền mặt có đủ giá trị (vàng) mà có thể dùng tiền tưởng tượng hoặc tiền ký hiệu (tiền giấy)?",
           options: [
             "Phương tiện cất trữ luôn bắt buộc phải là tiền ký hiệu bằng giấy",
@@ -2043,6 +2101,7 @@
         {
           id: 25,
           chapter: 2,
+          difficulty: 2,
           question: "Nội dung yêu cầu cơ bản nhất của Quy luật giá trị trong sản xuất và lưu thông hàng hóa là gì?",
           options: [
             "Mọi người sản xuất phải bán hàng hóa cao hơn giá trị ít nhất 50%",
@@ -2056,6 +2115,7 @@
         {
           id: 26,
           chapter: 2,
+          difficulty: 2,
           question: "Quy luật giá trị phát huy ba tác động cơ bản nào đối với nền kinh tế thị trường?",
           options: [
             "Xóa bỏ cạnh tranh, san bằng thu nhập mọi người và cố định công nghệ",
@@ -2069,6 +2129,7 @@
         {
           id: 27,
           chapter: 2,
+          difficulty: 1,
           question: "Quy luật cung - cầu tác động trực tiếp đến sự hình thành giá cả thị trường như thế nào?",
           options: [
             "Cung > Cầu thì giá cả thấp hơn giá trị; Cung < Cầu thì giá cả cao hơn giá trị; Cung = Cầu thì giá cả bằng giá trị",
@@ -2082,6 +2143,7 @@
         {
           id: 28,
           chapter: 2,
+          difficulty: 3,
           question: "Theo Quy luật lưu thông tiền tệ (M = (P × Q) / V), khối lượng tiền tệ cần thiết cho lưu thông tỷ lệ thuận và tỷ lệ nghịch với đại lượng nào?",
           options: [
             "Tỷ lệ nghịch với tổng giá cả hàng hóa và tỷ lệ thuận với tốc độ lưu thông của tiền",
@@ -2095,6 +2157,7 @@
         {
           id: 29,
           chapter: 2,
+          difficulty: 4,
           question: "Trong quy luật cạnh tranh, kết quả kinh tế trực tiếp của cạnh tranh trong nội bộ ngành và cạnh tranh giữa các ngành lần lượt là gì?",
           options: [
             "Nội bộ ngành hình thành độc quyền tuyệt đối; giữa các ngành triệt tiêu toàn bộ lợi nhuận",
@@ -2108,6 +2171,7 @@
         {
           id: 30,
           chapter: 2,
+          difficulty: 1,
           question: "Bốn nhóm chủ thể chính tham gia thị trường bao gồm những đối tượng nào và chủ thể nào giữ vai trò quản lý, khắc phục khuyết tật thị trường?",
           options: [
             "Người sản xuất, Người tiêu dùng, Các chủ thể trung gian và Nhà nước (Nhà nước quản lý và khắc phục khuyết tật thị trường)",
@@ -2123,6 +2187,7 @@
         {
           id: 31,
           chapter: 3,
+          difficulty: 4,
           question: "Trong công thức chung của tư bản T - H - T' (với T' = T + ΔT), đại lượng ΔT được gọi là gì và mâu thuẫn của công thức chung nằm ở đâu?",
           options: [
             "ΔT là chi phí vận chuyển; giá trị tăng thêm sinh ra hoàn toàn từ việc bán đắt",
@@ -2136,6 +2201,7 @@
         {
           id: 32,
           chapter: 3,
+          difficulty: 2,
           question: "Sức lao động chỉ trở thành hàng hóa khi thỏa mãn đồng thời hai điều kiện lịch sử nào?",
           options: [
             "Người lao động có bằng cấp đại học và có sẵn nhiều tư liệu sản xuất",
@@ -2149,6 +2215,7 @@
         {
           id: 33,
           chapter: 3,
+          difficulty: 2,
           question: "Vì sao hàng hóa sức lao động được coi là 'hàng hóa đặc biệt' đóng vai trò chìa khóa giải quyết mâu thuẫn công thức chung của tư bản?",
           options: [
             "Vì giá trị của nó luôn bằng không và không cần chi phí tái sản xuất",
@@ -2162,6 +2229,7 @@
         {
           id: 34,
           chapter: 3,
+          difficulty: 1,
           question: "Trong cơ cấu giá trị hàng hóa G = c + v + m, ký hiệu c và v đại diện cho những bộ phận tư bản nào?",
           options: [
             "c là tư bản bất biến (giá trị TLSX chuyển vào sản phẩm không tăng lượng); v là tư bản khả biến (mua sức lao động, nguồn gốc tạo ra giá trị mới)",
@@ -2175,6 +2243,7 @@
         {
           id: 35,
           chapter: 3,
+          difficulty: 1,
           question: "Tỷ suất giá trị thặng dư (m' = (m / v) × 100%) phản ánh điều gì?",
           options: [
             "Tốc độ luân chuyển của hàng hóa trong khâu bán lẻ",
@@ -2188,6 +2257,7 @@
         {
           id: 36,
           chapter: 3,
+          difficulty: 3,
           question: "Theo C. Mác, bản chất của tiền công trong nền kinh tế thị trường tư bản chủ nghĩa là gì (và phân biệt tiền công danh nghĩa với thực tế ra sao)?",
           options: [
             "Là giá cả của lao động, luôn bằng toàn bộ giá trị mới do công nhân tạo ra",
@@ -2201,6 +2271,7 @@
         {
           id: 37,
           chapter: 3,
+          difficulty: 3,
           question: "Căn cứ để phân chia tư bản sản xuất thành 'tư bản cố định' và 'tư bản lưu động' là gì?",
           options: [
             "Căn cứ vào vai trò tạo ra giá trị thặng dư hay không tạo ra giá trị thặng dư",
@@ -2214,6 +2285,7 @@
         {
           id: 38,
           chapter: 3,
+          difficulty: 2,
           question: "Chu chuyển của tư bản được đo lường bằng hai chỉ tiêu nào?",
           options: [
             "Giá trị sử dụng và giá trị trao đổi của hàng hóa",
@@ -2227,6 +2299,7 @@
         {
           id: 39,
           chapter: 3,
+          difficulty: 3,
           question: "Hai phương pháp cơ bản để sản xuất giá trị thặng dư trong nền kinh tế thị trường tư bản chủ nghĩa khác nhau ở điểm nào?",
           options: [
             "Phương pháp tuyệt đối kéo dài ngày lao động hoặc tăng cường độ lao động; phương pháp tương đối rút ngắn thời gian lao động tất yếu nhờ tăng năng suất lao động xã hội",
@@ -2240,6 +2313,7 @@
         {
           id: 40,
           chapter: 3,
+          difficulty: 4,
           question: "Giá trị thặng dư siêu ngạch là gì và giữ vai trò gì đối với sự phát triển kỹ thuật trong từng doanh nghiệp?",
           options: [
             "Là phần giá trị thặng dư thu được do bán phá giá hàng tồn kho",
@@ -2253,6 +2327,7 @@
         {
           id: 41,
           chapter: 3,
+          difficulty: 1,
           question: "Bản chất của quá trình tích lũy tư bản là gì?",
           options: [
             "Việc cất giữ toàn bộ tiền lợi nhuận vào két sắt không đưa vào sản xuất",
@@ -2266,6 +2341,7 @@
         {
           id: 42,
           chapter: 3,
+          difficulty: 3,
           question: "Một trong những hệ quả tất yếu của quá trình tích lũy tư bản đối với cấu tạo tư bản và quy mô sản xuất là gì?",
           options: [
             "Làm tăng cấu tạo hữu cơ của tư bản (c/v) và thúc đẩy tích tụ, tập trung tư bản",
@@ -2279,6 +2355,7 @@
         {
           id: 43,
           chapter: 3,
+          difficulty: 3,
           question: "Trong nền kinh tế thị trường, Lợi nhuận (p = G - k, với chi phí sản xuất k = c + v) có mối quan hệ bản chất như thế nào với giá trị thặng dư (m)?",
           options: [
             "Lợi nhuận và giá trị thặng dư là hai phạm trù hoàn toàn đối lập, không liên quan nhau",
@@ -2292,6 +2369,7 @@
         {
           id: 44,
           chapter: 3,
+          difficulty: 2,
           question: "Trong các hình thức biểu hiện của giá trị thặng dư, 'Lợi tức' (z) phản ánh quan hệ kinh tế nào?",
           options: [
             "Là toàn bộ tiền lương cộng thưởng cuối năm của công nhân sản xuất",
@@ -2305,6 +2383,7 @@
         {
           id: 45,
           chapter: 3,
+          difficulty: 3,
           question: "Địa tô tư bản chủ nghĩa (R) là gì và hai hình thức cơ bản của địa tô gồm những loại nào?",
           options: [
             "Là thuế giá trị gia tăng đánh trên hàng nông sản xuất khẩu; gồm Địa tô nội địa và Địa tô quốc tế",
@@ -2320,6 +2399,7 @@
         {
           id: 46,
           chapter: 4,
+          difficulty: 2,
           question: "Theo phân tích của V.I. Lênin, mối quan hệ giữa cạnh tranh và độc quyền trong nền kinh tế thị trường được hiểu như thế nào?",
           options: [
             "Độc quyền sinh ra từ cạnh tranh tự do, đối lập với cạnh tranh tự do nhưng không thủ tiêu cạnh tranh mà làm cạnh tranh trở nên gay gắt hơn",
@@ -2333,6 +2413,7 @@
         {
           id: 47,
           chapter: 4,
+          difficulty: 2,
           question: "Trong giai đoạn chủ nghĩa tư bản độc quyền, cạnh tranh diễn ra dưới những hình thức chủ yếu nào?",
           options: [
             "Chỉ còn duy nhất cạnh tranh giữa các hộ tiểu thương bán lẻ",
@@ -2346,6 +2427,7 @@
         {
           id: 48,
           chapter: 4,
+          difficulty: 2,
           question: "Nguyên nhân kinh tế cơ bản nhất dẫn đến sự ra đời của các tổ chức độc quyền vào cuối thế kỷ XIX - đầu XX là gì?",
           options: [
             "Sự biến mất của thị trường chứng khoán và ngân hàng thương mại",
@@ -2359,6 +2441,7 @@
         {
           id: 49,
           chapter: 4,
+          difficulty: 4,
           question: "Bốn hình thức tổ chức độc quyền cơ bản phát triển theo mức độ liên kết từ thấp đến cao là:",
           options: [
             "Trust → Cartel → Consortium → Syndicate",
@@ -2372,6 +2455,7 @@
         {
           id: 50,
           chapter: 4,
+          difficulty: 4,
           question: "Điểm khác biệt cốt lõi giữa hình thức tổ chức độc quyền Cartel (Các-ten) và Trust (Tơ-rớt) là gì?",
           options: [
             "Cartel chỉ hoạt động trong nông nghiệp còn Trust chỉ hoạt động trong y tế",
@@ -2385,6 +2469,7 @@
         {
           id: 51,
           chapter: 4,
+          difficulty: 2,
           question: "Theo V.I. Lênin, 'Tư bản tài chính' là kết quả của quá trình nào sau đây?",
           options: [
             "Sự tích tụ, tập trung dẫn đến hợp nhất (thâm nhập lẫn nhau) giữa tư bản độc quyền ngân hàng và tư bản độc quyền công nghiệp",
@@ -2398,6 +2483,7 @@
         {
           id: 52,
           chapter: 4,
+          difficulty: 2,
           question: "Bản chất của 'Xuất khẩu tư bản' trong chủ nghĩa tư bản độc quyền là gì và được thực hiện qua hai hình thức chủ yếu nào?",
           options: [
             "Là việc bán hàng hóa tiêu dùng ế thừa sang nước láng giềng",
@@ -2411,6 +2497,7 @@
         {
           id: 53,
           chapter: 4,
+          difficulty: 1,
           question: "So với giai đoạn chủ nghĩa tư bản tự do cạnh tranh, đặc trưng kinh tế đối ngoại nổi bật nhất của giai đoạn chủ nghĩa tư bản độc quyền là gì?",
           options: [
             "Giai đoạn độc quyền chỉ trao đổi hàng hóa theo hình thức hàng đổi hàng",
@@ -2424,6 +2511,7 @@
         {
           id: 54,
           chapter: 4,
+          difficulty: 3,
           question: "Đặc điểm thứ tư của chủ nghĩa tư bản độc quyền theo phân tích của V.I. Lênin đề cập đến vấn đề gì?",
           options: [
             "Sự phân chia thế giới về mặt kinh tế giữa các liên minh (tổ chức) độc quyền quốc tế",
@@ -2437,6 +2525,7 @@
         {
           id: 55,
           chapter: 4,
+          difficulty: 3,
           question: "Đặc điểm thứ năm của chủ nghĩa tư bản độc quyền theo V.I. Lênin nói về hiện tượng lịch sử nào?",
           options: [
             "Sự sáp nhập mọi quốc gia thành một chính phủ thế giới hòa bình tuyệt đối",
@@ -2450,6 +2539,7 @@
         {
           id: 56,
           chapter: 4,
+          difficulty: 2,
           question: "Khái niệm 'Độc quyền nhà nước' trong chủ nghĩa tư bản được hiểu chính xác là gì?",
           options: [
             "Là sự tách biệt tuyệt đối giữa chính phủ và các tập đoàn kinh tế tư nhân",
@@ -2463,6 +2553,7 @@
         {
           id: 57,
           chapter: 4,
+          difficulty: 3,
           question: "Nguyên nhân nào KHÔNG thuộc nhóm nguyên nhân dẫn tới sự hình thành chủ nghĩa tư bản độc quyền nhà nước?",
           options: [
             "Tích tụ và tập trung sản xuất quá lớn đòi hỏi sự điều tiết kế hoạch ở tầm vĩ mô của Nhà nước",
@@ -2476,6 +2567,7 @@
         {
           id: 58,
           chapter: 4,
+          difficulty: 4,
           question: "Khi tổ chức độc quyền áp đặt giá cả độc quyền (giá độc quyền cao khi bán, giá độc quyền thấp khi mua), quy luật giá trị biểu hiện như thế nào?",
           options: [
             "Quy luật giá trị không bị thủ tiêu mà biểu hiện thông qua hình thức giá cả độc quyền, tổng giá cả toàn xã hội vẫn xoay quanh tổng giá trị",
@@ -2489,6 +2581,7 @@
         {
           id: 59,
           chapter: 4,
+          difficulty: 1,
           question: "Một trong những tác động tích cực của độc quyền đối với sự phát triển kinh tế - kỹ thuật là gì?",
           options: [
             "Loại bỏ hoàn toàn mọi rủi ro khủng hoảng kinh tế chu kỳ",
@@ -2502,6 +2595,7 @@
         {
           id: 60,
           chapter: 4,
+          difficulty: 1,
           question: "Tác động tiêu cực chủ yếu của độc quyền đối với nền kinh tế thị trường và người tiêu dùng là gì?",
           options: [
             "Làm giảm hoàn toàn giá bán hàng hóa xuống dưới chi phí sản xuất",
@@ -2517,6 +2611,7 @@
         {
           id: 61,
           chapter: 5,
+          difficulty: 1,
           question: "Kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam được xác định là nền kinh tế như thế nào?",
           options: [
             "Nền kinh tế kế hoạch hóa tập trung bao cấp hoàn toàn, cấm mọi giao dịch thị trường",
@@ -2530,6 +2625,7 @@
         {
           id: 62,
           chapter: 5,
+          difficulty: 1,
           question: "Mục tiêu tổng quát và hệ giá trị định hướng của phát triển kinh tế thị trường định hướng XHCN ở Việt Nam là gì?",
           options: [
             "Tối đa hóa lợi nhuận của một nhóm nhỏ tư bản tài chính bằng mọi giá",
@@ -2543,6 +2639,7 @@
         {
           id: 63,
           chapter: 5,
+          difficulty: 2,
           question: "Phát triển kinh tế thị trường định hướng XHCN ở Việt Nam mang tính tất yếu khách quan trước hết vì lý do nào?",
           options: [
             "Phù hợp với xu hướng phát triển khách quan của thời đại, phát huy tính ưu việt trong phân bổ nguồn lực thúc đẩy LLSX và phù hợp khát vọng của nhân dân",
@@ -2556,6 +2653,7 @@
         {
           id: 64,
           chapter: 5,
+          difficulty: 1,
           question: "Về quan hệ sở hữu và các thành phần kinh tế, đặc trưng cơ bản của KTTT định hướng XHCN ở Việt Nam hiện nay là gì?",
           options: [
             "Chỉ thừa nhận duy nhất sở hữu toàn dân và sở hữu tập thể",
@@ -2569,6 +2667,7 @@
         {
           id: 65,
           chapter: 5,
+          difficulty: 2,
           question: "Trong KTTT định hướng XHCN ở Việt Nam, quan hệ phân phối được thực hiện theo nguyên tắc chủ yếu nào?",
           options: [
             "Phân phối bình quân chia đều theo đầu người bất kể hiệu quả lao động",
@@ -2582,6 +2681,7 @@
         {
           id: 66,
           chapter: 5,
+          difficulty: 1,
           question: "Quan điểm đặc trưng của Việt Nam về mối quan hệ giữa tăng trưởng kinh tế và công bằng xã hội là gì?",
           options: [
             "Gắn tăng trưởng kinh tế với thực hiện tiến bộ và công bằng xã hội ngay trong từng bước, từng chính sách phát triển",
@@ -2595,6 +2695,7 @@
         {
           id: 67,
           chapter: 5,
+          difficulty: 3,
           question: "Ba nhóm nội dung trọng tâm cần thực hiện để hoàn thiện thể chế KTTT định hướng XHCN ở Việt Nam là gì?",
           options: [
             "Đình chỉ cổ phần hóa doanh nghiệp; đóng băng giá cả hành chính; hạn chế giao thương quốc tế",
@@ -2608,6 +2709,7 @@
         {
           id: 68,
           chapter: 5,
+          difficulty: 3,
           question: "Trong các loại thị trường cần phát triển đồng bộ ở Việt Nam, nhóm thị trường yếu tố sản xuất cơ bản bao gồm những thị trường nào?",
           options: [
             "Chỉ duy nhất thị trường nông sản thực phẩm bán lẻ",
@@ -2621,6 +2723,7 @@
         {
           id: 69,
           chapter: 5,
+          difficulty: 2,
           question: "Trong Kinh tế chính trị Mác - Lênin, 'lợi ích kinh tế' là gì và phản ánh điều gì?",
           options: [
             "Là danh hiệu tinh thần hoàn toàn không gắn với thu nhập vật chất",
@@ -2634,6 +2737,7 @@
         {
           id: 70,
           chapter: 5,
+          difficulty: 2,
           question: "Vai trò quyết định nhất của lợi ích kinh tế đối với các chủ thể và tiến trình phát triển xã hội là gì?",
           options: [
             "Là động lực trực tiếp của các chủ thể và hoạt động kinh tế - xã hội, đồng thời là cơ sở thúc đẩy sự phát triển các lợi ích khác",
@@ -2647,6 +2751,7 @@
         {
           id: 71,
           chapter: 5,
+          difficulty: 3,
           question: "Tính hai mặt (thống nhất và mâu thuẫn) trong quan hệ lợi ích giữa Người lao động và Người sử dụng lao động biểu hiện như thế nào?",
           options: [
             "Hoàn toàn thống nhất không bao giờ có mâu thuẫn về lương thưởng",
@@ -2660,6 +2765,7 @@
         {
           id: 72,
           chapter: 5,
+          difficulty: 4,
           question: "Quan hệ lợi ích kinh tế giữa những người lao động với nhau trong thị trường lao động mang tính chất gì?",
           options: [
             "Chỉ có sự giúp đỡ vô điều kiện, không bao giờ cạnh tranh việc làm",
@@ -2673,6 +2779,7 @@
         {
           id: 73,
           chapter: 5,
+          difficulty: 2,
           question: "Xử lý đúng đắn mối quan hệ giữa lợi ích cá nhân, lợi ích nhóm và lợi ích xã hội đòi hỏi nguyên tắc nào?",
           options: [
             "Phủ nhận mọi lợi ích cá nhân để bảo đảm lợi ích xã hội",
@@ -2686,6 +2793,7 @@
         {
           id: 74,
           chapter: 5,
+          difficulty: 3,
           question: "Các quan hệ lợi ích kinh tế chủ yếu được thực hiện thông qua hai phương thức cơ bản nào?",
           options: [
             "Chỉ thực hiện bằng mệnh lệnh hành chính cưỡng bức",
@@ -2699,6 +2807,7 @@
         {
           id: 75,
           chapter: 5,
+          difficulty: 2,
           question: "Nhà nước đóng vai trò trọng yếu nào trong việc bảo đảm sự hài hòa các quan hệ lợi ích kinh tế ở Việt Nam?",
           options: [
             "Bảo vệ lợi ích hợp pháp, tạo môi trường kinh doanh thuận lợi, điều hòa lợi ích giữa các tầng lớp qua chính sách phân phối/an sinh, kiểm soát ngăn ngừa tiêu cực và giải quyết mâu thuẫn lợi ích",
@@ -2714,6 +2823,7 @@
         {
           id: 76,
           chapter: 6,
+          difficulty: 2,
           question: "Đặc trưng công nghệ cốt lõi phân biệt bốn cuộc Cách mạng công nghiệp từ 1.0 đến 4.0 theo đúng thứ tự là gì?",
           options: [
             "1.0: Điện khí hóa → 2.0: Cơ khí hóa → 3.0: AI & dữ liệu lớn → 4.0: Máy hơi nước",
@@ -2727,6 +2837,7 @@
         {
           id: 77,
           chapter: 6,
+          difficulty: 2,
           question: "Tác động mang tính quy luật của các cuộc cách mạng công nghiệp đối với sự phát triển kinh tế - xã hội là gì?",
           options: [
             "Chỉ làm thay đổi công cụ trong nông nghiệp mà không ảnh hưởng đến quan hệ sản xuất",
@@ -2740,6 +2851,7 @@
         {
           id: 78,
           chapter: 6,
+          difficulty: 4,
           question: "Ba mô hình công nghiệp hóa tiêu biểu trong lịch sử thế giới được phân biệt chủ yếu qua đặc điểm nào?",
           options: [
             "Mô hình cổ điển (Anh): bắt đầu từ công nghiệp nhẹ; Mô hình Liên Xô (cũ): ưu tiên công nghiệp nặng theo kế hoạch tập trung; Mô hình Nhật Bản & NICs: công nghiệp hóa rút ngắn gắn với xuất khẩu và tiếp thu công nghệ hiện đại",
@@ -2753,6 +2865,7 @@
         {
           id: 79,
           chapter: 6,
+          difficulty: 2,
           question: "Công nghiệp hóa, hiện đại hóa (CNH, HĐH) ở Việt Nam được hiểu là quá trình như thế nào?",
           options: [
             "Chỉ xây dựng thêm nhiều nhà máy xi măng và khai thác khoáng sản thô",
@@ -2766,6 +2879,7 @@
         {
           id: 80,
           chapter: 6,
+          difficulty: 2,
           question: "Đặc điểm chủ yếu của quá trình công nghiệp hóa, hiện đại hóa ở Việt Nam hiện nay là gì?",
           options: [
             "CNH khép kín tự cung tự túc, không thu hút vốn và công nghệ nước ngoài",
@@ -2779,6 +2893,7 @@
         {
           id: 81,
           chapter: 6,
+          difficulty: 1,
           question: "Trong nền 'kinh tế tri thức', yếu tố nào giữ vai trò quyết định nhất đối với sự phát triển kinh tế và tạo ra của cải?",
           options: [
             "Tài nguyên khoáng sản thô chưa qua chế biến",
@@ -2792,6 +2907,7 @@
         {
           id: 82,
           chapter: 6,
+          difficulty: 1,
           question: "Để thực hiện CNH, HĐH thích ứng với Cách mạng công nghiệp 4.0, Việt Nam cần tập trung vào nhóm giải pháp trọng tâm nào?",
           options: [
             "Hoàn thiện thể chế đổi mới sáng tạo, đẩy mạnh ứng dụng KH-CN, phát triển nguồn nhân lực chất lượng cao và đầu tư hạ tầng công nghệ thông tin - số",
@@ -2805,6 +2921,7 @@
         {
           id: 83,
           chapter: 6,
+          difficulty: 1,
           question: "Vì sao hội nhập kinh tế quốc tế là một xu thế tất yếu khách quan đối với các quốc gia, trong đó có Việt Nam?",
           options: [
             "Vì một quốc gia hiện đại có thể tự sản xuất mọi thứ rẻ hơn khi đóng cửa hoàn toàn",
@@ -2818,6 +2935,7 @@
         {
           id: 84,
           chapter: 6,
+          difficulty: 5,
           question: "Các cấp độ hội nhập kinh tế quốc tế từ mức độ liên kết thấp đến cao được sắp xếp theo trình tự nào?",
           options: [
             "Liên minh tiền tệ → Thị trường chung → Khu vực mậu dịch tự do (FTA) → PTA",
@@ -2831,6 +2949,7 @@
         {
           id: 85,
           chapter: 6,
+          difficulty: 3,
           question: "Hai nội dung cơ bản trong quá trình hội nhập kinh tế quốc tế của Việt Nam là gì?",
           options: [
             "Ký càng nhiều hiệp định càng tốt mà không cần cải cách thể chế trong nước",
@@ -2844,6 +2963,7 @@
         {
           id: 86,
           chapter: 6,
+          difficulty: 1,
           question: "Đâu là những tác động TÍCH CỰC cơ bản của hội nhập kinh tế quốc tế đối với nền kinh tế Việt Nam?",
           options: [
             "Triệt tiêu hoàn toàn áp lực cạnh tranh đối với mọi doanh nghiệp nội địa",
@@ -2857,6 +2977,7 @@
         {
           id: 87,
           chapter: 6,
+          difficulty: 1,
           question: "Những thách thức và tác động TIÊU CỰC nào có thể phát sinh trong quá trình hội nhập kinh tế quốc tế?",
           options: [
             "Gia tăng cạnh tranh gay gắt khiến doanh nghiệp yếu dễ thua thiệt, tăng nguy cơ phụ thuộc vào thị trường bên ngoài, ô nhiễm môi trường và thách thức văn hóa - xã hội",
@@ -2870,6 +2991,7 @@
         {
           id: 88,
           chapter: 6,
+          difficulty: 3,
           question: "Mối quan hệ biện chứng giữa xây dựng 'nền kinh tế độc lập, tự chủ' và 'hội nhập kinh tế quốc tế' ở Việt Nam được xác định như thế nào?",
           options: [
             "Hai quá trình đối lập loại trừ nhau: muốn tự chủ thì phải đóng cửa không hội nhập",
@@ -2883,6 +3005,7 @@
         {
           id: 89,
           chapter: 6,
+          difficulty: 2,
           question: "Một trong những phương hướng cơ bản nhằm nâng cao hiệu quả hội nhập kinh tế quốc tế ở Việt Nam hiện nay là gì?",
           options: [
             "Vi phạm có hệ thống các cam kết trong FTA để bảo hộ doanh nghiệp kém hiệu quả",
@@ -2896,6 +3019,7 @@
         {
           id: 90,
           chapter: 6,
+          difficulty: 2,
           question: "Trong bối cảnh CMCN 4.0 và hội nhập sâu rộng, yếu tố nào được coi là 'chìa khóa' quyết định khả năng bứt phá và tránh tụt hậu cho Việt Nam?",
           options: [
             "Phát triển nguồn nhân lực chất lượng cao gắn với làm chủ khoa học - công nghệ và đổi mới sáng tạo",
@@ -2911,6 +3035,7 @@
         {
           id: 91,
           chapter: 1,
+          difficulty: 4,
           question: "Ai được C. Mác đánh giá là người sáng lập ra Kinh tế chính trị tư sản cổ điển Anh?",
           options: [
             "John Maynard Keynes",
@@ -2924,6 +3049,7 @@
         {
           id: 92,
           chapter: 1,
+          difficulty: 1,
           question: "Tác phẩm kinh điển 'Của cải của các quốc gia' (1776) gắn với học thuyết 'bàn tay vô hình' là của nhà kinh tế nào?",
           options: [
             "Antoine de Montchrestien",
@@ -2937,6 +3063,7 @@
         {
           id: 93,
           chapter: 1,
+          difficulty: 4,
           question: "Tác phẩm 'Biểu kinh tế' mô tả quá trình tái sản xuất tư bản xã hội là thành tựu nổi bật của đại biểu Chủ nghĩa trọng nông nào?",
           options: [
             "François Quesnay",
@@ -2950,6 +3077,7 @@
         {
           id: 94,
           chapter: 1,
+          difficulty: 1,
           question: "Học thuyết kinh tế nào của C. Mác được coi là 'hòn đá tảng' trong toàn bộ hệ thống lý luận Kinh tế chính trị Mác - Lênin?",
           options: [
             "Học thuyết về bảng cân đối thương mại",
@@ -2963,6 +3091,7 @@
         {
           id: 95,
           chapter: 1,
+          difficulty: 2,
           question: "Hạn chế lịch sử của Chủ nghĩa trọng thương trong việc giải thích nguồn gốc của cải xã hội là gì?",
           options: [
             "Coi nguồn gốc lợi nhuận sinh ra từ lưu thông (mua rẻ bán đắt, ngoại thương) thay vì từ sản xuất",
@@ -2976,6 +3105,7 @@
         {
           id: 96,
           chapter: 1,
+          difficulty: 3,
           question: "Thuật ngữ 'Kinh tế chính trị' xuất hiện lần đầu tiên vào năm nào?",
           options: [
             "1867",
@@ -2989,6 +3119,7 @@
         {
           id: 97,
           chapter: 1,
+          difficulty: 4,
           question: "Quyển I của bộ 'Tư bản' do C. Mác viết được xuất bản lần đầu tiên vào năm nào?",
           options: [
             "1917",
@@ -3002,6 +3133,7 @@
         {
           id: 98,
           chapter: 1,
+          difficulty: 3,
           question: "Theo Kinh tế chính trị Mác - Lênin, đối tượng nghiên cứu được đặt trong mối quan hệ tác động qua lại với hai yếu tố nào?",
           options: [
             "Chỉ duy nhất thị trường chứng khoán phái sinh",
@@ -3015,6 +3147,7 @@
         {
           id: 99,
           chapter: 1,
+          difficulty: 5,
           question: "Phương pháp kết hợp 'logic với lịch sử' trong nghiên cứu KTCT Mác - Lênin có ý nghĩa gì?",
           options: [
             "Chỉ sao chép lại số liệu quá khứ mà không rút ra quy luật",
@@ -3028,6 +3161,7 @@
         {
           id: 100,
           chapter: 1,
+          difficulty: 1,
           question: "Chức năng nào của Kinh tế chính trị Mác - Lênin cung cấp nền tảng lý luận để tiếp thu có hiệu quả các môn khoa học kinh tế chuyên ngành (tài chính, kế toán, quản trị...)?",
           options: [
             "Chức năng thẩm định tín dụng",
@@ -3041,6 +3175,7 @@
         {
           id: 101,
           chapter: 1,
+          difficulty: 1,
           question: "Chức năng 'nhận thức' của Kinh tế chính trị Mác - Lênin trực tiếp giúp người học đạt được điều gì?",
           options: [
             "Xóa bỏ hoàn toàn sự khan hiếm nguồn lực",
@@ -3054,6 +3189,7 @@
         {
           id: 102,
           chapter: 1,
+          difficulty: 2,
           question: "Nhận định nào ĐÚNG về mối quan hệ giữa 'quy luật kinh tế' và 'chính sách kinh tế'?",
           options: [
             "Nhà nước có thể ban hành chính sách để bãi bỏ quy luật kinh tế khách quan",
@@ -3067,6 +3203,7 @@
         {
           id: 103,
           chapter: 1,
+          difficulty: 4,
           question: "Ai là nhà kinh tế học cổ điển Anh nổi tiếng với lý thuyết về 'giá trị lao động' và 'địa tô chênh lệch', được C. Mác kế thừa có phê phán?",
           options: [
             "Thomas Mun",
@@ -3080,6 +3217,7 @@
         {
           id: 104,
           chapter: 1,
+          difficulty: 5,
           question: "Sự ra đời của KTCT Mác - Lênin gắn với cuộc đấu tranh chống lại hạn chế nào của KTCT tư sản cổ điển?",
           options: [
             "Coi phương thức sản xuất TBCN là vĩnh viễn, tự nhiên và chưa tách rõ lao động với sức lao động",
@@ -3093,6 +3231,7 @@
         {
           id: 105,
           chapter: 1,
+          difficulty: 4,
           question: "Chủ nghĩa trọng nông Pháp phát triển mạnh ở giai đoạn nào và đại diện cho lợi ích gắn với lĩnh vực kinh tế nào?",
           options: [
             "Cuối thế kỷ XIX, chỉ nghiên cứu vận tải biển",
@@ -3108,6 +3247,7 @@
         {
           id: 106,
           chapter: 2,
+          difficulty: 2,
           question: "Thuộc tính nào của hàng hóa là một phạm trù VĨNH VIỄN gắn với thuộc tính tự nhiên của vật phẩm?",
           options: [
             "Giá trị trao đổi",
@@ -3121,6 +3261,7 @@
         {
           id: 107,
           chapter: 2,
+          difficulty: 1,
           question: "Hai mặt của lao động sản xuất hàng hóa được C. Mác phát hiện gồm những gì?",
           options: [
             "Lao động bắt buộc và lao động giải trí",
@@ -3134,6 +3275,7 @@
         {
           id: 108,
           chapter: 2,
+          difficulty: 5,
           question: "Sự khác biệt khi TĂNG 'cường độ lao động' so với TĂNG 'năng suất lao động' đối với lượng giá trị của MỘT đơn vị hàng hóa là gì?",
           options: [
             "Không yếu tố nào ảnh hưởng đến số lượng sản phẩm tạo ra",
@@ -3147,6 +3289,7 @@
         {
           id: 109,
           chapter: 2,
+          difficulty: 3,
           question: "Trong trao đổi hàng hóa, 'lao động phức tạp' có mối quan hệ định lượng như thế nào với 'lao động giản đơn'?",
           options: [
             "Lao động giản đơn luôn tạo giá trị gấp đôi lao động phức tạp",
@@ -3160,6 +3303,7 @@
         {
           id: 110,
           chapter: 2,
+          difficulty: 2,
           question: "Hàng hóa dịch vụ (vô hình) khác với hàng hóa vật thể (hữu hình) ở đặc trưng nổi bật nào?",
           options: [
             "Dịch vụ luôn có giá trị bằng không",
@@ -3173,6 +3317,7 @@
         {
           id: 111,
           chapter: 2,
+          difficulty: 2,
           question: "Bản chất kinh tế của tiền tệ theo học thuyết Mác - Lênin là gì?",
           options: [
             "Tờ giấy tự nhiên không gắn với lao động xã hội",
@@ -3186,6 +3331,7 @@
         {
           id: 112,
           chapter: 2,
+          difficulty: 3,
           question: "Khi bạn mua hàng trả góp hoặc thanh toán tiền điện cuối tháng, tiền tệ đang thực hiện chức năng nào?",
           options: [
             "Phương tiện cất trữ",
@@ -3199,6 +3345,7 @@
         {
           id: 113,
           chapter: 2,
+          difficulty: 3,
           question: "Áp dụng công thức M = (P × Q) / V: nếu tổng giá cả hàng hóa P × Q = 1.000.000 tỷ đồng và tốc độ lưu thông bình quân V = 5 vòng/năm thì khối lượng tiền cần thiết cho lưu thông là bao nhiêu?",
           options: [
             "100.000 tỷ đồng",
@@ -3212,6 +3359,7 @@
         {
           id: 114,
           chapter: 2,
+          difficulty: 1,
           question: "Theo quy luật cung - cầu, khi CUNG lớn hơn CẦU trên thị trường thì giá cả hàng hóa có xu hướng biến động như thế nào?",
           options: [
             "Giá cả tăng vọt cao hơn giá trị",
@@ -3225,6 +3373,7 @@
         {
           id: 115,
           chapter: 2,
+          difficulty: 3,
           question: "Cạnh tranh trong NỘI BỘ ngành giữa các doanh nghiệp sản xuất cùng một loại hàng hóa dẫn tới kết quả kinh tế gì?",
           options: [
             "Dẫn đến đình chỉ lưu thông tiền tệ",
@@ -3238,6 +3387,7 @@
         {
           id: 116,
           chapter: 2,
+          difficulty: 1,
           question: "Trong nền kinh tế thị trường, yếu tố nào đóng vai trò là 'tín hiệu' nhạy bén nhất điều tiết hành vi của cả người sản xuất lẫn người tiêu dùng?",
           options: [
             "Giá cả thị trường",
@@ -3251,6 +3401,7 @@
         {
           id: 117,
           chapter: 2,
+          difficulty: 2,
           question: "Đâu KHÔNG phải là ưu thế nổi bật của nền kinh tế thị trường?",
           options: [
             "Luôn tạo động lực sáng tạo và kích thích cải tiến kỹ thuật",
@@ -3264,6 +3415,7 @@
         {
           id: 118,
           chapter: 2,
+          difficulty: 2,
           question: "Vai trò của 'chủ thể trung gian' (thương nhân, sàn giao dịch, môi giới...) trên thị trường là gì?",
           options: [
             "Kết nối thông tin giữa người sản xuất và người tiêu dùng, tăng tính thông suốt và hiệu quả lưu thông",
@@ -3277,6 +3429,7 @@
         {
           id: 119,
           chapter: 2,
+          difficulty: 1,
           question: "Thị trường là tổng hòa các mối quan hệ kinh tế gắn liền với yếu tố nào?",
           options: [
             "Nhu cầu có khả năng thanh toán và hoạt động trao đổi mua - bán hàng hóa, dịch vụ",
@@ -3290,6 +3443,7 @@
         {
           id: 120,
           chapter: 2,
+          difficulty: 1,
           question: "Giá cả thị trường của hàng hóa luôn xoay quanh trục nào dưới tác động của quy luật giá trị?",
           options: [
             "Ý muốn chủ quan của người bán",
@@ -3305,6 +3459,7 @@
         {
           id: 121,
           chapter: 3,
+          difficulty: 4,
           question: "Một xí nghiệp đầu tư tổng tư bản K = 100.000$ với cấu tạo hữu cơ c/v = 4/1 và thu được khối lượng giá trị thặng dư m = 60.000$. Tỷ suất giá trị thặng dư (m') là bao nhiêu?",
           options: [
             "150%",
@@ -3318,6 +3473,7 @@
         {
           id: 122,
           chapter: 3,
+          difficulty: 5,
           question: "Quy mô sản xuất ban đầu là 4000c + 1000v + 1000m. Nhà tư bản dành 50% giá trị thặng dư để tích lũy mở rộng sản xuất (c/v và m' không đổi). Quy mô sản xuất năm tiếp theo là:",
           options: [
             "4800c + 1200v + 1200m",
@@ -3331,6 +3487,7 @@
         {
           id: 123,
           chapter: 3,
+          difficulty: 4,
           question: "Một doanh nghiệp có c = 600.000$, v = 200.000$ và tỷ suất giá trị thặng dư m' = 200%. Khối lượng giá trị thặng dư (m) và tổng giá trị hàng hóa (G) lần lượt là:",
           options: [
             "m = 800.000$; G = 1.600.000$",
@@ -3344,6 +3501,7 @@
         {
           id: 124,
           chapter: 3,
+          difficulty: 5,
           question: "Xí nghiệp A có tư bản bất biến c = 4.000$, tư bản khả biến v = 1.000$ và m' = 150%. Giả sử hàng hóa bán đúng giá trị, tỷ suất lợi nhuận (p') của xí nghiệp là:",
           options: [
             "20%",
@@ -3357,6 +3515,7 @@
         {
           id: 125,
           chapter: 3,
+          difficulty: 5,
           question: "Một nhà tư bản ứng trước 1.000.000$ với cấu tạo hữu cơ c/v = 3/1 và m' = 200%. Khối lượng giá trị thặng dư thu được là bao nhiêu?",
           options: [
             "250.000$",
@@ -3370,6 +3529,7 @@
         {
           id: 126,
           chapter: 3,
+          difficulty: 2,
           question: "Nếu thời gian chu chuyển một vòng của tư bản là ch = 3 tháng, hỏi số vòng chu chuyển của tư bản đó trong một năm (CH = 12 tháng) là bao nhiêu?",
           options: [
             "4 vòng/năm",
@@ -3383,6 +3543,7 @@
         {
           id: 127,
           chapter: 3,
+          difficulty: 4,
           question: "Ngày lao động ban đầu là 8 giờ (4 giờ tất yếu, 4 giờ thặng dư). Nếu kéo dài ngày lao động lên 10 giờ trong khi thời gian lao động tất yếu không đổi, tỷ suất giá trị thặng dư thay đổi thế nào?",
           options: [
             "Tăng từ 100% lên 125%",
@@ -3396,6 +3557,7 @@
         {
           id: 128,
           chapter: 3,
+          difficulty: 5,
           question: "Nền sản xuất xã hội có 3 ngành cùng đầu tư K = 100 với cơ cấu: Ngành 1 (80c + 20v), Ngành 2 (70c + 30v), Ngành 3 (60c + 40v), đều có m' = 100%. Tỷ suất lợi nhuận bình quân (p̄') là:",
           options: [
             "100%",
@@ -3409,6 +3571,7 @@
         {
           id: 129,
           chapter: 3,
+          difficulty: 1,
           question: "Cấu tạo hữu cơ của tư bản được biểu thị chính xác bằng tỷ lệ nào sau đây?",
           options: [
             "Tỷ lệ giữa giá trị thặng dư và tư bản khả biến (m/v)",
@@ -3422,6 +3585,7 @@
         {
           id: 130,
           chapter: 3,
+          difficulty: 2,
           question: "Sự khác biệt cơ bản giữa 'giá trị thặng dư tuyệt đối' và 'giá trị thặng dư tương đối' là gì?",
           options: [
             "Tương đối chỉ xuất hiện trong nông nghiệp cổ đại",
@@ -3435,6 +3599,7 @@
         {
           id: 131,
           chapter: 3,
+          difficulty: 4,
           question: "Địa tô chênh lệch I và địa tô chênh lệch II khác nhau chủ yếu ở nguyên nhân phát sinh nào?",
           options: [
             "Loại I chỉ có ở thành thị, loại II chỉ có ở hải đảo",
@@ -3448,6 +3613,7 @@
         {
           id: 132,
           chapter: 3,
+          difficulty: 3,
           question: "Địa tô tuyệt đối là loại địa tô nào sau đây?",
           options: [
             "Địa tô mà chủ đất thu được trên MỌI loại đất cho thuê (kể cả đất xấu nhất) do độc quyền tư hữu ruộng đất",
@@ -3461,6 +3627,7 @@
         {
           id: 133,
           chapter: 3,
+          difficulty: 3,
           question: "Hao mòn 'vô hình' của tư bản cố định (máy móc, thiết bị) xảy ra do nguyên nhân nào?",
           options: [
             "Do ma sát cơ học khi vận hành máy móc liên tục",
@@ -3474,6 +3641,7 @@
         {
           id: 134,
           chapter: 3,
+          difficulty: 4,
           question: "Về mặt lượng, so sánh giữa 'tỷ suất lợi nhuận' (p') và 'tỷ suất giá trị thặng dư' (m') luôn như thế nào (khi c > 0)?",
           options: [
             "p' luôn nhỏ hơn m' (do p' chia cho c + v, còn m' chỉ chia cho v)",
@@ -3487,6 +3655,7 @@
         {
           id: 135,
           chapter: 3,
+          difficulty: 1,
           question: "Trong chu trình tuần hoàn tư bản T - H (TLSX, SLĐ) ... SX ... H' - T', giá trị thặng dư trực tiếp được sáng tạo ra ở giai đoạn nào?",
           options: [
             "Giai đoạn lưu thông đầu tiên (T - H)",
@@ -3502,6 +3671,7 @@
         {
           id: 136,
           chapter: 4,
+          difficulty: 3,
           question: "Nhận định nổi tiếng 'Hôm nay là bộ trưởng, ngày mai là chủ ngân hàng; hôm nay là chủ ngân hàng, ngày mai là bộ trưởng' phản ánh biểu hiện nào của CNTB độc quyền nhà nước?",
           options: [
             "Quá trình xóa bỏ hoàn toàn chế độ tư hữu tư bản",
@@ -3515,6 +3685,7 @@
         {
           id: 137,
           chapter: 4,
+          difficulty: 4,
           question: "Trong hình thức tổ chức độc quyền 'Syndicate' (Xanh-đi-ca), các xí nghiệp tham gia giữ độc lập về mặt nào và thống nhất về mặt nào?",
           options: [
             "Mất hoàn toàn độc lập về sản xuất, tài chính và biến thành cổ đông",
@@ -3528,6 +3699,7 @@
         {
           id: 138,
           chapter: 4,
+          difficulty: 5,
           question: "Công cụ tài chính đặc trưng nào giúp một nhóm nhỏ đầu sỏ tài chính khống chế hàng loạt công ty con, công ty cháu với số vốn tự có không lớn?",
           options: [
             "Chế độ phát phiếu mua lương thực tem phiếu",
@@ -3541,6 +3713,7 @@
         {
           id: 139,
           chapter: 4,
+          difficulty: 2,
           question: "Trong xuất khẩu tư bản, sự khác biệt giữa 'đầu tư trực tiếp' (FDI) và 'đầu tư gián tiếp' là gì?",
           options: [
             "Đầu tư trực tiếp không cần lợi nhuận",
@@ -3554,6 +3727,7 @@
         {
           id: 140,
           chapter: 4,
+          difficulty: 5,
           question: "Biểu hiện MỚI nổi bật của chiều hướng xuất khẩu tư bản trong giai đoạn CNTB hiện đại ngày nay là gì?",
           options: [
             "Vốn chỉ đổ vào ngành săn bắt thủ công",
@@ -3567,6 +3741,7 @@
         {
           id: 141,
           chapter: 4,
+          difficulty: 4,
           question: "Hai hình thức tổ chức độc quyền hiện đại có quy mô xuyên ngành và toàn cầu phổ biến từ nửa sau thế kỷ XX là gì?",
           options: [
             "Concern (Công-xơn) và Conglomerate (Công-glô-mê-rát)",
@@ -3580,6 +3755,7 @@
         {
           id: 142,
           chapter: 4,
+          difficulty: 1,
           question: "Trong giai đoạn độc quyền, mục tiêu chi phối của các tổ chức độc quyền khi áp đặt giá cả thị trường là thu được loại lợi nhuận nào?",
           options: [
             "Lợi nhuận bình quân tối thiểu",
@@ -3593,6 +3769,7 @@
         {
           id: 143,
           chapter: 4,
+          difficulty: 3,
           question: "Nguồn gốc sâu xa của lợi nhuận độc quyền cao vẫn bắt nguồn từ đâu?",
           options: [
             "Tài sản vô hình không hề có lao động của con người",
@@ -3606,6 +3783,7 @@
         {
           id: 144,
           chapter: 4,
+          difficulty: 3,
           question: "Sở hữu nhà nước trong chủ nghĩa tư bản độc quyền nhà nước được hình thành thông qua con đường nào?",
           options: [
             "Xây dựng xí nghiệp nhà nước bằng ngân sách, quốc hữu hóa doanh nghiệp tư nhân và mua cổ phần của doanh nghiệp tư nhân",
@@ -3619,6 +3797,7 @@
         {
           id: 145,
           chapter: 4,
+          difficulty: 4,
           question: "Tổ chức độc quyền đa quốc gia (MNCs) và xuyên quốc gia (TNCs) là biểu hiện mới của đặc điểm kinh tế cơ bản nào trong lý luận của Lênin?",
           options: [
             "Sự giải thể hoàn toàn hệ thống tài chính quốc tế",
@@ -3632,6 +3811,7 @@
         {
           id: 146,
           chapter: 4,
+          difficulty: 2,
           question: "Hình thức cạnh tranh mới đặc trưng xuất hiện trong nội bộ các tập đoàn độc quyền hiện đại là gì?",
           options: [
             "Cạnh tranh giữa các tổ chức độc quyền với các doanh nghiệp ngoài độc quyền, giữa các tổ chức độc quyền với nhau và trong nội bộ từng tổ chức độc quyền",
@@ -3645,6 +3825,7 @@
         {
           id: 147,
           chapter: 4,
+          difficulty: 3,
           question: "Mâu thuẫn cơ bản không thể tự giải quyết hoàn toàn của chủ nghĩa tư bản trong giai đoạn độc quyền nhà nước là gì?",
           options: [
             "Mâu thuẫn giữa du lịch biển và du lịch núi",
@@ -3658,6 +3839,7 @@
         {
           id: 148,
           chapter: 4,
+          difficulty: 2,
           question: "Bản chất của 'chủ nghĩa tư bản độc quyền nhà nước' thể hiện điều gì?",
           options: [
             "Một chế độ xã hội chủ nghĩa hoàn chỉnh do công nhân lãnh đạo",
@@ -3671,6 +3853,7 @@
         {
           id: 149,
           chapter: 4,
+          difficulty: 3,
           question: "Vì sao nói độc quyền tạo ra khả năng to lớn thúc đẩy tiến bộ kỹ thuật nhưng đồng thời lại có thể kìm hãm kỹ thuật?",
           options: [
             "Vì có nguồn vốn R&D lớn để sáng chế, nhưng khi nắm vị thế độc quyền có thể ém bằng sáng chế hoặc chậm đổi mới để duy trì lợi nhuận cao",
@@ -3684,6 +3867,7 @@
         {
           id: 150,
           chapter: 4,
+          difficulty: 1,
           question: "Mốc thời gian hình thành và phát triển mạnh của giai đoạn chủ nghĩa tư bản độc quyền (theo V.I. Lênin) rơi vào khoảng nào?",
           options: [
             "Nửa đầu thế kỷ XVIII",
@@ -3699,6 +3883,7 @@
         {
           id: 151,
           chapter: 5,
+          difficulty: 1,
           question: "Trong mô hình kinh tế thị trường định hướng XHCN ở Việt Nam hiện nay, thành phần kinh tế nào giữ vai trò 'chủ đạo' và thành phần nào được xác định là 'động lực quan trọng'?",
           options: [
             "Kinh tế tư nhân xóa bỏ toàn bộ kinh tế nhà nước",
@@ -3712,6 +3897,7 @@
         {
           id: 152,
           chapter: 5,
+          difficulty: 2,
           question: "Nhận định nào sau đây thể hiện ĐÚNG tính chất của nền kinh tế thị trường định hướng XHCN ở Việt Nam?",
           options: [
             "Chỉ là tên gọi khác của mô hình kinh tế kế hoạch hóa tập trung cũ",
@@ -3725,6 +3911,7 @@
         {
           id: 153,
           chapter: 5,
+          difficulty: 1,
           question: "Trong nền kinh tế thị trường định hướng XHCN ở Việt Nam, mục tiêu phát triển kinh tế luôn gắn kết chặt chẽ với lĩnh vực nào?",
           options: [
             "Hy sinh môi trường sinh thái để tối đa hóa xuất khẩu thô",
@@ -3738,6 +3925,7 @@
         {
           id: 154,
           chapter: 5,
+          difficulty: 2,
           question: "Hình thức phân phối chủ yếu nào phản ánh bản chất nhân văn và tiến bộ trong KTTT định hướng XHCN ở Việt Nam?",
           options: [
             "Chỉ phân phối cho người sở hữu cổ phần lớn",
@@ -3751,6 +3939,7 @@
         {
           id: 155,
           chapter: 5,
+          difficulty: 3,
           question: "Khái niệm 'thể chế kinh tế thị trường định hướng XHCN' bao gồm những yếu tố cơ bản nào?",
           options: [
             "Chỉ bao gồm hoạt động ngoại giao văn hóa",
@@ -3764,6 +3953,7 @@
         {
           id: 156,
           chapter: 5,
+          difficulty: 4,
           question: "Nội dung hoàn thiện thể chế về 'sở hữu' ở Việt Nam đòi hỏi điều gì cốt lõi?",
           options: [
             "Hạn chế quyền sở hữu hợp pháp của người dân",
@@ -3777,6 +3967,7 @@
         {
           id: 157,
           chapter: 5,
+          difficulty: 3,
           question: "Vì sao phải kiểm soát chặt chẽ hiện tượng 'nhóm lợi ích' và 'lợi ích nhóm tiêu cực' ở Việt Nam?",
           options: [
             "Vì người lao động không có lợi ích chính đáng",
@@ -3790,6 +3981,7 @@
         {
           id: 158,
           chapter: 5,
+          difficulty: 2,
           question: "Quan hệ lợi ích kinh tế giữa 'chủ thể xã hội' và 'cá nhân' được xem xét là đúng đắn khi nào?",
           options: [
             "Xóa bỏ hoàn toàn lợi ích cá nhân để chỉ còn lợi ích tập thể",
@@ -3803,6 +3995,7 @@
         {
           id: 159,
           chapter: 5,
+          difficulty: 5,
           question: "Bốn nhân tố cơ bản ảnh hưởng trực tiếp tới các quan hệ lợi ích kinh tế gồm những gì?",
           options: [
             "Chỉ duy nhất yếu tố thời tiết theo mùa",
@@ -3816,6 +4009,7 @@
         {
           id: 160,
           chapter: 5,
+          difficulty: 3,
           question: "Công cụ quan trọng hàng đầu Nhà nước dùng để điều tiết vĩ mô và phân phối lại thu nhập nhằm hạn chế bất bình đẳng quá mức là gì?",
           options: [
             "Đóng cửa biên giới thương mại",
@@ -3829,6 +4023,7 @@
         {
           id: 161,
           chapter: 5,
+          difficulty: 4,
           question: "Trong thị trường lao động, cạnh tranh giữa 'những người lao động với nhau' có thể dẫn đến hệ quả nào nếu thiếu vai trò Công đoàn và pháp luật bảo vệ?",
           options: [
             "Tự động bảo đảm mọi công nhân đều được tăng lương gấp đôi",
@@ -3842,6 +4037,7 @@
         {
           id: 162,
           chapter: 5,
+          difficulty: 1,
           question: "Vai trò của Nhà nước trong việc 'ngăn chặn mâu thuẫn lợi ích tiêu cực' thể hiện rõ nhất ở hành động nào?",
           options: [
             "Cho phép doanh nghiệp tự ý xả thải độc hại ra sông",
@@ -3855,6 +4051,7 @@
         {
           id: 163,
           chapter: 5,
+          difficulty: 4,
           question: "Trong hệ thống thị trường ở Việt Nam hiện nay, thị trường nào đóng vai trò định hướng phân bổ vốn trung và dài hạn cho doanh nghiệp?",
           options: [
             "Thị trường vốn (chứng khoán, trái phiếu, tín dụng dài hạn)",
@@ -3868,6 +4065,7 @@
         {
           id: 164,
           chapter: 5,
+          difficulty: 2,
           question: "Phương thức 'thực hiện lợi ích theo nguyên tắc thị trường' có đặc điểm nào sau đây?",
           options: [
             "Nhà nước ấn định cứng giá bán lẻ cho mọi mặt hàng tiêu dùng",
@@ -3881,6 +4079,7 @@
         {
           id: 165,
           chapter: 5,
+          difficulty: 3,
           question: "So với kinh tế thị trường TBCN, điểm khác biệt về 'cơ chế quản lý' của KTTT định hướng XHCN ở Việt Nam là gì?",
           options: [
             "Không sử dụng bất kỳ công cụ luật pháp hay quy hoạch nào",
@@ -3896,6 +4095,7 @@
         {
           id: 166,
           chapter: 6,
+          difficulty: 1,
           question: "Cuộc Cách mạng công nghiệp lần thứ nhất (giữa thế kỷ XVIII - giữa XIX) khởi phát tại quốc gia nào và gắn với biểu tượng công nghệ gì?",
           options: [
             "Nước Đức, gắn với trí tuệ nhân tạo và dữ liệu lớn",
@@ -3909,6 +4109,7 @@
         {
           id: 167,
           chapter: 6,
+          difficulty: 1,
           question: "Đặc trưng cốt lõi của cuộc Cách mạng công nghiệp lần thứ tư (CMCN 4.0) là gì?",
           options: [
             "Cơ khí hóa chạy bằng sức nước và sức gió",
@@ -3922,6 +4123,7 @@
         {
           id: 168,
           chapter: 6,
+          difficulty: 2,
           question: "Mô hình công nghiệp hóa kiểu CỔ ĐIỂN (tiêu biểu ở Anh) thường bắt đầu từ ngành công nghiệp nào?",
           options: [
             "Công nghiệp nhẹ (đặc biệt là công nghiệp dệt)",
@@ -3935,6 +4137,7 @@
         {
           id: 169,
           chapter: 6,
+          difficulty: 3,
           question: "Mô hình công nghiệp hóa rút ngắn của Nhật Bản và các nước công nghiệp mới (NICs) thành công chủ yếu nhờ chiến lược nào?",
           options: [
             "Đóng cửa tuyệt đối và tự nghiên cứu lại từ đầu mọi phát minh cơ khí",
@@ -3948,6 +4151,7 @@
         {
           id: 170,
           chapter: 6,
+          difficulty: 2,
           question: "Một trong những cơ hội lớn nhất cho nước đang phát triển như Việt Nam khi thực hiện CNH, HĐH trong bối cảnh CMCN 4.0 là gì?",
           options: [
             "Tự động xóa bỏ mọi áp lực cạnh tranh quốc tế",
@@ -3961,6 +4165,7 @@
         {
           id: 171,
           chapter: 6,
+          difficulty: 2,
           question: "Cơ cấu kinh tế chuyển dịch theo hướng CNH, HĐH và kinh tế tri thức thường diễn ra như thế nào?",
           options: [
             "Giữ nguyên cơ cấu kinh tế như thời kỳ phong kiến",
@@ -3974,6 +4179,7 @@
         {
           id: 172,
           chapter: 6,
+          difficulty: 3,
           question: "Bốn đặc điểm chủ yếu của nền 'kinh tế tri thức' bao gồm nội dung nào sau đây?",
           options: [
             "Hoàn toàn dựa vào sức kéo súc vật và đất đai mở rộng",
@@ -3987,6 +4193,7 @@
         {
           id: 173,
           chapter: 6,
+          difficulty: 5,
           question: "Điểm khác biệt căn bản giữa 'Liên minh thuế quan' và 'Khu vực mậu dịch tự do (FTA)' là gì?",
           options: [
             "FTA bắt buộc tất cả thành viên dùng chung một đồng tiền duy nhất",
@@ -4000,6 +4207,7 @@
         {
           id: 174,
           chapter: 6,
+          difficulty: 4,
           question: "Hiệp định CPTPP và EVFTA mà Việt Nam đã ký kết thuộc cấp độ hội nhập kinh tế quốc tế nào?",
           options: [
             "Liên minh quân sự khu vực",
@@ -4013,6 +4221,7 @@
         {
           id: 175,
           chapter: 6,
+          difficulty: 2,
           question: "Nguyên tắc cốt lõi và quan trọng nhất khi Việt Nam thực hiện hội nhập kinh tế quốc tế là gì?",
           options: [
             "Chỉ hợp tác với duy nhất một thị trường lớn nhất",
@@ -4026,6 +4235,7 @@
         {
           id: 176,
           chapter: 6,
+          difficulty: 4,
           question: "Khái niệm 'bẫy thu nhập trung bình' đặt ra cảnh báo gì đối với Việt Nam trong quá trình CNH, HĐH?",
           options: [
             "Nguy cơ người dân tiết kiệm quá nhiều tiền mặt",
@@ -4039,6 +4249,7 @@
         {
           id: 177,
           chapter: 6,
+          difficulty: 3,
           question: "Một trong những hạn chế cần khắc phục khi Việt Nam thu hút vốn đầu tư trực tiếp nước ngoài (FDI) thời gian qua là gì?",
           options: [
             "Tỷ lệ nội địa hóa và chuyển giao công nghệ nguồn còn hạn chế; mối liên kết giữa doanh nghiệp FDI và doanh nghiệp nội địa chưa thật chặt chẽ",
@@ -4052,6 +4263,7 @@
         {
           id: 178,
           chapter: 6,
+          difficulty: 2,
           question: "Hội nhập kinh tế quốc tế đòi hỏi 'tư duy' và 'tầm nhìn' mới ở cộng đồng doanh nghiệp Việt Nam là gì?",
           options: [
             "Trông chờ hoàn toàn vào chính sách trợ giá xuất khẩu của Nhà nước",
@@ -4065,6 +4277,7 @@
         {
           id: 179,
           chapter: 6,
+          difficulty: 1,
           question: "Tăng trưởng kinh tế đi đôi với phát triển bền vững (kinh tế xanh, kinh tế tuần hoàn) trong CNH, HĐH có ý nghĩa gì?",
           options: [
             "Sử dụng tiết kiệm tài nguyên, giảm phát thải carbon, tái chế chất thải để bảo vệ môi trường cho thế hệ tương lai",
@@ -4078,6 +4291,7 @@
         {
           id: 180,
           chapter: 6,
+          difficulty: 2,
           question: "Mối liên hệ giữa 'đa phương hóa, đa dạng hóa quan hệ kinh tế quốc tế' với khả năng chống chịu của nền kinh tế Việt Nam là gì?",
           options: [
             "Làm giảm hoàn toàn uy tín đối ngoại của quốc gia",
@@ -4122,6 +4336,7 @@
       const topbarProgressFill = document.getElementById("topbar-progress-fill");
 
       const questionChapterBadge = document.getElementById("question-chapter-badge");
+      const questionDifficultyBadge = document.getElementById("question-difficulty-badge");
       const questionStatusTag = document.getElementById("question-status-tag");
       const questionText = document.getElementById("question-text");
       const optionsList = document.getElementById("options-list");
@@ -4191,13 +4406,37 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
+      function pickStratifiedByDifficulty(pool, targetSize) {
+        if (pool.length <= targetSize) {
+          return shuffleArray(pool).sort((a, b) => a.difficulty - b.difficulty);
+        }
+
+        const buckets = DIFFICULTY_LEVELS.map((lvl) =>
+          shuffleArray(pool.filter((q) => q.difficulty === lvl))
+        );
+
+        const selected = [];
+        const baseQuota = Math.floor(targetSize / buckets.length);
+
+        buckets.forEach((bucket) => {
+          selected.push(...bucket.splice(0, baseQuota));
+        });
+
+        if (selected.length < targetSize) {
+          const leftovers = shuffleArray(buckets.flat());
+          selected.push(...leftovers.slice(0, targetSize - selected.length));
+        }
+
+        return shuffleArray(selected).sort((a, b) => a.difficulty - b.difficulty);
+      }
+
       function buildQuizQuestions(filter) {
         const pool = filter === "all"
           ? QUESTION_BANK
           : QUESTION_BANK.filter((q) => String(q.chapter) === String(filter));
 
         const targetSize = Math.min(DEFAULT_QUIZ_SIZE, pool.length);
-        const picked = shuffleArray(pool).slice(0, targetSize);
+        const picked = pickStratifiedByDifficulty(pool, targetSize);
 
         return picked.map((q) => {
           const taggedOptions = q.options.map((text, idx) => ({
@@ -4210,6 +4449,7 @@
           return {
             id: q.id,
             chapter: q.chapter,
+            difficulty: q.difficulty,
             question: q.question,
             options: shuffledOptions.map((item) => item.text),
             correct: newCorrectIndex,
@@ -4289,7 +4529,7 @@
         quizFinished = false;
         currentIndex = 0;
         quizQuestions = buildQuizQuestions(selectedFilter);
-        quizModeLabel.textContent = "Phạm vi: " + FILTER_LABELS[selectedFilter];
+        quizModeLabel.textContent = "Phạm vi: " + FILTER_LABELS[selectedFilter] + " • Dễ → Khó";
 
         renderNavigator();
         updateStatsBar();
@@ -4374,6 +4614,9 @@
 
         questionChapterBadge.textContent = CHAPTER_SHORT[q.chapter];
         questionChapterBadge.className = "chapter-badge ch" + q.chapter;
+
+        questionDifficultyBadge.textContent = DIFFICULTY_LABELS[q.difficulty];
+        questionDifficultyBadge.className = "difficulty-badge diff-" + q.difficulty;
 
         questionStatusTag.className = "q-status-tag";
         if (!isAnswered) {
@@ -4613,9 +4856,19 @@
           const top = document.createElement("div");
           top.className = "review-item-top";
 
+          const badgesWrap = document.createElement("div");
+          badgesWrap.className = "question-badges";
+
           const chBadge = document.createElement("span");
           chBadge.className = "chapter-badge ch" + q.chapter;
           chBadge.textContent = CHAPTER_SHORT[q.chapter];
+
+          const diffBadge = document.createElement("span");
+          diffBadge.className = "difficulty-badge diff-" + q.difficulty;
+          diffBadge.textContent = DIFFICULTY_LABELS[q.difficulty];
+
+          badgesWrap.appendChild(chBadge);
+          badgesWrap.appendChild(diffBadge);
 
           const stBadge = document.createElement("span");
           stBadge.className = "q-status-tag";
@@ -4629,7 +4882,7 @@
             stBadge.classList.add("answered-correct");
           }
 
-          top.appendChild(chBadge);
+          top.appendChild(badgesWrap);
           top.appendChild(stBadge);
 
           const qEl = document.createElement("div");
@@ -4688,7 +4941,7 @@
             other.classList.toggle("selected", isSel);
             other.setAttribute("aria-checked", isSel ? "true" : "false");
           });
-          heroMetaStrip.textContent = "20 câu hỏi • 25 phút • Chấm điểm tức thì";
+          heroMetaStrip.textContent = "20 câu hỏi • Từ dễ nhất → khó nhất • 25 phút • Chấm điểm tức thì";
         });
       });
 

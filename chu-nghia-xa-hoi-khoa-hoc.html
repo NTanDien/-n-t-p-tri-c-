@@ -658,6 +658,29 @@
     .chapter-badge.ch6 { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
     .chapter-badge.ch7 { background: #f0f9ff; color: #075985; border: 1px solid #bae6fd; }
 
+    .question-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .difficulty-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .difficulty-badge.diff-1 { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .difficulty-badge.diff-2 { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+    .difficulty-badge.diff-3 { background: #fef9c3; color: #854d0e; border: 1px solid #fde68a; }
+    .difficulty-badge.diff-4 { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .difficulty-badge.diff-5 { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+
     .q-status-tag {
       font-size: 0.8rem;
       font-weight: 700;
@@ -1454,10 +1477,10 @@
           </div>
           <h1 class="hero-title">Trắc Nghiệm Chủ Nghĩa Xã Hội Khoa Học</h1>
           <div class="hero-meta-strip" id="hero-meta-strip">
-            20 câu hỏi • 25 phút • Chấm điểm tức thì
+            20 câu hỏi • Từ dễ nhất → khó nhất • 25 phút • Chấm điểm tức thì
           </div>
           <p class="hero-desc">
-            Ôn luyện toàn diện kiến thức trọng tâm đủ 7 chương môn Chủ nghĩa xã hội khoa học. Hệ thống tự động bốc ngẫu nhiên 20 câu hỏi và xáo trộn thứ tự 4 phương án A, B, C, D sau mỗi lượt làm bài mới.
+            Ôn luyện toàn diện kiến thức trọng tâm đủ 7 chương môn Chủ nghĩa xã hội khoa học. Hệ thống tự động bốc ngẫu nhiên 20 câu hỏi trải đều 5 mức độ từ dễ nhất đến khó nhất và xáo trộn thứ tự 4 phương án A, B, C, D sau mỗi lượt làm bài mới.
           </p>
 
           <div class="features-grid">
@@ -1616,7 +1639,10 @@
       <div class="quiz-layout">
         <main class="card question-card">
           <div class="question-header">
-            <span class="chapter-badge ch1" id="question-chapter-badge">Chương I</span>
+            <div class="question-badges">
+              <span class="chapter-badge ch1" id="question-chapter-badge">Chương I</span>
+              <span class="difficulty-badge diff-1" id="question-difficulty-badge">Mức 1/5 • Rất dễ</span>
+            </div>
             <span class="q-status-tag" id="question-status-tag">Chưa trả lời</span>
           </div>
 
@@ -1733,6 +1759,14 @@
       const DEFAULT_QUIZ_SIZE = 20;
       const DURATION_SECONDS = 25 * 60;
       const OPTION_LETTERS = ["A", "B", "C", "D"];
+      const DIFFICULTY_LEVELS = [1, 2, 3, 4, 5];
+      const DIFFICULTY_LABELS = {
+        1: "Mức 1/5 • Rất dễ",
+        2: "Mức 2/5 • Dễ",
+        3: "Mức 3/5 • Trung bình",
+        4: "Mức 4/5 • Khó",
+        5: "Mức 5/5 • Rất khó"
+      };
 
       const CHAPTER_SHORT = {
         1: "Chương I: Nhập môn Chủ nghĩa xã hội khoa học",
@@ -1760,6 +1794,7 @@
         {
           id: 1,
           chapter: 1,
+          difficulty: 2,
           question: "Theo nghĩa rộng, Chủ nghĩa xã hội khoa học được hiểu như thế nào?",
           options: [
             "Là học thuyết chỉ nghiên cứu các phong trào công nhân ở châu Âu thế kỷ XIX",
@@ -1773,6 +1808,7 @@
         {
           id: 2,
           chapter: 1,
+          difficulty: 1,
           question: "Theo nghĩa hẹp, Chủ nghĩa xã hội khoa học có vị trí như thế nào trong cấu trúc chủ nghĩa Mác - Lênin?",
           options: [
             "Là một trong ba bộ phận hợp thành chủ nghĩa Mác - Lênin",
@@ -1786,6 +1822,7 @@
         {
           id: 3,
           chapter: 1,
+          difficulty: 3,
           question: "C. Mác và Ph. Ăngghen đánh giá như thế nào về lực lượng sản xuất do giai cấp tư sản tạo ra trong chưa đầy một thế kỷ thống trị?",
           options: [
             "Phát triển chậm chạp hơn nhiều so với thời kỳ phong kiến",
@@ -1799,6 +1836,7 @@
         {
           id: 4,
           chapter: 1,
+          difficulty: 1,
           question: "Sự phát triển của nền đại công nghiệp tư bản chủ nghĩa đã làm ra đời hai giai cấp cơ bản nào?",
           options: [
             "Chủ nô và nô lệ",
@@ -1812,6 +1850,7 @@
         {
           id: 5,
           chapter: 1,
+          difficulty: 2,
           question: "Ba tiền đề khoa học tự nhiên tạo cơ sở cho sự ra đời của chủ nghĩa Mác và CNXHKH gồm những phát minh nào?",
           options: [
             "Học thuyết tiến hóa; Định luật bảo toàn và chuyển hóa năng lượng; Học thuyết tế bào",
@@ -1825,6 +1864,7 @@
         {
           id: 6,
           chapter: 1,
+          difficulty: 2,
           question: "Đâu là ƯU ĐIỂM nổi bật của chủ nghĩa xã hội không tưởng (tiền đề tư tưởng lý luận của CNXHKH)?",
           options: [
             "Đã phát hiện ra quy luật phát triển của chủ nghĩa tư bản",
@@ -1838,6 +1878,7 @@
         {
           id: 7,
           chapter: 1,
+          difficulty: 3,
           question: "Hạn chế cơ bản của chủ nghĩa xã hội không tưởng trước C. Mác là gì?",
           options: [
             "Không dám phê phán bất công của xã hội đương thời",
@@ -1851,6 +1892,7 @@
         {
           id: 8,
           chapter: 1,
+          difficulty: 3,
           question: "Quá trình chuyển biến lập trường triết học và chính trị của C. Mác và Ph. Ăngghen diễn ra theo hướng nào?",
           options: [
             "Từ duy vật sang duy tâm; từ cộng sản chủ nghĩa sang dân chủ tư sản",
@@ -1864,6 +1906,7 @@
         {
           id: 9,
           chapter: 1,
+          difficulty: 3,
           question: "Cặp mốc năm sinh - năm mất nào sau đây đúng với C. Mác (Karl Marx) và Ph. Ăngghen (Friedrich Engels)?",
           options: [
             "C. Mác: 1818 - 1883; Ph. Ăngghen: 1820 - 1895",
@@ -1877,6 +1920,7 @@
         {
           id: 10,
           chapter: 1,
+          difficulty: 2,
           question: "Phát kiến vĩ đại nào được C. Mác và Ph. Ăngghen xây dựng trên cơ sở kế thừa hạt nhân hợp lý phép biện chứng của Hêghen và chủ nghĩa duy vật của Phoiơbắc?",
           options: [
             "Học thuyết về giá trị thặng dư",
@@ -1890,6 +1934,7 @@
         {
           id: 11,
           chapter: 1,
+          difficulty: 2,
           question: "Học thuyết về Giá trị thặng dư (trình bày trong bộ 'Tư bản') có ý nghĩa khẳng định điều gì về phương diện kinh tế?",
           options: [
             "Sự tồn tại vĩnh viễn không thay đổi của chủ nghĩa tư bản",
@@ -1903,6 +1948,7 @@
         {
           id: 12,
           chapter: 1,
+          difficulty: 2,
           question: "Phát kiến vĩ đại thứ ba của C. Mác và Ph. Ăngghen trực tiếp khắc phục hạn chế của CNXH không tưởng và khẳng định thắng lợi tất yếu của CNXH là gì?",
           options: [
             "Học thuyết tiến hóa của các loài",
@@ -1916,6 +1962,7 @@
         {
           id: 13,
           chapter: 1,
+          difficulty: 1,
           question: "Tác phẩm nào đánh dấu sự ra đời của Chủ nghĩa xã hội khoa học và sự hình thành cơ bản lý luận chủ nghĩa Mác?",
           options: [
             "Chuyên luận về kinh tế chính trị",
@@ -1929,6 +1976,7 @@
         {
           id: 14,
           chapter: 1,
+          difficulty: 4,
           question: "Trong giai đoạn từ năm 1848 đến Công xã Pari (1871), C. Mác và Ph. Ăngghen nhấn mạnh tư tưởng cách mạng nổi bật nào?",
           options: [
             "Đập tan bộ máy nhà nước tư sản, kết hợp đấu tranh vô sản với nông dân để xây dựng khối liên minh công - nông",
@@ -1942,6 +1990,7 @@
         {
           id: 15,
           chapter: 1,
+          difficulty: 4,
           question: "Sau sự kiện Công xã Pari (1871) đến năm 1895, C. Mác và Ph. Ăngghen đã bổ sung nhận định quan trọng nào?",
           options: [
             "Phủ nhận vai trò lịch sử của Công xã Pari vì cuộc cách mạng thất bại",
@@ -1955,6 +2004,7 @@
         {
           id: 16,
           chapter: 1,
+          difficulty: 5,
           question: "Đóng góp nào sau đây của V. I. Lênin (1870 - 1924) thuộc giai đoạn TRƯỚC Cách mạng Tháng Mười Nga (1917)?",
           options: [
             "Chỉ đạo cải cách hành chính bộ máy nhà nước Xô viết sau nội chiến",
@@ -1968,6 +2018,7 @@
         {
           id: 17,
           chapter: 1,
+          difficulty: 5,
           question: "Trong giai đoạn SAU Cách mạng Tháng Mười Nga, V. I. Lênin tập trung phát triển những vấn đề lý luận - thực tiễn nào?",
           options: [
             "Phủ nhận tính tất yếu của thời kỳ quá độ chính trị từ CNTB lên CNCS",
@@ -1981,6 +2032,7 @@
         {
           id: 18,
           chapter: 1,
+          difficulty: 2,
           question: "Hai cột mốc vận dụng sáng tạo CNXHKH ở Trung Quốc và Việt Nam sau khi mô hình CNXH gặp khủng hoảng vào cuối thế kỷ XX là gì?",
           options: [
             "Trung Quốc cải cách mở cửa năm 1978 và Việt Nam thực hiện công cuộc Đổi mới năm 1986",
@@ -1994,6 +2046,7 @@
         {
           id: 19,
           chapter: 1,
+          difficulty: 2,
           question: "Đối tượng nghiên cứu của Chủ nghĩa xã hội khoa học là gì?",
           options: [
             "Các quy luật tự nhiên của vật lý học và sinh học hiện đại",
@@ -2007,6 +2060,7 @@
         {
           id: 20,
           chapter: 1,
+          difficulty: 2,
           question: "Phương pháp nghiên cứu đặc trưng được nhấn mạnh khi học tập Chủ nghĩa xã hội khoa học là gì?",
           options: [
             "Chỉ dùng suy diễn thuần túy, tuyệt đối tránh khảo sát thực tiễn",
@@ -2022,6 +2076,7 @@
         {
           id: 21,
           chapter: 2,
+          difficulty: 1,
           question: "Theo quan điểm của chủ nghĩa Mác - Lênin, giai cấp công nhân là con đẻ của nền sản xuất nào?",
           options: [
             "Nền nông nghiệp tự cấp tự túc phong kiến",
@@ -2035,6 +2090,7 @@
         {
           id: 22,
           chapter: 2,
+          difficulty: 2,
           question: "Trên phương diện kinh tế - xã hội, giai cấp công nhân có đặc trưng cơ bản nào trong quan hệ sản xuất TBCN?",
           options: [
             "Gắn liền với phương thức lao động công nghiệp và không sở hữu tư liệu sản xuất chủ yếu của xã hội",
@@ -2048,6 +2104,7 @@
         {
           id: 23,
           chapter: 2,
+          difficulty: 2,
           question: "Trên phương diện chính trị - xã hội, giai cấp công nhân được xác định là gì?",
           options: [
             "Nhóm xã hội tạm thời không có vai trò trong tiến trình lịch sử",
@@ -2061,6 +2118,7 @@
         {
           id: 24,
           chapter: 2,
+          difficulty: 2,
           question: "Nội dung KINH TẾ trong sứ mệnh lịch sử của giai cấp công nhân là gì?",
           options: [
             "Duy trì sở hữu tư nhân để tối đa hóa cạnh tranh vô tổ chức",
@@ -2074,6 +2132,7 @@
         {
           id: 25,
           chapter: 2,
+          difficulty: 2,
           question: "Nội dung CHÍNH TRỊ - XÃ HỘI trong sứ mệnh lịch sử của giai cấp công nhân thể hiện ở nhiệm vụ nào?",
           options: [
             "Thỏa hiệp vĩnh viễn để giữ nguyên quyền thống trị của giai cấp tư sản",
@@ -2087,6 +2146,7 @@
         {
           id: 26,
           chapter: 2,
+          difficulty: 1,
           question: "Hệ giá trị mới mà giai cấp công nhân hướng tới trong nội dung VĂN HÓA, TƯ TƯỞNG gồm những giá trị nào?",
           options: [
             "Đặc quyền, đẳng cấp, phục tùng, khép kín, bất bình đẳng",
@@ -2100,6 +2160,7 @@
         {
           id: 27,
           chapter: 2,
+          difficulty: 3,
           question: "Điểm khác biệt căn bản trong đặc điểm sứ mệnh lịch sử của giai cấp công nhân so với các cuộc cách mạng trước đó là gì?",
           options: [
             "Thay thế chế độ tư hữu phong kiến bằng chế độ tư hữu tư bản",
@@ -2113,6 +2174,7 @@
         {
           id: 28,
           chapter: 2,
+          difficulty: 1,
           question: "Mục tiêu cao nhất khi giai cấp công nhân giành quyền lực để cải tạo toàn diện xã hội là gì?",
           options: [
             "Giải phóng con người",
@@ -2126,6 +2188,7 @@
         {
           id: 29,
           chapter: 2,
+          difficulty: 2,
           question: "Điều kiện KHÁCH QUAN quy định sứ mệnh lịch sử của giai cấp công nhân gồm hai yếu tố nào?",
           options: [
             "Truyền thống gia đình và tôn giáo cá nhân",
@@ -2139,6 +2202,7 @@
         {
           id: 30,
           chapter: 2,
+          difficulty: 1,
           question: "Trong các điều kiện chủ quan để giai cấp công nhân hoàn thành sứ mệnh lịch sử, nhân tố nào quan trọng nhất?",
           options: [
             "Sự giúp đỡ tài chính từ giới chủ tư bản",
@@ -2152,6 +2216,7 @@
         {
           id: 31,
           chapter: 2,
+          difficulty: 2,
           question: "Điểm TƯƠNG ĐỒNG giữa giai cấp công nhân hiện nay so với giai cấp công nhân truyền thống thế kỷ XIX là gì?",
           options: [
             "Đều đã chấm dứt hoàn toàn việc bị bóc lột giá trị thặng dư",
@@ -2165,6 +2230,7 @@
         {
           id: 32,
           chapter: 2,
+          difficulty: 2,
           question: "Đâu là xu hướng BIẾN ĐỔI, KHÁC BIỆT nổi bật của giai cấp công nhân hiện nay?",
           options: [
             "Xu hướng trí tuệ hóa, có thêm điều kiện vật chất để tự giải phóng, tăng nhanh về số lượng và thay đổi lớn về cơ cấu",
@@ -2178,6 +2244,7 @@
         {
           id: 33,
           chapter: 2,
+          difficulty: 1,
           question: "Trong thực hiện sứ mệnh lịch sử trên thế giới hiện nay về mặt KINH TẾ - XÃ HỘI, mâu thuẫn nào diễn ra ngày càng sâu sắc?",
           options: [
             "Mâu thuẫn giữa nông dân truyền thống và thợ thủ công cổ điển",
@@ -2191,6 +2258,7 @@
         {
           id: 34,
           chapter: 2,
+          difficulty: 2,
           question: "Về mặt CHÍNH TRỊ - XÃ HỘI trên thế giới hiện nay, mục tiêu đấu tranh trực tiếp và lâu dài của giai cấp công nhân là gì?",
           options: [
             "Hợp pháp hóa sự bất bình đẳng thu nhập trên toàn cầu",
@@ -2204,6 +2272,7 @@
         {
           id: 35,
           chapter: 2,
+          difficulty: 3,
           question: "Nội dung VĂN HÓA, TƯ TƯỞNG trong thực hiện sứ mệnh lịch sử của giai cấp công nhân trên thế giới hiện nay nhấn mạnh điều gì?",
           options: [
             "Từ bỏ lý tưởng XHCN và hòa tan vào hệ tư tưởng tư sản",
@@ -2217,6 +2286,7 @@
         {
           id: 36,
           chapter: 2,
+          difficulty: 3,
           question: "Đặc điểm lịch sử nổi bật của giai cấp công nhân Việt Nam là gì?",
           options: [
             "Ra đời sau giai cấp tư sản Việt Nam và lớn lên từ nền đại công nghiệp phát triển cao",
@@ -2230,6 +2300,7 @@
         {
           id: 37,
           chapter: 2,
+          difficulty: 2,
           question: "Trong nội dung KINH TẾ của sứ mệnh lịch sử giai cấp công nhân Việt Nam hiện nay, vai trò trọng tâm là gì?",
           options: [
             "Làm lực lượng nòng cốt đi đầu trong công nghiệp hóa, hiện đại hóa và tăng cường liên minh công - nông - trí thức",
@@ -2243,6 +2314,7 @@
         {
           id: 38,
           chapter: 2,
+          difficulty: 3,
           question: "Nội dung CHÍNH TRỊ - XÃ HỘI trong sứ mệnh lịch sử của giai cấp công nhân Việt Nam hiện nay đòi hỏi điều gì?",
           options: [
             "Tách rời vai trò lãnh đạo của Đảng khỏi giai cấp công nhân",
@@ -2256,6 +2328,7 @@
         {
           id: 39,
           chapter: 2,
+          difficulty: 1,
           question: "Trên lĩnh vực VĂN HÓA - TƯ TƯỞNG, giai cấp công nhân Việt Nam tập trung thực hiện nhiệm vụ nào?",
           options: [
             "Loại bỏ toàn bộ bản sắc văn hóa dân tộc để sao chép nguyên xi văn hóa bên ngoài",
@@ -2269,6 +2342,7 @@
         {
           id: 40,
           chapter: 2,
+          difficulty: 3,
           question: "Phương hướng và giải pháp xây dựng giai cấp công nhân Việt Nam hiện nay đặc biệt chú trọng đến nhóm đối tượng và lĩnh vực nào?",
           options: [
             "Chỉ tập trung vào công nhân lớn tuổi trong các xưởng thủ công truyền thống",
@@ -2284,6 +2358,7 @@
         {
           id: 41,
           chapter: 3,
+          difficulty: 3,
           question: "Trong chủ nghĩa Mác - Lênin, 'Chủ nghĩa xã hội' được tiếp cận theo BỐN quan niệm nào?",
           options: [
             "Phong trào thực tiễn; trào lưu tư tưởng lý luận; một khoa học; một chế độ xã hội tốt đẹp (giai đoạn đầu hình thái KT-XH CSCN)",
@@ -2297,6 +2372,7 @@
         {
           id: 42,
           chapter: 3,
+          difficulty: 2,
           question: "C. Mác nhận định xã hội ở giai đoạn đầu của hình thái KT-XH cộng sản chủ nghĩa (CNXH) có đặc điểm gì?",
           options: [
             "Tự nhiên xuất hiện hoàn hảo tuyệt đối không còn bất kỳ dấu vết nào của xã hội cũ",
@@ -2310,6 +2386,7 @@
         {
           id: 43,
           chapter: 3,
+          difficulty: 4,
           question: "Cụm từ 'những cơn đau đẻ kéo dài' thường dùng để chỉ đặc trưng của trường hợp quá độ lên CNXH nào?",
           options: [
             "Quá độ ở những nước đã trải qua CNTB phát triển rất cao",
@@ -2323,6 +2400,7 @@
         {
           id: 44,
           chapter: 3,
+          difficulty: 3,
           question: "Ba điều kiện cơ bản dẫn đến sự ra đời của chủ nghĩa xã hội là gì?",
           options: [
             "Sự sụp đổ của nông nghiệp, sự rút lui của công nhân và hòa ước quốc tế",
@@ -2336,6 +2414,7 @@
         {
           id: 45,
           chapter: 3,
+          difficulty: 1,
           question: "Sự trưởng thành vượt bậc về chất của giai cấp công nhân làm điều kiện ra đời chủ nghĩa xã hội được đánh dấu bằng sự kiện nào?",
           options: [
             "Sự ra đời của Đảng Cộng sản",
@@ -2349,6 +2428,7 @@
         {
           id: 46,
           chapter: 3,
+          difficulty: 1,
           question: "Đặc trưng cơ bản về mục tiêu giải phóng và chủ thể làm chủ của chủ nghĩa xã hội là gì?",
           options: [
             "Chỉ giải phóng giai cấp tư sản khỏi sự cạnh tranh của nhà nước",
@@ -2362,6 +2442,7 @@
         {
           id: 47,
           chapter: 3,
+          difficulty: 2,
           question: "Nền kinh tế và nhà nước trong đặc trưng cơ bản của chủ nghĩa xã hội được xây dựng trên nền tảng nào?",
           options: [
             "LLSX lạc hậu, tư hữu tuyệt đối và nhà nước quân chủ chuyên chế",
@@ -2375,6 +2456,7 @@
         {
           id: 48,
           chapter: 3,
+          difficulty: 2,
           question: "Đặc trưng về văn hóa và quan hệ quốc tế của chủ nghĩa xã hội thể hiện như thế nào?",
           options: [
             "Văn hóa phát triển cao kế thừa giá trị dân tộc và nhân loại; bảo đảm bình đẳng, đoàn kết, hữu nghị, hợp tác quốc tế",
@@ -2388,6 +2470,7 @@
         {
           id: 49,
           chapter: 3,
+          difficulty: 1,
           question: "Trình tự phát triển lịch sử - tự nhiên của 5 hình thái kinh tế - xã hội theo chủ nghĩa Mác - Lênin là gì?",
           options: [
             "Chiếm hữu nô lệ → Cộng sản nguyên thủy → Phong kiến → CSCN → TBCN",
@@ -2401,6 +2484,7 @@
         {
           id: 50,
           chapter: 3,
+          difficulty: 2,
           question: "Hình thái kinh tế - xã hội cộng sản chủ nghĩa khác về CHẤT so với các hình thái có giai cấp trước đó ở điểm nào?",
           options: [
             "Thay thế tầng lớp bóc lột cũ bằng tầng lớp quý tộc mới",
@@ -2414,6 +2498,7 @@
         {
           id: 51,
           chapter: 3,
+          difficulty: 2,
           question: "Đặc điểm nổi bật trên lĩnh vực KINH TẾ trong thời kỳ quá độ lên CNXH là gì?",
           options: [
             "Chỉ tồn tại duy nhất thành phần kinh tế nhà nước ngay từ ngày đầu",
@@ -2427,6 +2512,7 @@
         {
           id: 52,
           chapter: 3,
+          difficulty: 2,
           question: "Trên lĩnh vực CHÍNH TRỊ, đặc điểm cơ bản của thời kỳ quá độ lên CNXH là gì?",
           options: [
             "Xóa bỏ ngay hoàn toàn nhà nước và pháp luật",
@@ -2440,6 +2526,7 @@
         {
           id: 53,
           chapter: 3,
+          difficulty: 2,
           question: "Trên lĩnh vực TƯ TƯỞNG - VĂN HÓA, thời kỳ quá độ lên CNXH có đặc điểm nào sau đây?",
           options: [
             "Tất cả mọi tư tưởng xã hội đều tự động thống nhất ngay sau khi giành chính quyền",
@@ -2453,6 +2540,7 @@
         {
           id: 54,
           chapter: 3,
+          difficulty: 2,
           question: "Đặc điểm cơ cấu XÃ HỘI trong thời kỳ quá độ lên CNXH biểu hiện như thế nào?",
           options: [
             "Tồn tại nhiều giai cấp, tầng lớp vừa hợp tác vừa đấu tranh với nhau",
@@ -2466,6 +2554,7 @@
         {
           id: 55,
           chapter: 3,
+          difficulty: 1,
           question: "Xuất phát điểm lịch sử khi Việt Nam tiến lên chủ nghĩa xã hội bỏ qua chế độ tư bản chủ nghĩa là gì?",
           options: [
             "Một quốc gia tư bản công nghiệp phát triển hàng đầu châu Á",
@@ -2479,6 +2568,7 @@
         {
           id: 56,
           chapter: 3,
+          difficulty: 3,
           question: "Dù chế độ XHCN ở Liên Xô và Đông Âu sụp đổ, vì sao con đường quá độ lên CNXH ở Việt Nam vẫn là lựa chọn duy nhất đúng và khoa học?",
           options: [
             "Vì Việt Nam đóng cửa từ chối chịu tác động của cách mạng khoa học - công nghệ",
@@ -2492,6 +2582,7 @@
         {
           id: 57,
           chapter: 3,
+          difficulty: 5,
           question: "Số lượng đặc trưng và phương hướng xây dựng CNXH được xác định trong Cương lĩnh năm 1991 là bao nhiêu?",
           options: [
             "4 đặc trưng và 5 phương hướng",
@@ -2505,6 +2596,7 @@
         {
           id: 58,
           chapter: 3,
+          difficulty: 4,
           question: "Cương lĩnh bổ sung, phát triển năm 2011 (Đại hội XI của Đảng) xác định mô hình CNXH ở Việt Nam gồm bao nhiêu đặc trưng và phương hướng?",
           options: [
             "8 đặc trưng và 8 phương hướng",
@@ -2518,6 +2610,7 @@
         {
           id: 59,
           chapter: 3,
+          difficulty: 2,
           question: "Nội dung nào sau đây nằm TRONG 8 đặc trưng của xã hội XHCN mà nhân dân ta xây dựng theo Cương lĩnh năm 2011?",
           options: [
             "Kinh tế khép kín dựa hoàn toàn vào bao cấp và đóng cửa thương mại",
@@ -2531,6 +2624,7 @@
         {
           id: 60,
           chapter: 3,
+          difficulty: 3,
           question: "Đâu là cặp nội dung đúng thuộc 8 phương hướng cơ bản xây dựng CNXH ở Việt Nam theo Cương lĩnh 2011?",
           options: [
             "Hạn chế kinh tế thị trường và thu hẹp đối ngoại đa phương",
@@ -2546,6 +2640,7 @@
         {
           id: 61,
           chapter: 4,
+          difficulty: 1,
           question: "Thuật ngữ 'dân chủ' bắt nguồn từ từ 'demokratia' trong tiếng Hy Lạp cổ đại mang ý nghĩa gốc là gì?",
           options: [
             "Quyền lực thuộc về hoàng đế",
@@ -2559,6 +2654,7 @@
         {
           id: 62,
           chapter: 4,
+          difficulty: 3,
           question: "Trong lịch sử xã hội có giai cấp, trình tự các nền dân chủ đã tồn tại là gì (và thời kỳ nào KHÔNG có nền dân chủ)?",
           options: [
             "Dân chủ chủ nô → (phong kiến không có nền dân chủ, chỉ quân chủ chuyên chế) → Dân chủ tư sản → Dân chủ XHCN",
@@ -2572,6 +2668,7 @@
         {
           id: 63,
           chapter: 4,
+          difficulty: 2,
           question: "Bản chất CHÍNH TRỊ của nền dân chủ xã hội chủ nghĩa được thể hiện như thế nào?",
           options: [
             "Quyền lực chính trị tập trung vào các tập đoàn tài chính đa quốc gia",
@@ -2585,6 +2682,7 @@
         {
           id: 64,
           chapter: 4,
+          difficulty: 2,
           question: "Bản chất KINH TẾ của nền dân chủ xã hội chủ nghĩa dựa trên cơ sở nào?",
           options: [
             "Chế độ chiếm hữu tư nhân tuyệt đối về mọi tư liệu sản xuất",
@@ -2598,6 +2696,7 @@
         {
           id: 65,
           chapter: 4,
+          difficulty: 1,
           question: "Trong bản chất TƯ TƯỞNG - VĂN HÓA - XÃ HỘI của nền dân chủ XHCN, hệ tư tưởng nào giữ vai trò chủ đạo?",
           options: [
             "Chủ nghĩa thực dụng cá nhân",
@@ -2611,6 +2710,7 @@
         {
           id: 66,
           chapter: 4,
+          difficulty: 2,
           question: "Bản chất CHÍNH TRỊ của Nhà nước xã hội chủ nghĩa có điểm nổi bật nào?",
           options: [
             "Mang bản chất giai cấp công nhân thống nhất chặt chẽ với tính nhân dân và tính dân tộc",
@@ -2624,6 +2724,7 @@
         {
           id: 67,
           chapter: 4,
+          difficulty: 1,
           question: "Bản chất KINH TẾ của Nhà nước xã hội chủ nghĩa được quy định bởi yếu tố nào?",
           options: [
             "Nền kinh tế tự cấp tự túc khép kín",
@@ -2637,6 +2738,7 @@
         {
           id: 68,
           chapter: 4,
+          difficulty: 1,
           question: "Nền tảng văn hóa - xã hội của Nhà nước xã hội chủ nghĩa được xây dựng dựa trên cơ sở lý luận nào?",
           options: [
             "Học thuyết trọng thương thế kỷ XVI",
@@ -2650,6 +2752,7 @@
         {
           id: 69,
           chapter: 4,
+          difficulty: 2,
           question: "Xét theo phạm vi tác động của quyền lực nhà nước, Nhà nước XHCN thực hiện hai chức năng nào?",
           options: [
             "Chức năng đối nội và chức năng đối ngoại",
@@ -2663,6 +2766,7 @@
         {
           id: 70,
           chapter: 4,
+          difficulty: 3,
           question: "Căn cứ vào tính chất quyền lực nhà nước, hai chức năng của Nhà nước XHCN gồm những gì?",
           options: [
             "Chức năng thương mại và chức năng lưu trữ",
@@ -2676,6 +2780,7 @@
         {
           id: 71,
           chapter: 4,
+          difficulty: 3,
           question: "Căn cứ vào lĩnh vực tác động của quyền lực nhà nước, chức năng của Nhà nước XHCN được chia thành những nhóm nào?",
           options: [
             "Chỉ duy nhất chức năng quân sự",
@@ -2689,6 +2794,7 @@
         {
           id: 72,
           chapter: 4,
+          difficulty: 2,
           question: "Mối quan hệ biện chứng giữa Dân chủ XHCN và Nhà nước XHCN được diễn đạt chính xác nhất như thế nào?",
           options: [
             "Hai phạm trù tách biệt, loại trừ nhau trong thực tiễn",
@@ -2702,6 +2808,7 @@
         {
           id: 73,
           chapter: 4,
+          difficulty: 2,
           question: "Ở Việt Nam hiện nay, vị trí của dân chủ xã hội chủ nghĩa trong sự phát triển đất nước được xác định như thế nào?",
           options: [
             "Vừa là mục tiêu, vừa là động lực của công cuộc xây dựng CNXH",
@@ -2715,6 +2822,7 @@
         {
           id: 74,
           chapter: 4,
+          difficulty: 1,
           question: "Quyền làm chủ của nhân dân trong nền dân chủ XHCN ở Việt Nam được thực hiện thông qua hai hình thức nào?",
           options: [
             "Dân chủ tự phát và dân chủ tuyệt đối không có pháp luật",
@@ -2728,6 +2836,7 @@
         {
           id: 75,
           chapter: 4,
+          difficulty: 3,
           question: "Phương châm thực hành dân chủ ở Việt Nam hiện nay được bổ sung đầy đủ gồm 6 vế nào?",
           options: [
             "Dân nghe, dân làm, dân đóng góp, dân báo cáo, dân chờ đợi, dân thụ hưởng",
@@ -2741,6 +2850,7 @@
         {
           id: 76,
           chapter: 4,
+          difficulty: 1,
           question: "Bản chất cốt lõi của Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam là gì?",
           options: [
             "Nhà nước của dân, do dân, vì dân",
@@ -2754,6 +2864,7 @@
         {
           id: 77,
           chapter: 4,
+          difficulty: 4,
           question: "Quyền lực nhà nước trong Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam được tổ chức theo nguyên tắc nào?",
           options: [
             "Tam quyền phân lập tuyệt đối, ba nhánh tách rời và đối đầu nhau",
@@ -2767,6 +2878,7 @@
         {
           id: 78,
           chapter: 4,
+          difficulty: 2,
           question: "Vai trò của Hiến pháp, pháp luật và quyền con người trong Nhà nước pháp quyền XHCN Việt Nam được quy định như thế nào?",
           options: [
             "Nhà nước hoạt động tùy tiện ngoài khuôn khổ Hiến pháp khi cần",
@@ -2780,6 +2892,7 @@
         {
           id: 79,
           chapter: 4,
+          difficulty: 1,
           question: "Chủ thể lãnh đạo Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam là tổ chức nào?",
           options: [
             "Liên hiệp các doanh nghiệp tư nhân lớn nhất",
@@ -2793,6 +2906,7 @@
         {
           id: 80,
           chapter: 4,
+          difficulty: 2,
           question: "Nguyên tắc cơ bản trong tổ chức và hoạt động của Nhà nước pháp quyền XHCN Việt Nam là gì?",
           options: [
             "Nguyên tắc tập trung dân chủ",
@@ -2808,6 +2922,7 @@
         {
           id: 81,
           chapter: 5,
+          difficulty: 1,
           question: "Cơ cấu xã hội - giai cấp được hiểu chính xác là gì?",
           options: [
             "Danh sách phân bố dân số theo độ tuổi và giới tính",
@@ -2821,6 +2936,7 @@
         {
           id: 82,
           chapter: 5,
+          difficulty: 2,
           question: "Trong hệ thống cơ cấu xã hội (dân cư, nghề nghiệp, dân tộc, tôn giáo, giai cấp...), cơ cấu xã hội - giai cấp giữ vị trí như thế nào?",
           options: [
             "Vị trí thứ yếu, không ảnh hưởng đến các cơ cấu khác",
@@ -2834,6 +2950,7 @@
         {
           id: 83,
           chapter: 5,
+          difficulty: 2,
           question: "Tính quy luật biến đổi thứ nhất của cơ cấu xã hội - giai cấp trong thời kỳ quá độ lên CNXH là gì?",
           options: [
             "Biến đổi gắn liền và bị quy định bởi cơ cấu kinh tế của thời kỳ quá độ",
@@ -2847,6 +2964,7 @@
         {
           id: 84,
           chapter: 5,
+          difficulty: 2,
           question: "Tính quy luật biến đổi thứ hai của cơ cấu xã hội - giai cấp trong thời kỳ quá độ lên CNXH biểu hiện ra sao?",
           options: [
             "Ngày càng đơn giản, chỉ còn một nghề nghiệp duy nhất",
@@ -2860,6 +2978,7 @@
         {
           id: 85,
           chapter: 5,
+          difficulty: 2,
           question: "Mối quan hệ giữa các giai cấp, tầng lớp theo tính quy luật biến đổi thứ ba diễn ra theo xu hướng nào?",
           options: [
             "Chỉ có đấu tranh loại trừ lẫn nhau đến cùng",
@@ -2873,6 +2992,7 @@
         {
           id: 86,
           chapter: 5,
+          difficulty: 2,
           question: "Xét về góc độ CHÍNH TRỊ, vì sao liên minh giai cấp, tầng lớp là tất yếu khách quan trong cách mạng XHCN?",
           options: [
             "Do yêu cầu tập hợp lực lượng để thực hiện đấu tranh giai cấp, giành, giữ chính quyền và xây dựng CNXH",
@@ -2886,6 +3006,7 @@
         {
           id: 87,
           chapter: 5,
+          difficulty: 2,
           question: "Xét về góc độ KINH TẾ, tính tất yếu khách quan của liên minh giai cấp, tầng lớp bắt nguồn từ đâu?",
           options: [
             "Sự tách biệt hoàn toàn giữa công nghiệp và nông nghiệp",
@@ -2899,6 +3020,7 @@
         {
           id: 88,
           chapter: 5,
+          difficulty: 2,
           question: "Trong ba nội dung của liên minh giai cấp, tầng lớp (kinh tế, chính trị, văn hóa - xã hội), nội dung nào là CƠ BẢN, QUYẾT ĐỊNH NHẤT?",
           options: [
             "Nội dung văn hóa - xã hội",
@@ -2912,6 +3034,7 @@
         {
           id: 89,
           chapter: 5,
+          difficulty: 3,
           question: "Nội dung CHÍNH TRỊ của liên minh giai cấp, tầng lớp trong thời kỳ quá độ nhằm mục đích cốt lõi nào?",
           options: [
             "Chia rẽ khối đại đoàn kết toàn dân tộc thành các phe phái đối lập",
@@ -2925,6 +3048,7 @@
         {
           id: 90,
           chapter: 5,
+          difficulty: 2,
           question: "Nội dung VĂN HÓA - XÃ HỘI của liên minh giai cấp, tầng lớp hướng tới điều gì?",
           options: [
             "Nâng cao dân trí, chất lượng nguồn nhân lực, xây dựng văn hóa tiên tiến và bảo đảm an sinh, công bằng xã hội",
@@ -2938,6 +3062,7 @@
         {
           id: 91,
           chapter: 5,
+          difficulty: 1,
           question: "Trong cơ cấu xã hội - giai cấp ở Việt Nam hiện nay, giai cấp công nhân giữ vai trò nào?",
           options: [
             "Giai cấp phụ thuộc không tham gia lãnh đạo",
@@ -2951,6 +3076,7 @@
         {
           id: 92,
           chapter: 5,
+          difficulty: 2,
           question: "Vị trí của giai cấp nông dân trong cơ cấu xã hội - giai cấp ở Việt Nam hiện nay được xác định là gì?",
           options: [
             "Lực lượng không còn ý nghĩa trong phát triển đất nước",
@@ -2964,6 +3090,7 @@
         {
           id: 93,
           chapter: 5,
+          difficulty: 1,
           question: "Vai trò nổi bật của đội ngũ trí thức Việt Nam trong thời kỳ đẩy mạnh CNH, HĐH và kinh tế tri thức là gì?",
           options: [
             "Chỉ đảm nhiệm các công việc hành chính giản đơn",
@@ -2977,6 +3104,7 @@
         {
           id: 94,
           chapter: 5,
+          difficulty: 2,
           question: "Đặc điểm nổi bật của đội ngũ doanh nhân trong cơ cấu xã hội - giai cấp Việt Nam hiện nay là gì?",
           options: [
             "Hoàn toàn không được pháp luật thừa nhận hoạt động",
@@ -2990,6 +3118,7 @@
         {
           id: 95,
           chapter: 5,
+          difficulty: 1,
           question: "Tập hợp bốn giai cấp, tầng lớp cơ bản trong cơ cấu xã hội - giai cấp ở Việt Nam hiện nay gồm những lực lượng nào?",
           options: [
             "Công nhân, nông dân, trí thức, doanh nhân",
@@ -3003,6 +3132,7 @@
         {
           id: 96,
           chapter: 5,
+          difficulty: 3,
           question: "Phương hướng đầu tiên để tăng cường khối liên minh giai cấp, tầng lớp ở Việt Nam hiện nay là gì?",
           options: [
             "Tăng tốc CNH, HĐH bằng mọi giá không quan tâm đến công bằng xã hội",
@@ -3016,6 +3146,7 @@
         {
           id: 97,
           chapter: 5,
+          difficulty: 3,
           question: "Hệ thống chính sách xã hội tổng thể cần thực hiện nhằm mục đích gì đối với cơ cấu xã hội - giai cấp?",
           options: [
             "Chỉ phục vụ một tầng lớp ưu tú có thu nhập cao nhất",
@@ -3029,6 +3160,7 @@
         {
           id: 98,
           chapter: 5,
+          difficulty: 2,
           question: "Để phát huy sức mạnh tổng hợp của liên minh giai cấp, tầng lớp trong xã hội Việt Nam cần tạo lập điều gì?",
           options: [
             "Sự cạnh tranh gay gắt triệt tiêu lẫn nhau giữa công nhân và nông dân",
@@ -3042,6 +3174,7 @@
         {
           id: 99,
           chapter: 5,
+          difficulty: 3,
           question: "Việc hoàn thiện thể chế kinh tế thị trường định hướng XHCN góp phần gì cho liên minh giai cấp, tầng lớp?",
           options: [
             "Tạo điều kiện cho các chủ thể liên kết sản xuất, kinh doanh bình đẳng và hài hòa lợi ích giữa các giai cấp, tầng lớp",
@@ -3055,6 +3188,7 @@
         {
           id: 100,
           chapter: 5,
+          difficulty: 1,
           question: "Đổi mới hoạt động của những tổ chức nào giữ vai trò quan trọng nhằm tăng cường khối liên minh và đại đoàn kết toàn dân tộc?",
           options: [
             "Các tổ chức phi chính phủ nước ngoài",
@@ -3070,6 +3204,7 @@
         {
           id: 101,
           chapter: 6,
+          difficulty: 2,
           question: "Ở phương Tây, dân tộc xuất hiện vào thời điểm lịch sử nào?",
           options: [
             "Khi chế độ công xã nguyên thủy mới hình thành",
@@ -3083,6 +3218,7 @@
         {
           id: 102,
           chapter: 6,
+          difficulty: 3,
           question: "Theo nghĩa rộng (dân tộc / quốc gia dân tộc — 'nation'), đâu là TẬP HỢP 5 đặc trưng cơ bản?",
           options: [
             "Chung huyết thống, chung tôn giáo, chung nghề nghiệp, chung thu nhập, chung trang phục",
@@ -3096,6 +3232,7 @@
         {
           id: 103,
           chapter: 6,
+          difficulty: 3,
           question: "Theo nghĩa hẹp (dân tộc - tộc người — 'ethnies'), tộc người được nhận diện qua 3 tiêu chí cơ bản nào?",
           options: [
             "Cộng đồng về ngôn ngữ; cộng đồng về văn hóa; và ý thức tự giác tộc người",
@@ -3109,6 +3246,7 @@
         {
           id: 104,
           chapter: 6,
+          difficulty: 4,
           question: "Trong ba tiêu chí nhận diện dân tộc - tộc người (ethnies), tiêu chí nào được xem là QUAN TRỌNG NHẤT?",
           options: [
             "Địa bàn cư trú cố định",
@@ -3122,6 +3260,7 @@
         {
           id: 105,
           chapter: 6,
+          difficulty: 2,
           question: "Nghiên cứu vấn đề dân tộc, V. I. Lênin phát hiện hai xu hướng khách quan nào của sự phát triển quan hệ dân tộc?",
           options: [
             "Xu hướng đồng hóa cưỡng bức và xu hướng chia cắt vĩnh viễn",
@@ -3135,6 +3274,7 @@
         {
           id: 106,
           chapter: 6,
+          difficulty: 2,
           question: "Ba nội dung cơ bản trong Cương lĩnh dân tộc của chủ nghĩa Mác - Lênin gồm những gì?",
           options: [
             "Đồng hóa văn hóa; sát nhập lãnh thổ; liên minh quân sự",
@@ -3148,6 +3288,7 @@
         {
           id: 107,
           chapter: 6,
+          difficulty: 4,
           question: "Trong Cương lĩnh dân tộc Mác - Lênin, nội dung nào vừa là tư tưởng chủ đạo, vừa phản ánh sự thống nhất giữa giải phóng dân tộc và giải phóng giai cấp?",
           options: [
             "Liên hiệp công nhân tất cả các dân tộc lại",
@@ -3161,6 +3302,7 @@
         {
           id: 108,
           chapter: 6,
+          difficulty: 1,
           question: "Đặc điểm nổi bật về phân bố cư trú và quy mô dân số của các dân tộc Việt Nam là gì?",
           options: [
             "Các dân tộc có số dân hoàn toàn bằng nhau và sống tách biệt theo biên giới kín",
@@ -3174,6 +3316,7 @@
         {
           id: 109,
           chapter: 6,
+          difficulty: 2,
           question: "Các dân tộc thiểu số ở Việt Nam có đặc điểm phân bố địa bàn và trình độ phát triển như thế nào?",
           options: [
             "Cư trú ở các địa bàn có vị trí chiến lược quan trọng và có trình độ phát triển không đồng đều",
@@ -3187,6 +3330,7 @@
         {
           id: 110,
           chapter: 6,
+          difficulty: 2,
           question: "Chính sách dân tộc toàn diện của Đảng và Nhà nước Việt Nam được thể hiện trên 5 mặt nào?",
           options: [
             "Thương mại, thuế khóa, du lịch, giải trí và thể thao",
@@ -3200,6 +3344,7 @@
         {
           id: 111,
           chapter: 6,
+          difficulty: 3,
           question: "Theo quan điểm của chủ nghĩa Mác - Lênin, bản chất của tôn giáo được xác định như thế nào?",
           options: [
             "Là lực lượng siêu nhiên tự tạo ra loài người và thế giới vật chất",
@@ -3213,6 +3358,7 @@
         {
           id: 112,
           chapter: 6,
+          difficulty: 2,
           question: "Ba nguồn gốc cơ bản dẫn đến sự ra đời và tồn tại của tôn giáo gồm những gì?",
           options: [
             "Nguồn gốc tự nhiên, kinh tế - xã hội; nguồn gốc nhận thức; nguồn gốc tâm lý",
@@ -3226,6 +3372,7 @@
         {
           id: 113,
           chapter: 6,
+          difficulty: 4,
           question: "Nguồn gốc tâm lý của tôn giáo bao gồm những yếu tố nào sau đây?",
           options: [
             "Chỉ duy nhất sự căm ghét giữa các cá nhân",
@@ -3239,6 +3386,7 @@
         {
           id: 114,
           chapter: 6,
+          difficulty: 4,
           question: "Trong ba tính chất của tôn giáo (tính lịch sử, tính quần chúng, tính chính trị), 'tính chính trị' chỉ xuất hiện khi nào?",
           options: [
             "Ngay từ khi loài người mới xuất hiện ở thời nguyên thủy",
@@ -3252,6 +3400,7 @@
         {
           id: 115,
           chapter: 6,
+          difficulty: 2,
           question: "Nguyên tắc đúng đắn trong việc giải quyết vấn đề tôn giáo ở thời kỳ quá độ lên CNXH là gì?",
           options: [
             "Cấm đoán tuyệt đối mọi tín ngưỡng bằng mệnh lệnh hành chính",
@@ -3265,6 +3414,7 @@
         {
           id: 116,
           chapter: 6,
+          difficulty: 5,
           question: "Khi xử lý các vấn đề liên quan đến tôn giáo trong TKQĐ lên CNXH, cần phân biệt rạch ròi hai cặp mối quan hệ nào?",
           options: [
             "Phân biệt mặt chính trị với mặt tư tưởng; phân biệt tín ngưỡng tôn giáo chân chính với hành vi lợi dụng tín ngưỡng tôn giáo",
@@ -3278,6 +3428,7 @@
         {
           id: 117,
           chapter: 6,
+          difficulty: 2,
           question: "Đặc điểm nổi bật nào sau đây nằm trong 6 đặc điểm tôn giáo ở Việt Nam?",
           options: [
             "Các tôn giáo thường xuyên gây chiến tranh tôn giáo kéo dài nhiều thế kỷ",
@@ -3291,6 +3442,7 @@
         {
           id: 118,
           chapter: 6,
+          difficulty: 3,
           question: "Trong chính sách tôn giáo của Đảng và Nhà nước Việt Nam, nội dung nào được xác định là CỐT LÕI?",
           options: [
             "Biện pháp cưỡng chế hành chính",
@@ -3304,6 +3456,7 @@
         {
           id: 119,
           chapter: 6,
+          difficulty: 3,
           question: "Đâu là đặc điểm cần đặc biệt lưu ý trong quan hệ dân tộc và tôn giáo ở Việt Nam hiện nay?",
           options: [
             "Quan hệ dân tộc - tôn giáo hoàn toàn tách biệt, không chịu ảnh hưởng tín ngưỡng truyền thống",
@@ -3317,6 +3470,7 @@
         {
           id: 120,
           chapter: 6,
+          difficulty: 3,
           question: "Định hướng cơ bản để giải quyết đúng đắn mối quan hệ giữa dân tộc và tôn giáo ở Việt Nam là gì?",
           options: [
             "Tách riêng vấn đề tôn giáo khỏi cộng đồng quốc gia - dân tộc",
@@ -3332,6 +3486,7 @@
         {
           id: 121,
           chapter: 7,
+          difficulty: 1,
           question: "Theo khái niệm gia đình trong CNXHKH, yếu tố nào được coi là cơ sở pháp lý và nền tảng để hình thành gia đình?",
           options: [
             "Quan hệ đồng hương nơi cư trú",
@@ -3345,6 +3500,7 @@
         {
           id: 122,
           chapter: 7,
+          difficulty: 1,
           question: "Ba vị trí cơ bản của gia đình trong xã hội là gì?",
           options: [
             "Đơn vị sản xuất lớn; cơ quan hành chính; tòa án cơ sở",
@@ -3358,6 +3514,7 @@
         {
           id: 123,
           chapter: 7,
+          difficulty: 2,
           question: "Bốn chức năng cơ bản của gia đình bao gồm những chức năng nào?",
           options: [
             "Lập pháp; hành pháp; tư pháp; kiểm toán",
@@ -3371,6 +3528,7 @@
         {
           id: 124,
           chapter: 7,
+          difficulty: 1,
           question: "Chức năng đặc thù nào của gia đình mà không một đơn vị cộng đồng nào khác có thể thay thế được nhằm duy trì nòi giống và cung cấp sức lao động cho xã hội?",
           options: [
             "Chức năng tái sản xuất ra con người",
@@ -3384,6 +3542,7 @@
         {
           id: 125,
           chapter: 7,
+          difficulty: 2,
           question: "Chức năng kinh tế và tổ chức tiêu dùng của gia đình có vai trò như thế nào đối với nền kinh tế xã hội?",
           options: [
             "Gia đình chỉ là nơi tiêu xài, không tham gia bất kỳ hoạt động sản xuất nào",
@@ -3397,6 +3556,7 @@
         {
           id: 126,
           chapter: 7,
+          difficulty: 2,
           question: "Nội dung của chức năng nuôi dưỡng, giáo dục và chức năng thỏa mãn nhu cầu tâm sinh lý, duy trì tình cảm nhấn mạnh điều gì?",
           options: [
             "Giao phó hoàn toàn việc dạy dỗ con cái cho nhà trường và xã hội",
@@ -3410,6 +3570,7 @@
         {
           id: 127,
           chapter: 7,
+          difficulty: 2,
           question: "Cơ sở KINH TẾ - XÃ HỘI để xây dựng gia đình trong thời kỳ quá độ lên CNXH là gì?",
           options: [
             "Sự phát triển của lực lượng sản xuất và quan hệ sản xuất XHCN, thay thế dần chế độ tư hữu bằng sở hữu XHCN",
@@ -3423,6 +3584,7 @@
         {
           id: 128,
           chapter: 7,
+          difficulty: 2,
           question: "Cơ sở CHÍNH TRỊ - XÃ HỘI của việc xây dựng gia đình mới trong thời kỳ quá độ lên CNXH là gì?",
           options: [
             "Thiết lập chế độ gia trưởng phong kiến trong từng thôn xóm",
@@ -3436,6 +3598,7 @@
         {
           id: 129,
           chapter: 7,
+          difficulty: 2,
           question: "Vai trò của cơ sở VĂN HÓA trong xây dựng gia đình thời kỳ quá độ lên CNXH là gì?",
           options: [
             "Giữ nguyên mọi hủ tục lạc hậu như tảo hôn, trọng nam khinh nữ",
@@ -3449,6 +3612,7 @@
         {
           id: 130,
           chapter: 7,
+          difficulty: 1,
           question: "Chế độ hôn nhân tiến bộ trong thời kỳ quá độ lên CNXH được xây dựng trên ba nguyên tắc cơ bản nào?",
           options: [
             "Hôn nhân ép buộc; đa thê theo tài sản; không cần đăng ký pháp lý",
@@ -3462,6 +3626,7 @@
         {
           id: 131,
           chapter: 7,
+          difficulty: 1,
           question: "Xu hướng biến đổi rõ nét nhất về QUY MÔ và KẾT CẤU của gia đình Việt Nam trong thời kỳ quá độ là gì?",
           options: [
             "Chuyển từ gia đình hạt nhân sang đại gia đình 5-6 thế hệ chung sống",
@@ -3475,6 +3640,7 @@
         {
           id: 132,
           chapter: 7,
+          difficulty: 3,
           question: "Hai mặt (tích cực và hạn chế) của việc đề cao bình đẳng nam nữ và quyền riêng tư trong gia đình hiện đại là gì?",
           options: [
             "Tích cực: nâng cao tự do, tôn trọng cá nhân; Hạn chế: có thể tạo ra sự ngăn cách không gian và lỏng lẻo giao tiếp giữa các thành viên",
@@ -3488,6 +3654,7 @@
         {
           id: 133,
           chapter: 7,
+          difficulty: 1,
           question: "Chức năng TÁI SẢN XUẤT RA CON NGƯỜI của gia đình Việt Nam hiện nay đang biến đổi theo xu hướng nào?",
           options: [
             "Sinh đẻ hoàn toàn tự phát, bắt buộc phải có càng nhiều con trai càng tốt",
@@ -3501,6 +3668,7 @@
         {
           id: 134,
           chapter: 7,
+          difficulty: 3,
           question: "Chức năng kinh tế và tiêu dùng của gia đình Việt Nam đã chuyển biến theo lộ trình ba giai đoạn nào?",
           options: [
             "Kinh tế thị trường toàn cầu → Kinh tế hàng hóa → Tự cấp tự túc",
@@ -3514,6 +3682,7 @@
         {
           id: 135,
           chapter: 7,
+          difficulty: 2,
           question: "Xu hướng biến đổi chức năng GIÁO DỤC (xã hội hóa) của gia đình Việt Nam hiện nay thể hiện ở điểm nào?",
           options: [
             "Gia đình cắt bỏ hoàn toàn chi phí dành cho việc học của con",
@@ -3527,6 +3696,7 @@
         {
           id: 136,
           chapter: 7,
+          difficulty: 1,
           question: "Trong gia đình Việt Nam hiện đại, yếu tố nào ngày càng giữ vai trò quyết định đối với độ bền vững của gia đình?",
           options: [
             "Sự sắp đặt bắt buộc của họ hàng hai bên",
@@ -3540,6 +3710,7 @@
         {
           id: 137,
           chapter: 7,
+          difficulty: 2,
           question: "Thách thức nổi bật nào đang gia tăng trong sự biến đổi quan hệ gia đình ở Việt Nam hiện nay?",
           options: [
             "Quan hệ giữa vợ chồng hoàn toàn không còn bất kỳ mâu thuẫn nào",
@@ -3553,6 +3724,7 @@
         {
           id: 138,
           chapter: 7,
+          difficulty: 3,
           question: "Phương hướng đầu tiên để xây dựng và phát triển gia đình Việt Nam trong thời kỳ quá độ lên CNXH là gì?",
           options: [
             "Tăng cường sự lãnh đạo của Đảng và nâng cao nhận thức của toàn xã hội về vai trò của gia đình",
@@ -3566,6 +3738,7 @@
         {
           id: 139,
           chapter: 7,
+          difficulty: 2,
           question: "Trong phát triển kinh tế và văn hóa gia đình Việt Nam hiện nay, phương hướng đúng đắn là kết hợp những yếu tố nào?",
           options: [
             "Xóa bỏ hoàn toàn giá trị truyền thống và chặn đứng giao lưu tiến bộ quốc tế",
@@ -3579,6 +3752,7 @@
         {
           id: 140,
           chapter: 7,
+          difficulty: 1,
           question: "Phong trào xã hội tiêu biểu nào cần được nâng cao chất lượng nhằm góp phần xây dựng gia đình Việt Nam bền vững?",
           options: [
             "Phong trào xây dựng gia đình văn hóa",
@@ -3594,6 +3768,7 @@
         {
           id: 141,
           chapter: 1,
+          difficulty: 3,
           question: "Ba nhà tư tưởng tiêu biểu nhất của trào lưu chủ nghĩa xã hội không tưởng - phê phán đầu thế kỷ XIX là những ai?",
           options: [
             "Adam Smith, David Ricardo và William Petty",
@@ -3607,6 +3782,7 @@
         {
           id: 142,
           chapter: 1,
+          difficulty: 5,
           question: "Ai là tác giả của luận điểm phê phán sâu sắc xã hội tư bản: 'Sự nghèo khổ được sinh ra từ chính sự thừa thãi'?",
           options: [
             "Sáclơ Phuriê",
@@ -3620,6 +3796,7 @@
         {
           id: 143,
           chapter: 1,
+          difficulty: 5,
           question: "Nhà tư tưởng CNXH không tưởng nào đã nêu ra tư tưởng tiến bộ: 'Trình độ giải phóng xã hội được đo bằng trình độ giải phóng phụ nữ'?",
           options: [
             "J. Locke",
@@ -3633,6 +3810,7 @@
         {
           id: 144,
           chapter: 1,
+          difficulty: 4,
           question: "Nhà tư tưởng CNXH không tưởng nào đã tự bỏ tiền làm thực nghiệm xã hội về 'ngôi làng hợp tác' (New Harmony) ngay trong lòng nước Mỹ tư bản?",
           options: [
             "Rôbớt Ôoen",
@@ -3646,6 +3824,7 @@
         {
           id: 145,
           chapter: 1,
+          difficulty: 4,
           question: "Tác phẩm 'Tuyên ngôn của Đảng Cộng sản' được C. Mác và Ph. Ăngghen công bố vào tháng 2 năm 1848 theo sự ủy nhiệm của tổ chức nào?",
           options: [
             "Quốc tế thứ hai",
@@ -3659,6 +3838,7 @@
         {
           id: 146,
           chapter: 1,
+          difficulty: 1,
           question: "Câu khẩu hiệu kết thúc đầy hào hùng trong tác phẩm 'Tuyên ngôn của Đảng Cộng sản' (1848) là gì?",
           options: [
             "Tất cả quyền lực thuộc về quý tộc!",
@@ -3672,6 +3852,7 @@
         {
           id: 147,
           chapter: 1,
+          difficulty: 4,
           question: "V.I. Lênin đã khẳng định tác phẩm nào của C. Mác là 'tác phẩm chủ yếu và cơ bản trình bày chủ nghĩa xã hội khoa học'?",
           options: [
             "Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước",
@@ -3685,6 +3866,7 @@
         {
           id: 148,
           chapter: 1,
+          difficulty: 4,
           question: "Tác phẩm 'Chủ nghĩa xã hội từ không tưởng đến khoa học' (1880) là của ai?",
           options: [
             "C. Mác",
@@ -3698,6 +3880,7 @@
         {
           id: 149,
           chapter: 1,
+          difficulty: 4,
           question: "Luận điểm: 'Chủ nghĩa xã hội là sự phản kháng và đấu tranh chống sự bóc lột người lao động, một cuộc đấu tranh nhằm hoàn toàn xóa bỏ sự bóc lột' là của ai?",
           options: [
             "V.I. Lênin",
@@ -3711,6 +3894,7 @@
         {
           id: 150,
           chapter: 1,
+          difficulty: 1,
           question: "Trong bộ 'Tư bản' và các công trình lý luận, hai phát kiến nào vừa là cơ sở triết học vừa là cơ sở kinh tế chứng minh sự thắng lợi tất yếu của CNXH?",
           options: [
             "Chủ nghĩa duy tâm khách quan và Phép siêu hình",
@@ -3726,6 +3910,7 @@
         {
           id: 151,
           chapter: 2,
+          difficulty: 5,
           question: "Xét đến cùng, theo V.I. Lênin, nhân tố nào quyết định nhất bảo đảm thắng lợi của trật tự xã hội mới (CNXH) so với chủ nghĩa tư bản?",
           options: [
             "Năng suất lao động xã hội cao hơn hẳn so với chủ nghĩa tư bản",
@@ -3739,6 +3924,7 @@
         {
           id: 152,
           chapter: 2,
+          difficulty: 3,
           question: "Vì sao giai cấp công nhân hiện đại ở các nước tư bản phát triển dù có mức sống cao hơn (thậm chí sở hữu cổ phần nhỏ) nhưng bản chất SMLS vẫn không đổi?",
           options: [
             "Vì họ không còn tham gia sản xuất vật chất",
@@ -3752,6 +3938,7 @@
         {
           id: 153,
           chapter: 2,
+          difficulty: 2,
           question: "Những phẩm chất chính trị - xã hội đặc thù giúp giai cấp công nhân trở thành giai cấp cách mạng triệt để nhất là gì?",
           options: [
             "Lối sống ẩn dật tách rời sản xuất công nghiệp",
@@ -3765,6 +3952,7 @@
         {
           id: 154,
           chapter: 2,
+          difficulty: 2,
           question: "Ở phạm vi thế giới, quy luật chung hình thành Đảng Cộng sản là sự kết hợp của hai yếu tố nào?",
           options: [
             "Khoa học tự nhiên với các hội đoàn tôn giáo",
@@ -3778,6 +3966,7 @@
         {
           id: 155,
           chapter: 2,
+          difficulty: 3,
           question: "Điểm sáng tạo đặc thù trong quy luật ra đời của Đảng Cộng sản Việt Nam (1930) do Chủ tịch Hồ Chí Minh chỉ ra là sự kết hợp của ba yếu tố nào?",
           options: [
             "Chỉ có phong trào công nhân tự phát không cần lý luận",
@@ -3791,6 +3980,7 @@
         {
           id: 156,
           chapter: 2,
+          difficulty: 2,
           question: "Khái niệm 'công nhân áo trắng' (hoặc công nhân tri thức) trong xã hội hiện đại phản ánh xu hướng biến đổi nào của giai cấp công nhân?",
           options: [
             "Xu hướng trí tuệ hóa giai cấp công nhân gắn với khoa học - công nghệ và kinh tế tri thức",
@@ -3804,6 +3994,7 @@
         {
           id: 157,
           chapter: 2,
+          difficulty: 1,
           question: "Mối quan hệ giữa 'Đảng Cộng sản' với 'giai cấp công nhân' được xác định chính xác là gì?",
           options: [
             "Đảng Cộng sản là đội tiên phong, bộ tham mưu chiến đấu của giai cấp công nhân và đại biểu trung thành lợi ích của giai cấp công nhân, nhân dân lao động, dân tộc",
@@ -3817,6 +4008,7 @@
         {
           id: 158,
           chapter: 2,
+          difficulty: 4,
           question: "Khó khăn/hạn chế đặc thù của giai cấp công nhân Việt Nam trong buổi đầu hình thành (so với GCCN phương Tây) là gì?",
           options: [
             "Bị tách rời khỏi mọi phong trào đấu tranh dân tộc",
@@ -3830,6 +4022,7 @@
         {
           id: 159,
           chapter: 2,
+          difficulty: 4,
           question: "Vì sao giai cấp công nhân Việt Nam hiện nay cần chú trọng phát triển tổ chức Đảng và Công đoàn tại khu vực doanh nghiệp tư nhân và FDI?",
           options: [
             "Để giảm mức lương tối thiểu của công nhân",
@@ -3843,6 +4036,7 @@
         {
           id: 160,
           chapter: 2,
+          difficulty: 3,
           question: "Theo nội dung SMLS của GCCN, mục đích cuối cùng của việc xây dựng chế độ công hữu về tư liệu sản xuất là gì?",
           options: [
             "Tạo cơ sở giải phóng lực lượng sản xuất, xóa bỏ nguồn gốc bóc lột và giải phóng toàn diện con người",
@@ -3858,6 +4052,7 @@
         {
           id: 161,
           chapter: 3,
+          difficulty: 2,
           question: "Thời kỳ quá độ lên chủ nghĩa xã hội bắt đầu từ mốc sự kiện nào?",
           options: [
             "Khi giai cấp công nhân và nhân dân lao động giành được chính quyền nhà nước",
@@ -3871,6 +4066,7 @@
         {
           id: 162,
           chapter: 3,
+          difficulty: 5,
           question: "Nội hàm đúng đắn của chủ trương 'bỏ qua chế độ tư bản chủ nghĩa' trong quá độ lên CNXH ở Việt Nam (từ Đại hội IX) là gì?",
           options: [
             "Bỏ qua việc xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng TBCN, nhưng tiếp thu, kế thừa những thành tựu nhân loại đạt được dưới CNTB (nhất là KHCN, quản lý)",
@@ -3884,6 +4080,7 @@
         {
           id: 163,
           chapter: 3,
+          difficulty: 3,
           question: "Nguyên tắc phân phối chủ yếu trong 'giai đoạn thấp' (CNXH) và 'giai đoạn cao' (CNCS) của hình thái KT-XH cộng sản chủ nghĩa lần lượt là gì?",
           options: [
             "Giai đoạn thấp: làm theo năng lực, hưởng theo lao động; giai đoạn cao: làm theo năng lực, hưởng theo nhu cầu",
@@ -3897,6 +4094,7 @@
         {
           id: 164,
           chapter: 3,
+          difficulty: 3,
           question: "Quá độ 'trực tiếp' từ CNTB lên CNCS khác quá độ 'gián tiếp' ở điểm nào?",
           options: [
             "Hai hình thức này hoàn toàn giống hệt nhau về xuất phát điểm",
@@ -3910,6 +4108,7 @@
         {
           id: 165,
           chapter: 3,
+          difficulty: 5,
           question: "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH lần đầu tiên (Cương lĩnh 1991) được thông qua tại Đại hội nào của Đảng?",
           options: [
             "Đại hội IV (năm 1976)",
@@ -3923,6 +4122,7 @@
         {
           id: 166,
           chapter: 3,
+          difficulty: 3,
           question: "So với Cương lĩnh 1991, đặc trưng tổng quát được bổ sung nổi bật lên hàng đầu trong Cương lĩnh bổ sung, phát triển năm 2011 là gì?",
           options: [
             "Nhà nước không có Hiến pháp và pháp luật",
@@ -3936,6 +4136,7 @@
         {
           id: 167,
           chapter: 3,
+          difficulty: 4,
           question: "Theo mục tiêu chiến lược được Đại hội XIII của Đảng xác định, Việt Nam phấn đấu đến năm 2045 (kỷ niệm 100 năm thành lập nước) trở thành nước như thế nào?",
           options: [
             "Nước nông nghiệp thuần túy",
@@ -3949,6 +4150,7 @@
         {
           id: 168,
           chapter: 3,
+          difficulty: 4,
           question: "Thời kỳ quá độ lên CNXH mang tính tất yếu khách quan vì những lý do cơ bản nào?",
           options: [
             "Chỉ vì ý muốn chủ quan của một thế hệ lãnh đạo",
@@ -3962,6 +4164,7 @@
         {
           id: 169,
           chapter: 3,
+          difficulty: 3,
           question: "Thực chất mối quan hệ giữa 'chống' và 'xây' trong thời kỳ quá độ lên CNXH ở Việt Nam là gì?",
           options: [
             "Không cần đấu tranh chống lại tiêu cực và cản trở",
@@ -3975,6 +4178,7 @@
         {
           id: 170,
           chapter: 3,
+          difficulty: 3,
           question: "Câu nói 'Dưới chủ nghĩa tư bản, người ta có thể giải quyết ngay khủng hoảng nhưng không thể giải quyết tận gốc mâu thuẫn' gợi ra đặc trưng nào của CNXH?",
           options: [
             "CNXH duy trì sự thống trị tuyệt đối của tư bản độc quyền",
@@ -3990,6 +4194,7 @@
         {
           id: 171,
           chapter: 4,
+          difficulty: 4,
           question: "Dân chủ có thể được xem xét đầy đủ trên ba phương diện nào?",
           options: [
             "Chỉ là một nghi lễ bầu cử diễn ra năm năm một lần",
@@ -4003,6 +4208,7 @@
         {
           id: 172,
           chapter: 4,
+          difficulty: 3,
           question: "Điểm khác biệt về CHẤT giữa nền dân chủ XHCN so với dân chủ chủ nô và dân chủ tư sản là gì?",
           options: [
             "Là nền dân chủ rộng rãi cho đại đa số nhân dân lao động, đặt trên cơ sở công hữu và mang bản chất giai cấp công nhân",
@@ -4016,6 +4222,7 @@
         {
           id: 173,
           chapter: 4,
+          difficulty: 5,
           question: "Vì sao V.I. Lênin gọi Nhà nước vô sản (Nhà nước XHCN) là 'nhà nước không còn nguyên nghĩa' hay 'nửa nhà nước'?",
           options: [
             "Vì nhà nước không quản lý các lĩnh vực kinh tế",
@@ -4029,6 +4236,7 @@
         {
           id: 174,
           chapter: 4,
+          difficulty: 2,
           question: "Chế độ dân chủ nhân dân (nền móng dân chủ XHCN) ở Việt Nam được xác lập trực tiếp sau thắng lợi lịch sử nào?",
           options: [
             "Sự thành lập hội đồng thương mại đầu thế kỷ XX",
@@ -4042,6 +4250,7 @@
         {
           id: 175,
           chapter: 4,
+          difficulty: 3,
           question: "Ví dụ nào sau đây thể hiện hình thức 'dân chủ TRỰC TIẾP' ở Việt Nam?",
           options: [
             "Ủy ban nhân dân ban hành quyết định hành chính nội bộ",
@@ -4055,6 +4264,7 @@
         {
           id: 176,
           chapter: 4,
+          difficulty: 4,
           question: "Điểm khác biệt cốt lõi nhất giữa Nhà nước pháp quyền XHCN Việt Nam và Nhà nước pháp quyền tư sản là gì?",
           options: [
             "Nhà nước pháp quyền XHCN không thừa nhận quyền con người",
@@ -4068,6 +4278,7 @@
         {
           id: 177,
           chapter: 4,
+          difficulty: 3,
           question: "Vì sao nói 'xây dựng xã hội mới' là chức năng chủ yếu, quyết định sự thành bại lâu dài của Nhà nước XHCN?",
           options: [
             "Vì chức năng trấn áp hoàn toàn bị cấm ngay từ ngày đầu cách mạng",
@@ -4081,6 +4292,7 @@
         {
           id: 178,
           chapter: 4,
+          difficulty: 1,
           question: "Trong Nhà nước pháp quyền XHCN Việt Nam, việc thực hiện công tác phòng, chống tham nhũng, lãng phí, quan liêu có ý nghĩa gì?",
           options: [
             "Làm suy giảm hiệu quả quản lý hành chính",
@@ -4094,6 +4306,7 @@
         {
           id: 179,
           chapter: 4,
+          difficulty: 2,
           question: "Theo Hiến pháp năm 2013, cơ quan nào là cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất của nước CHXHCN Việt Nam?",
           options: [
             "Chính phủ",
@@ -4107,6 +4320,7 @@
         {
           id: 180,
           chapter: 4,
+          difficulty: 5,
           question: "Phạm trù 'dân chủ' sẽ ra sao trong xã hội cộng sản chủ nghĩa phát triển cao khi không còn giai cấp và nhà nước?",
           options: [
             "Dân chủ với tư cách chế độ chính trị - nhà nước sẽ dần tự tiêu vong và trở thành thói quen tự quản trong sinh hoạt xã hội",
@@ -4122,6 +4336,7 @@
         {
           id: 181,
           chapter: 5,
+          difficulty: 4,
           question: "Vì sao trong nhiều loại cơ cấu xã hội (dân tộc, tôn giáo, nghề nghiệp, dân cư...), CNXHKH tập trung nghiên cứu sâu cơ cấu xã hội - giai cấp?",
           options: [
             "Vì dân số học cấm nghiên cứu cơ cấu giai cấp",
@@ -4135,6 +4350,7 @@
         {
           id: 182,
           chapter: 5,
+          difficulty: 4,
           question: "Trong luận điểm của V.I. Lênin: 'Trước sự liên minh của các đại biểu khoa học, giai cấp vô sản và giới kỹ thuật, không một thế lực đen tối nào đứng vững được', 'đại biểu khoa học và giới kỹ thuật' chỉ lực lượng nào?",
           options: [
             "Tầng lớp địa chủ phong kiến",
@@ -4148,6 +4364,7 @@
         {
           id: 183,
           chapter: 5,
+          difficulty: 5,
           question: "V.I. Lênin ví giai cấp công nhân nếu không liên minh chặt chẽ với giai cấp nông dân trong đấu tranh giành chính quyền thì tiếng hát cách mạng chỉ giống như điều gì?",
           options: [
             "Một chiến lược kinh tế hoàn hảo",
@@ -4161,6 +4378,7 @@
         {
           id: 184,
           chapter: 5,
+          difficulty: 3,
           question: "Xét về nguyên nhân khách quan, điều gì trực tiếp quyết định tính đa dạng, phức tạp của cơ cấu xã hội - giai cấp trong thời kỳ quá độ lên CNXH?",
           options: [
             "Sự phát triển của nghệ thuật điện ảnh",
@@ -4174,6 +4392,7 @@
         {
           id: 185,
           chapter: 5,
+          difficulty: 1,
           question: "Trong khối đại đoàn kết toàn dân tộc ở Việt Nam hiện nay, tổ chức nào giữ vai trò là cơ sở chính trị của chính quyền nhân dân và đại diện, tập hợp các giai cấp, tầng lớp?",
           options: [
             "Hội đồng bảo an quốc tế",
@@ -4187,6 +4406,7 @@
         {
           id: 186,
           chapter: 5,
+          difficulty: 1,
           question: "Vai trò nổi bật của thế hệ 'thanh niên' trong cơ cấu xã hội ở Việt Nam hiện nay được xác định là gì?",
           options: [
             "Nhóm xã hội không có đóng góp cho kinh tế tri thức",
@@ -4200,6 +4420,7 @@
         {
           id: 187,
           chapter: 5,
+          difficulty: 2,
           question: "Nội dung liên minh kinh tế giữa công nhân, nông dân và trí thức ở Việt Nam hiện nay đòi hỏi sự kết nối cụ thể nào?",
           options: [
             "Chỉ cho phép doanh nghiệp nước ngoài mua bán nông sản",
@@ -4213,6 +4434,7 @@
         {
           id: 188,
           chapter: 5,
+          difficulty: 2,
           question: "Quan điểm truyền thống 'Hiền tài là nguyên khí của quốc gia' được vận dụng trong cơ cấu xã hội - giai cấp Việt Nam hiện nay để nhấn mạnh chăm lo phát triển lực lượng nào?",
           options: [
             "Tầng lớp quý tộc phong kiến",
@@ -4226,6 +4448,7 @@
         {
           id: 189,
           chapter: 5,
+          difficulty: 3,
           question: "Nguyên tắc quan trọng khi giải quyết mối quan hệ lợi ích giữa các giai cấp, tầng lớp trong liên minh là gì?",
           options: [
             "Bảo đảm kết hợp hài hòa lợi ích chính đáng giữa các giai cấp, tầng lớp, tránh thiên lệch cục bộ hoặc triệt tiêu động lực",
@@ -4239,6 +4462,7 @@
         {
           id: 190,
           chapter: 5,
+          difficulty: 1,
           question: "Vai trò của phụ nữ Việt Nam trong cơ cấu xã hội thời kỳ đẩy mạnh CNH, HĐH thể hiện ở điểm nào?",
           options: [
             "Hoàn toàn tách rời khỏi phong trào xây dựng nông thôn mới",
@@ -4254,6 +4478,7 @@
         {
           id: 191,
           chapter: 6,
+          difficulty: 4,
           question: "Xu hướng khách quan thứ nhất của sự phát triển dân tộc (muốn tách ra hình thành cộng đồng dân tộc độc lập) diễn ra mạnh mẽ nhất vào thời kỳ nào?",
           options: [
             "Thời kỳ đầu của chủ nghĩa tư bản, khi các dân tộc thức tỉnh đấu tranh chống phong kiến và áp bức dân tộc",
@@ -4267,6 +4492,7 @@
         {
           id: 192,
           chapter: 6,
+          difficulty: 2,
           question: "Khác với phương Tây, yếu tố lịch sử nào thúc đẩy dân tộc Việt Nam hình thành sớm từ trước khi có phương thức sản xuất tư bản chủ nghĩa?",
           options: [
             "Quá trình phát triển sớm các tập đoàn tài chính đa quốc gia",
@@ -4280,6 +4506,7 @@
         {
           id: 193,
           chapter: 6,
+          difficulty: 1,
           question: "Việt Nam hiện có bao nhiêu dân tộc anh em cùng chung sống trong cộng đồng quốc gia thống nhất?",
           options: [
             "54 dân tộc (dân tộc Kinh chiếm đa số và 53 dân tộc thiểu số)",
@@ -4293,6 +4520,7 @@
         {
           id: 194,
           chapter: 6,
+          difficulty: 4,
           question: "Khi vận dụng quyền 'dân tộc tự quyết' trong Cương lĩnh dân tộc của chủ nghĩa Mác - Lênin, cần cảnh giác tránh sai lầm nào?",
           options: [
             "Tuyệt đối hóa quyền tách ra thành lập quốc gia riêng để cổ súy chủ nghĩa ly khai cực đoan, gây chia rẽ dân tộc",
@@ -4306,6 +4534,7 @@
         {
           id: 195,
           chapter: 6,
+          difficulty: 3,
           question: "Nhận định nào sau đây là SAI khi nói về bản chất và sự tồn tại của tôn giáo theo Chủ nghĩa xã hội khoa học?",
           options: [
             "Tôn giáo mang tính lịch sử, tính quần chúng và có thể mang tính chính trị",
@@ -4319,6 +4548,7 @@
         {
           id: 196,
           chapter: 6,
+          difficulty: 5,
           question: "Luận điểm nổi tiếng 'Tôn giáo là thuốc phiện của nhân dân' của C. Mác cần được hiểu đúng như thế nào?",
           options: [
             "Khẳng định tôn giáo là chất gây nghiện hóa học bị cấm buôn bán",
@@ -4332,6 +4562,7 @@
         {
           id: 197,
           chapter: 6,
+          difficulty: 3,
           question: "Tính 'lịch sử' của tôn giáo trong chủ nghĩa Mác - Lênin có nghĩa là gì?",
           options: [
             "Tôn giáo có sự hình thành, tồn tại, phát triển biến đổi và sẽ dần mất đi vị trí xã hội khi các nguồn gốc sinh ra nó không còn nữa",
@@ -4345,6 +4576,7 @@
         {
           id: 198,
           chapter: 6,
+          difficulty: 1,
           question: "Sự khác biệt giữa 'tín ngưỡng/tôn giáo chân chính' và 'mê tín dị đoan' là gì?",
           options: [
             "Mọi tín ngưỡng dân gian như thờ cúng tổ tiên đều là mê tín dị đoan",
@@ -4358,6 +4590,7 @@
         {
           id: 199,
           chapter: 6,
+          difficulty: 1,
           question: "Câu nói 'Sống tốt đời, đẹp đạo' phản ánh tinh thần gì trong chính sách tôn giáo của Đảng và Nhà nước Việt Nam?",
           options: [
             "Khuyến khích tín đồ tách rời hoàn toàn khỏi đời sống xã hội",
@@ -4371,6 +4604,7 @@
         {
           id: 200,
           chapter: 6,
+          difficulty: 2,
           question: "Vấn đề dân tộc và đoàn kết dân tộc được Đảng ta xác định ở vị trí như thế nào trong sự nghiệp cách mạng?",
           options: [
             "Chỉ là biện pháp tuyên truyền ngắn hạn trong mùa lễ hội",
@@ -4386,6 +4620,7 @@
         {
           id: 201,
           chapter: 7,
+          difficulty: 4,
           question: "Tác phẩm kinh điển nào của Ph. Ăngghen (xuất bản năm 1884) đã nghiên cứu có hệ thống sự phát triển của gia đình qua các hình thái kinh tế - xã hội?",
           options: [
             "Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước",
@@ -4399,6 +4634,7 @@
         {
           id: 202,
           chapter: 7,
+          difficulty: 5,
           question: "Theo Ph. Ăngghen, chế độ gia đình 'một vợ một chồng' ban đầu ra đời trong lịch sử dựa trên nguyên nhân trực tiếp nào?",
           options: [
             "Chỉ vì tình yêu lãng mạn tự nguyện hoàn toàn bình đẳng từ thời cổ đại",
@@ -4412,6 +4648,7 @@
         {
           id: 203,
           chapter: 7,
+          difficulty: 5,
           question: "Trình tự phát triển lịch sử cơ bản của các hình thức gia đình loài người (theo Ph. Ăngghen) là gì?",
           options: [
             "Chỉ có duy nhất một hình thức gia đình bất biến từ thời nguyên thủy",
@@ -4425,6 +4662,7 @@
         {
           id: 204,
           chapter: 7,
+          difficulty: 2,
           question: "Mục tiêu cốt lõi với bốn chuẩn mực trong xây dựng gia đình Việt Nam thời kỳ quá độ lên CNXH hiện nay là gì?",
           options: [
             "Gia trưởng, đông con, khép kín, bảo thủ",
@@ -4438,6 +4676,7 @@
         {
           id: 205,
           chapter: 7,
+          difficulty: 2,
           question: "Trong chế độ hôn nhân tiến bộ, vì sao phải 'được bảo đảm về mặt pháp lý' (đăng ký kết hôn)?",
           options: [
             "Để Nhà nước và xã hội công nhận, bảo vệ quyền và nghĩa vụ hợp pháp của vợ, chồng và con cái, ngăn chặn hôn nhân tự do tùy tiện hoặc bạo lực",
@@ -4451,6 +4690,7 @@
         {
           id: 206,
           chapter: 7,
+          difficulty: 2,
           question: "Sự biến đổi mô hình 'quyền lực' (quan hệ vợ - chồng) trong gia đình Việt Nam hiện đại so với gia đình truyền thống phong kiến diễn ra theo xu hướng nào?",
           options: [
             "Cấm vợ chồng trao đổi bàn bạc công việc gia đình",
@@ -4464,6 +4704,7 @@
         {
           id: 207,
           chapter: 7,
+          difficulty: 1,
           question: "Mối quan hệ biện chứng giữa 'gia đình' và 'xã hội' được thể hiện rõ nhất qua nhận định nào?",
           options: [
             "Gia đình tốt thì xã hội mới tốt, xã hội tốt thì gia đình càng tốt — hạt nhân của xã hội chính là gia đình",
@@ -4477,6 +4718,7 @@
         {
           id: 208,
           chapter: 7,
+          difficulty: 2,
           question: "Trước tác động mặt trái của mạng xã hội và lối sống thực dụng hiện nay, gia đình Việt Nam cần chú trọng điều gì nhất đối với thế hệ trẻ?",
           options: [
             "Chỉ mua thiết bị điện tử đắt tiền mà không dành thời gian chia sẻ",
@@ -4490,6 +4732,7 @@
         {
           id: 209,
           chapter: 7,
+          difficulty: 1,
           question: "Hành vi nào sau đây đi ngược lại cơ sở văn hóa và nguyên tắc hôn nhân tiến bộ ở Việt Nam hiện nay?",
           options: [
             "Đăng ký kết hôn tự nguyện khi đủ tuổi theo luật định",
@@ -4503,6 +4746,7 @@
         {
           id: 210,
           chapter: 7,
+          difficulty: 4,
           question: "Theo Luật Hôn nhân và Gia đình Việt Nam hiện hành, nguyên tắc 'tự nguyện ly hôn' được nhìn nhận dưới góc độ CNXHKH như thế nào?",
           options: [
             "Cấm tuyệt đối việc ly hôn ngay cả khi bị bạo hành nghiêm trọng",
@@ -4547,6 +4791,7 @@
       const topbarProgressFill = document.getElementById("topbar-progress-fill");
 
       const questionChapterBadge = document.getElementById("question-chapter-badge");
+      const questionDifficultyBadge = document.getElementById("question-difficulty-badge");
       const questionStatusTag = document.getElementById("question-status-tag");
       const questionText = document.getElementById("question-text");
       const optionsList = document.getElementById("options-list");
@@ -4619,13 +4864,37 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
+      function pickStratifiedByDifficulty(pool, targetSize) {
+        if (pool.length <= targetSize) {
+          return shuffleArray(pool).sort((a, b) => a.difficulty - b.difficulty);
+        }
+
+        const buckets = DIFFICULTY_LEVELS.map((lvl) =>
+          shuffleArray(pool.filter((q) => q.difficulty === lvl))
+        );
+
+        const selected = [];
+        const baseQuota = Math.floor(targetSize / buckets.length);
+
+        buckets.forEach((bucket) => {
+          selected.push(...bucket.splice(0, baseQuota));
+        });
+
+        if (selected.length < targetSize) {
+          const leftovers = shuffleArray(buckets.flat());
+          selected.push(...leftovers.slice(0, targetSize - selected.length));
+        }
+
+        return shuffleArray(selected).sort((a, b) => a.difficulty - b.difficulty);
+      }
+
       function buildQuizQuestions(filter) {
         const pool = filter === "all"
           ? QUESTION_BANK
           : QUESTION_BANK.filter((q) => String(q.chapter) === String(filter));
 
         const targetSize = Math.min(DEFAULT_QUIZ_SIZE, pool.length);
-        const picked = shuffleArray(pool).slice(0, targetSize);
+        const picked = pickStratifiedByDifficulty(pool, targetSize);
 
         return picked.map((q) => {
           const taggedOptions = q.options.map((text, idx) => ({
@@ -4638,6 +4907,7 @@
           return {
             id: q.id,
             chapter: q.chapter,
+            difficulty: q.difficulty,
             question: q.question,
             options: shuffledOptions.map((item) => item.text),
             correct: newCorrectIndex,
@@ -4717,7 +4987,7 @@
         quizFinished = false;
         currentIndex = 0;
         quizQuestions = buildQuizQuestions(selectedFilter);
-        quizModeLabel.textContent = "Phạm vi: " + FILTER_LABELS[selectedFilter];
+        quizModeLabel.textContent = "Phạm vi: " + FILTER_LABELS[selectedFilter] + " • Dễ → Khó";
 
         renderNavigator();
         updateStatsBar();
@@ -4802,6 +5072,9 @@
 
         questionChapterBadge.textContent = CHAPTER_SHORT[q.chapter];
         questionChapterBadge.className = "chapter-badge ch" + q.chapter;
+
+        questionDifficultyBadge.textContent = DIFFICULTY_LABELS[q.difficulty];
+        questionDifficultyBadge.className = "difficulty-badge diff-" + q.difficulty;
 
         questionStatusTag.className = "q-status-tag";
         if (!isAnswered) {
@@ -5041,9 +5314,19 @@
           const top = document.createElement("div");
           top.className = "review-item-top";
 
+          const badgesWrap = document.createElement("div");
+          badgesWrap.className = "question-badges";
+
           const chBadge = document.createElement("span");
           chBadge.className = "chapter-badge ch" + q.chapter;
           chBadge.textContent = CHAPTER_SHORT[q.chapter];
+
+          const diffBadge = document.createElement("span");
+          diffBadge.className = "difficulty-badge diff-" + q.difficulty;
+          diffBadge.textContent = DIFFICULTY_LABELS[q.difficulty];
+
+          badgesWrap.appendChild(chBadge);
+          badgesWrap.appendChild(diffBadge);
 
           const stBadge = document.createElement("span");
           stBadge.className = "q-status-tag";
@@ -5057,7 +5340,7 @@
             stBadge.classList.add("answered-correct");
           }
 
-          top.appendChild(chBadge);
+          top.appendChild(badgesWrap);
           top.appendChild(stBadge);
 
           const qEl = document.createElement("div");
@@ -5116,7 +5399,7 @@
             other.classList.toggle("selected", isSel);
             other.setAttribute("aria-checked", isSel ? "true" : "false");
           });
-          heroMetaStrip.textContent = "20 câu hỏi • 25 phút • Chấm điểm tức thì";
+          heroMetaStrip.textContent = "20 câu hỏi • Từ dễ nhất → khó nhất • 25 phút • Chấm điểm tức thì";
         });
       });
 

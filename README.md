@@ -11,6 +11,6 @@
 
 ## Tính năng chính
 
-- Lấy đề ngẫu nhiên 20 câu mỗi lượt (hoặc ôn riêng theo từng chương) và xáo trộn thứ tự 4 đáp án A, B, C, D.
+- Lấy đề ngẫu nhiên 20 câu mỗi lượt (hoặc ôn riêng theo từng chương), phân tầng 5 mức độ và sắp xếp từ dễ nhất đến khó nhất, đồng thời xáo trộn thứ tự 4 đáp án A, B, C, D.
 - Cơ chế làm câu nào chấm câu đó, khóa lựa chọn, hiển thị đáp án đúng/sai và giải thích ngắn gọn ngay bên dưới.
 - Đồng hồ đếm ngược 25:00 tự động nộp bài khi hết giờ, bảng điều hướng nhanh và màn hình tổng kết cho phép xem lại các câu làm sai.
