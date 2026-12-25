@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Bài Cuối Kỳ — Triết học &amp; Kinh tế chính trị Mác - Lênin</title>
+  <title>Ôn Bài Cuối Kỳ — Triết học, Kinh tế chính trị &amp; CNXH khoa học</title>
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -28,6 +28,11 @@
       --econ-dark: #115e59;
       --econ-bg: #f0fdfa;
       --econ-border: #99f6e4;
+
+      --soc: #6d28d9;
+      --soc-dark: #5b21b6;
+      --soc-bg: #f5f3ff;
+      --soc-border: #ddd6fe;
 
       --accent-crimson: #be123c;
       --accent-crimson-bg: #fff1f2;
@@ -54,6 +59,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
         radial-gradient(circle at 12% 0%, rgba(29, 78, 216, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 52% 0%, rgba(109, 40, 217, 0.06) 0%, transparent 40%),
         radial-gradient(circle at 88% 8%, rgba(15, 118, 110, 0.08) 0%, transparent 45%),
         var(--bg-page);
       color: var(--text-primary);
@@ -110,7 +116,7 @@
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      background: linear-gradient(135deg, var(--phil), var(--econ));
+      background: linear-gradient(135deg, var(--phil), var(--econ), var(--soc));
       color: #fff;
       display: inline-flex;
       align-items: center;
@@ -170,7 +176,7 @@
       left: 0;
       right: 0;
       height: 5px;
-      background: linear-gradient(90deg, var(--phil), var(--econ));
+      background: linear-gradient(90deg, var(--phil), var(--econ), var(--soc));
     }
 
     .hero-kicker {
@@ -225,7 +231,7 @@
     /* ================= SUBJECT CARDS ================= */
     .subjects-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       margin-bottom: 24px;
     }
@@ -262,6 +268,10 @@
       background: linear-gradient(90deg, var(--econ), #0ea5e9);
     }
 
+    .subject-card.soc::before {
+      background: linear-gradient(90deg, var(--soc), var(--accent-crimson));
+    }
+
     .subject-card-head {
       display: flex;
       align-items: center;
@@ -291,6 +301,12 @@
       background: var(--econ-bg);
       color: var(--econ-dark);
       border: 1px solid var(--econ-border);
+    }
+
+    .subject-card.soc .subject-badge {
+      background: var(--soc-bg);
+      color: var(--soc-dark);
+      border: 1px solid var(--soc-border);
     }
 
     .subject-count-tag {
@@ -355,6 +371,12 @@
       color: var(--econ-dark);
     }
 
+    .subject-card.soc .chapter-chip:hover {
+      background: var(--soc-bg);
+      border-color: var(--soc-border);
+      color: var(--soc-dark);
+    }
+
     .subject-card-footer {
       margin-top: auto;
       padding-top: 16px;
@@ -394,6 +416,11 @@
     .subject-card.econ .btn-subject {
       background: linear-gradient(135deg, var(--econ), var(--econ-dark));
       box-shadow: 0 6px 16px rgba(15, 118, 110, 0.26);
+    }
+
+    .subject-card.soc .btn-subject {
+      background: linear-gradient(135deg, var(--soc), var(--soc-dark));
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.26);
     }
 
     .btn-subject:hover {
@@ -440,7 +467,7 @@
     }
 
     /* ================= RESPONSIVE ================= */
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .subjects-grid {
         grid-template-columns: 1fr;
       }
@@ -496,6 +523,7 @@
         <a href="index.html" class="subject-nav-link active" aria-current="page">Trang chủ</a>
         <a href="triet-hoc.html" class="subject-nav-link">Triết học Mác - Lênin</a>
         <a href="kinh-te-chinh-tri.html" class="subject-nav-link">Kinh tế chính trị</a>
+        <a href="chu-nghia-xa-hoi-khoa-hoc.html" class="subject-nav-link">Chủ nghĩa xã hội khoa học</a>
       </nav>
     </header>
 
@@ -503,11 +531,11 @@
       <div class="hero-kicker">CỔNG ÔN THI LÝ LUẬN CHÍNH TRỊ</div>
       <h1 class="hero-title">Hệ Thống Trắc Nghiệm Ôn Bài Cuối Kỳ</h1>
       <p class="hero-desc">
-        Tổng hợp hai học phần trọng tâm trong cùng một cổng luyện thi thống nhất, mỗi môn tách riêng một trang làm bài độc lập với ngân hàng câu hỏi bám sát đề cương, đồng hồ 25 phút và chấm điểm tức thì.
+        Tổng hợp ba học phần trọng tâm trong cùng một cổng luyện thi thống nhất, mỗi môn tách riêng một trang làm bài độc lập với ngân hàng câu hỏi bám sát đề cương, đồng hồ 25 phút và chấm điểm tức thì.
       </p>
       <div class="hero-metrics">
-        <span class="metric-pill">2 môn học</span>
-        <span class="metric-pill">162 câu hỏi có giải thích</span>
+        <span class="metric-pill">3 môn học</span>
+        <span class="metric-pill">540 câu hỏi có giải thích</span>
         <span class="metric-pill">Đề thi ngẫu nhiên 20 câu • 25 phút</span>
         <span class="metric-pill">Chấm điểm ngay sau mỗi câu</span>
       </div>
@@ -517,7 +545,7 @@
       <article class="card subject-card phil">
         <div class="subject-card-head">
           <span class="subject-badge">Học phần 1</span>
-          <span class="subject-count-tag">72 câu hỏi • 3 chương</span>
+          <span class="subject-count-tag">150 câu hỏi • 3 chương</span>
         </div>
         <h2 class="subject-title">Triết học Mác - Lênin</h2>
         <p class="subject-desc">
@@ -527,9 +555,9 @@
         <div class="quick-chapters-label">Vào nhanh theo phạm vi:</div>
         <div class="quick-chapters">
           <a href="triet-hoc.html?chapter=all" class="chapter-chip">Trộn cả 3 chương</a>
-          <a href="triet-hoc.html?chapter=1" class="chapter-chip">Chương 1 (24 câu)</a>
-          <a href="triet-hoc.html?chapter=2" class="chapter-chip">Chương 2 (24 câu)</a>
-          <a href="triet-hoc.html?chapter=3" class="chapter-chip">Chương 3 (24 câu)</a>
+          <a href="triet-hoc.html?chapter=1" class="chapter-chip">Chương 1 (50 câu)</a>
+          <a href="triet-hoc.html?chapter=2" class="chapter-chip">Chương 2 (50 câu)</a>
+          <a href="triet-hoc.html?chapter=3" class="chapter-chip">Chương 3 (50 câu)</a>
         </div>
 
         <div class="subject-card-footer">
@@ -541,7 +569,7 @@
       <article class="card subject-card econ">
         <div class="subject-card-head">
           <span class="subject-badge">Học phần 2</span>
-          <span class="subject-count-tag">90 câu hỏi • 6 chương</span>
+          <span class="subject-count-tag">180 câu hỏi • 6 chương</span>
         </div>
         <h2 class="subject-title">Kinh tế chính trị Mác - Lênin</h2>
         <p class="subject-desc">
@@ -560,14 +588,42 @@
         </div>
 
         <div class="subject-card-footer">
-          <span class="subject-meta-note">20 câu trộn / 15 câu mỗi chương</span>
+          <span class="subject-meta-note">20 câu/lượt • 25:00</span>
           <a href="kinh-te-chinh-tri.html" class="btn-subject">Vào ôn Kinh tế chính trị →</a>
+        </div>
+      </article>
+
+      <article class="card subject-card soc">
+        <div class="subject-card-head">
+          <span class="subject-badge">Học phần 3</span>
+          <span class="subject-count-tag">210 câu hỏi • 7 chương</span>
+        </div>
+        <h2 class="subject-title">Chủ nghĩa xã hội khoa học</h2>
+        <p class="subject-desc">
+          Bao phủ đủ 7 chương: Nhập môn CNXHKH, Sứ mệnh lịch sử GCCN, CNXH &amp; thời kỳ quá độ, Dân chủ &amp; Nhà nước XHCN, Cơ cấu XH - giai cấp &amp; liên minh, Dân tộc - tôn giáo và Vấn đề gia đình.
+        </p>
+
+        <div class="quick-chapters-label">Vào nhanh theo phạm vi:</div>
+        <div class="quick-chapters">
+          <a href="chu-nghia-xa-hoi-khoa-hoc.html?chapter=all" class="chapter-chip">Trộn cả 7 chương</a>
+          <a href="chu-nghia-xa-hoi-khoa-hoc.html?chapter=1" class="chapter-chip">Chương I</a>
+          <a href="chu-nghia-xa-hoi-khoa-hoc.html?chapter=2" class="chapter-chip">Chương II</a>
+          <a href="chu-nghia-xa-hoi-khoa-hoc.html?chapter=3" class="chapter-chip">Chương III</a>
+          <a href="chu-nghia-xa-hoi-khoa-hoc.html?chapter=4" class="chapter-chip">Chương IV</a>
+          <a href="chu-nghia-xa-hoi-khoa-hoc.html?chapter=5" class="chapter-chip">Chương V</a>
+          <a href="chu-nghia-xa-hoi-khoa-hoc.html?chapter=6" class="chapter-chip">Chương VI</a>
+          <a href="chu-nghia-xa-hoi-khoa-hoc.html?chapter=7" class="chapter-chip">Chương VII</a>
+        </div>
+
+        <div class="subject-card-footer">
+          <span class="subject-meta-note">20 câu/lượt • 25:00</span>
+          <a href="chu-nghia-xa-hoi-khoa-hoc.html" class="btn-subject">Vào ôn CNXH khoa học →</a>
         </div>
       </article>
     </section>
 
     <section class="card rules-card" aria-label="Quy chế làm bài chung">
-      <h2 class="rules-title">Quy chế làm bài &amp; tính năng chung trên cả hai trang</h2>
+      <h2 class="rules-title">Quy chế làm bài &amp; tính năng chung trên cả ba trang</h2>
       <div class="rules-grid">
         <div class="rule-item">
           <strong>1. Xáo trộn đề thi</strong>
